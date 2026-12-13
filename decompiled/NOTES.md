@@ -163,6 +163,14 @@ with CFrame.
 * The original is a **register program**, not source. There is no original
   variable naming to recover: `A`, `Q`, `X`, `T`… are VM registers and are
   kept as such, with `argN` / `ctxN` / `rN` for the three special kinds.
+  Measured rather than asserted: inside `main_legacy` the slot `H` is assigned
+  72 times across 48 expressions, 6 calls and 6 unrelated strings, so no single
+  name describes it. An SSA-style rewrite (one temporary per value) was
+  prototyped and rejected — it yields `t1 … t53` and is less readable than the
+  original slot names.
+* Of the 276 non-printable strings the payload references, **every one is used
+  exactly once**. They are per-call-site hashed table keys, so giving them stable
+  names would add 276 meaningless identifiers and aid nothing.
 * **33 of the 174 blocks have no static entry.** They are not unreachable dead
   code: no static edge from outside the group enters any of them, and only six
   blocks inside it have no predecessor at all (`B2, B18, B79, B110, B128,

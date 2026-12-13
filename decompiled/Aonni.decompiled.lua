@@ -17,6 +17,18 @@
   Coverage: 137 blocks reached from a function root + 4 inferred join blocks
   + 33 island blocks = 174 of 174.  Nothing is left unattributed.
 
+  Reading the letters
+    A, Q, X, T, e, q ...   a register SLOT in the VM, not a variable name.
+                          One slot is reused for unrelated values dozens of
+                          times, so it has no single meaning.  Registers
+                          are per-activation, so the slot is at least
+                          consistent within one function.
+    argN                  the Nth argument of the enclosing function
+    ctxN                  an upvalue of the enclosing closure
+    rN                    a register allocated by w() and never reused
+    env.NAME              a real global of the host (game, workspace, task)
+    env["<bytes>"]        a hashed table key, byte-exact, used once
+
   Notation
     if pc == n     VM basic block n; `pc` is the program counter
     pc = n         control transfer (the original `v = <program counter>`)
@@ -68,6 +80,15 @@
   is not a second '='.  The alphabet, in weight order:
 
      0="I"  1="a"  2="T"  3="4"  4="j"  5="R"  6="n"  7="e"  8="r"  9="v"  10="g"  11="8"  12="0"  13="X"  14="N"  15="p"  16="L"  17="y"  18="D"  19="9"  20="P"  21="u"  22="o"  23="E"  24="/"  25="x"  26="1"  27="q"  28="A"  29="h"  30="Q"  31="m"  32="M"  33="2"  34="l"  35="H"  36="V"  37="3"  38="5"  39="c"  40="J"  41="i"  42="6"  43="U"  44="z"  45="w"  46="W"  47="S"  48="C"  49="k"  50="s"  51="d"  52="B"  53="f"  54="7"  55="Y"  56="t"  57="Z"  58="b"  59="O"  60="+"  61="F"  62="G"  63="K"
+
+  The wrapper's own parameter list is the exception that proves the point.
+  It is readable because it was never compiled:
+
+      (l, z, m, O, u, N, Q, D, p, b, h, w, L, B, Z, X, M, J, r, C, v, P)
+
+  l is the environment and m the upvalue table; everything else is scratch.
+  Those 20 names are source-level, not recovered -- they survived because the
+  obfuscator left the outer function alone.
 
   The reference decoder -- a line-for-line transliteration of the obfuscated
   loop, with the arithmetic folded:

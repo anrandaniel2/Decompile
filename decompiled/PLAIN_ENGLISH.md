@@ -109,6 +109,51 @@ to stop people from reading the script — i.e. people like us.
 
 ---
 
+## 4b. Can't the letters be renamed into real names?
+
+I tried, and I want to show you why it doesn't work — because "the tool was lazy"
+is the natural suspicion.
+
+**A single register holds a dozen unrelated things.** Measured inside
+`main_legacy`, the slot `H` is assigned 72 times: 48 computed expressions, 6
+calls, 6 different strings including `task`. It isn't "the task variable". It's a
+scratch slot that holds whatever is needed next.
+
+That's what compilation does — the compiler reuses slots to save memory. The
+author's real names (`prompt`, `target`, `button`) were resolved into "slot H"
+and the names were then **deleted**. There is nothing left to recover. This is
+true of every Lua decompiler, not just this one.
+
+Some things *are* named, and they're the ones that matter:
+
+| what | how many | example |
+|---|---|---|
+| real host globals | 247 | `env.workspace`, `env.task` |
+| function arguments | 715 | `arg1`, `arg2` |
+| never-reused registers | 107 | `r1`, `r2` |
+| **raw scratch slots** | **3,390** | `A`, `Q`, `X`, `T` |
+
+So roughly one line in five already reads like Lua. The other four are machine
+state, and that's what a decompiler can honestly produce.
+
+**What I tried and rejected.** I prototyped a rewrite that gives every value its
+own numbered temporary — the standard fix for this. It produced:
+
+```
+t29 = a4
+t30 = t29("+BB", t21)
+t31 = t28[t30]
+```
+
+That's *worse*: `t30` is even less meaningful than `Q`, and the output grows by
+about a third. I'm not shipping it.
+
+**What I did add** instead: a legend at the top of the `.lua` explaining that
+`A`, `Q`, `X` are slots, and that `argN` / `ctxN` / `rN` / `env.NAME` are the
+four kinds that do carry meaning. So the file now tells you how to read itself.
+
+---
+
 ## 5. The one honest gap
 
 **33 of the 174 blocks are never reached by any normal path in the file.**
