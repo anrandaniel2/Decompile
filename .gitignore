@@ -1,0 +1,9 @@
+node_modules/
+package-lock.json
+package.json
+work/cfg*.json
+work/*.out
+work/blocks_flat.lua
+work/structured.lua
+work/emit2t.js
+work/t2.js
