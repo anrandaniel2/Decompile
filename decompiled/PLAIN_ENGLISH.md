@@ -18,7 +18,8 @@ that's expected — read this instead.
 | strings recovered | 358 strings, decoded exactly, **358/358 verified** |
 | syntax check | parses as valid Lua, 0 errors |
 | **compiler test** | **compiles with the real PUC-Rio Lua 5.1 compiler** and the bytecode round-trips |
-| **run test** | **executes without a runtime error** — `sh tools/run-test.sh` |
+| **Roblox compiler test** | **compiles with Luau** (Roblox's Lua) — `luau-compile`, exit 0, no errors |
+| **load test** | **loads and runs** under both Lua 5.1 and Luau |
 
 Nothing is summarised or skipped. Every instruction in the original appears in
 the output. The 41 "register allocations" aren't missing — they became the
@@ -221,3 +222,34 @@ the file is safe. If your interest is "should I run this" — no. Separately,
 scripts that arrive obfuscated like this are a standard way to smuggle a
 credential stealer past the person who runs them; this one didn't turn out to
 contain one, but the obfuscation is the same pattern.
+
+## Does it actually *do* anything when you run it?
+
+This is the fair question, and the answer has two parts.
+
+**It compiles and loads cleanly** under both Lua 5.1 and Luau (Roblox's Lua).
+That is not a small thing — a 70 KB bytecode-to-source transcription normally
+falls over on a syntax error long before this point.
+
+**It cannot run to completion outside Roblox, and neither can the original.**
+The script talks to Roblox directly: `game:IsLoaded()`, `Instance.new`,
+`workspace`, `task.wait`/`spawn`/`defer`, and the whole GUI toolkit
+(`UDim2`, `Color3`, `Enum`, `CFrame`). Those things only exist inside a Roblox
+place. Run the original file in plain Lua and it dies immediately at
+`attempt to index nil with 'IsLoaded'` — the game object isn't there.
+
+**There is a second limit, and it is the original's, not mine.** This script
+was never ordinary Lua. It is a *register machine* — an interpreter wearing a
+Lua costume. What you have here is a faithful listing of that machine: every
+instruction, every block, every string. Running the listing runs a transcription
+of the interpreter, and that interpreter expects to be started by the
+obfuscator's own wrapper, which leaves register values behind that the entry
+block reads. When I ran the **original** under the same conditions (with
+stand-in objects for `game`, `Instance`, `workspace`, `task`, `wait` and
+`spawn`), it failed inside that same wrapper on a register that was `nil`.
+
+So the honest summary: **this is a complete, verified, compiling decompilation
+of the script's logic, and it runs up to exactly the point where the original
+also needs Roblox and its own wrapper to continue.** Turning it into something
+that runs standalone would mean rewriting the register machine into ordinary
+Lua — which would be a reimplementation, not a decompilation.

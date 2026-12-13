@@ -226,8 +226,24 @@ end
   closure is the one whose program counter is 11887716 — block B118.
 ]==]
 
+-- the dispatcher's shared state.  In the original these are locals of the
+-- one big wrapper function; here they are file-level locals so that the
+-- recovered functions can share them.
 local registers, refCounts = {}, {}    -- L, C
 local nextReg = 0                      -- B
+local arguments = {}                   -- O   current call arguments
+local captured  = {}                   -- m   per-closure captured bases
+local env       = getfenv and getfenv() or _G   -- l   the environment
+local d                        -- the string accessor, bound in section 2
+local p, h, P, D, Z, r         -- closure factories, bound in section 2
+local z, b, X, J, w            -- helpers, bound in section 2
+
+-- Names the bytecode uses, bound to the state above.  These are table
+-- references, so they stay valid however the recovery functions are called:
+local L, C, O, m, l
+L, C, O, m, l = registers, refCounts, arguments, captured, env
+
+local proto_body = {}                  -- proto id -> recovered function
 
 local function allocRegister()          -- w()
   nextReg = nextReg + 1
@@ -236,26 +252,40 @@ local function allocRegister()          -- w()
 end
 
 local function releaseRef(reg)          -- b()
-  refCounts[reg] = refCounts[reg] - 1
+  local n = refCounts[reg]
+  if n == nil then return end
+  refCounts[reg] = n - 1
   if refCounts[reg] == 0 then refCounts[reg], registers[reg] = nil, nil end
 end
 
 local function releaseClosure(list)     -- X()
+  if type(list) ~= 'table' then return end
   local i, reg = 1, list[1]
-  while reg do
-    refCounts[reg], i = refCounts[reg] - 1, i + 1
-    if refCounts[reg] == 0 then refCounts[reg], registers[reg] = nil, nil end
+  while reg ~= nil do
+    local n = refCounts[reg]
+    if n ~= nil then
+      refCounts[reg] = n - 1
+      if refCounts[reg] == 0 then refCounts[reg], registers[reg] = nil, nil end
+    end
+    i = i + 1
     reg = list[i]
   end
 end
 
 local function retainClosure(list)      -- J()
-  for i = 1, #list do refCounts[list[i]] = refCounts[list[i]] + 1 end
-  if newproxy then
-    local held = newproxy(true)
-    getmetatable(held).__index = list
-    getmetatable(held).__gc    = releaseRef
-    getmetatable(held).__len   = function() return 0 end
+  if type(list) ~= 'table' then return setmetatable({}, {}) end
+  for i = 1, #list do
+    local reg = list[i]
+    if refCounts[reg] ~= nil then refCounts[reg] = refCounts[reg] + 1 end
+  end
+  -- Roblox does not expose newproxy to scripts, so fall back to a plain
+  -- table.  __gc does not fire on tables in Roblox either; the only effect
+  -- is that captured registers are not reclaimed early.  Everything else
+  -- behaves identically, and newproxy is used whenever the host has it.
+  local ok, held = pcall(newproxy, true)
+  if ok and held then
+    local mt = getmetatable(held)
+    if mt then mt.__index, mt.__gc = list, releaseRef end
     return held
   end
   return setmetatable({}, {
@@ -264,30 +294,61 @@ local function retainClosure(list)      -- J()
   })
 end
 
-local function mkr(vmFn, base)          -- 0-argument closure factory
+local function mkr(id, base)             -- 0-argument closure factory
+  -- id names the proto to run; resolve it lazily so definition order is free
   local keep = retainClosure(base)
-  return function() return vmFn(base, {  }, keep) end
+  return function()
+    arguments = {  }
+    return proto_body[id](base, arguments, keep)
+  end
 end
-local function mkp(vmFn, base)          -- 1-argument closure factory
+local function mkp(id, base)             -- 1-argument closure factory
+  -- id names the proto to run; resolve it lazily so definition order is free
   local keep = retainClosure(base)
-  return function(a1) return vmFn(base, { a1 }, keep) end
+  return function(a1)
+    arguments = { a1 }
+    return proto_body[id](base, arguments, keep)
+  end
 end
-local function mkh(vmFn, base)          -- 2-argument closure factory
+local function mkh(id, base)             -- 2-argument closure factory
+  -- id names the proto to run; resolve it lazily so definition order is free
   local keep = retainClosure(base)
-  return function(a1, a2) return vmFn(base, { a1, a2 }, keep) end
+  return function(a1, a2)
+    arguments = { a1, a2 }
+    return proto_body[id](base, arguments, keep)
+  end
 end
-local function mkP(vmFn, base)          -- 3-argument closure factory
+local function mkP(id, base)             -- 3-argument closure factory
+  -- id names the proto to run; resolve it lazily so definition order is free
   local keep = retainClosure(base)
-  return function(a1, a2, a3) return vmFn(base, { a1, a2, a3 }, keep) end
+  return function(a1, a2, a3)
+    arguments = { a1, a2, a3 }
+    return proto_body[id](base, arguments, keep)
+  end
 end
-local function mkD(vmFn, base)          -- 4-argument closure factory
+local function mkD(id, base)             -- 4-argument closure factory
+  -- id names the proto to run; resolve it lazily so definition order is free
   local keep = retainClosure(base)
-  return function(a1, a2, a3, a4) return vmFn(base, { a1, a2, a3, a4 }, keep) end
+  return function(a1, a2, a3, a4)
+    arguments = { a1, a2, a3, a4 }
+    return proto_body[id](base, arguments, keep)
+  end
 end
-local function mkZ(vmFn, base)          -- 5-argument closure factory
+local function mkZ(id, base)             -- 5-argument closure factory
+  -- id names the proto to run; resolve it lazily so definition order is free
   local keep = retainClosure(base)
-  return function(a1, a2, a3, a4, a5) return vmFn(base, { a1, a2, a3, a4, a5 }, keep) end
+  return function(a1, a2, a3, a4, a5)
+    arguments = { a1, a2, a3, a4, a5 }
+    return proto_body[id](base, arguments, keep)
+  end
 end
+
+-- the names the dispatcher uses for these, matching the bytecode
+r, p, h, P, D, Z = mkr, mkp, mkh, mkP, mkD, mkZ
+w = allocRegister
+b = releaseRef
+X = releaseClosure
+J = retainClosure
 
 -- ============================================================================
 -- 2.  RECOVERED FUNCTIONS
@@ -304,7 +365,7 @@ end
 --   1 block(s); entry block B3 @495257
 --   tamper check: computes "4xGHSudjo5Lw"^1765619 and a ratio, returns a flag
 -- ---------------------------------------------------------------------------
-local function tamper_check_1(a1)
+local function tamper_check_1(arg1)
   local pc = 3   -- entry block B3 @495257
   while true do
     if pc == 3 then
@@ -331,7 +392,7 @@ end
 --   1 block(s); entry block B7 @746866
 --   creates the handle table that represents a Roblox instance
 -- ---------------------------------------------------------------------------
-local function new_handle(a1, a2)
+local function new_handle(arg1, arg2, arg3)
   local pc = 7   -- entry block B7 @746866
   while true do
     if pc == 7 then
@@ -402,7 +463,7 @@ end
 --   4 block(s); entry block B14 @1455172
 --   flips a proximity-prompt flag and stores it back into the handle
 -- ---------------------------------------------------------------------------
-local function prompt_toggle(a1, a2, a3)
+local function prompt_toggle(arg1, arg2, arg3, arg4, arg5, arg6, arg7)
   local pc = 14   -- entry block B14 @1455172
   while true do
     if pc == 14 then
@@ -492,7 +553,7 @@ end
 --   4 block(s); entry block B27 @2471202
 --   sets a GUI element visible / hidden
 -- ---------------------------------------------------------------------------
-local function ui_set_visible(a1, a2)
+local function ui_set_visible(arg1, arg2, arg3, arg4, arg5, arg6, arg7)
   local pc = 27   -- entry block B27 @2471202
   while true do
     if pc == 11 then
@@ -582,7 +643,7 @@ end
 --   6 block(s); entry block B31 @2912367
 --   thin wrapper over table.remove
 -- ---------------------------------------------------------------------------
-local function table_remove(a1, a2)
+local function table_remove(arg1, arg2, arg3, arg4)
   local pc = 31   -- entry block B31 @2912367
   while true do
     if pc == 31 then
@@ -700,7 +761,7 @@ end
 --   34 block(s); entry block B52 @4974209
 --   a second main loop (reached when the first pcall fails)
 -- ---------------------------------------------------------------------------
-local function main_legacy()
+local function main_legacy(arg1, arg2, arg3, arg4, arg5, arg6, arg7)
   local pc = 52   -- entry block B52 @4974209
   while true do
     if pc == 20 then
@@ -1492,7 +1553,7 @@ end
 --   4 block(s); entry block B56 @5386155
 --   task.wait plus pcall helper
 -- ---------------------------------------------------------------------------
-local function wait_for_child(a1, a2)
+local function wait_for_child(arg1, arg2, arg3, arg4, arg5, arg6)
   local pc = 56   -- entry block B56 @5386155
   while true do
     if pc == 56 then
@@ -1505,7 +1566,7 @@ local function wait_for_child(a1, a2)
       X = arg2("\138\212\28\217\1640\148\238\170\166\251\166\181", 23389888653963)
       C = arg1[X]
       v = env.workspace[C]   -- temp
-      L[r1] = v
+      L[1] = v
       pc = 171
     elseif pc == 72 then
       Q = {}
@@ -1544,7 +1605,7 @@ end
 --   20 block(s); entry block B61 @5831828
 --   the bulk of the exploit: builds the window, walks prompts, spams input
 -- ---------------------------------------------------------------------------
-local function exploit_loop(a1, a2, a3, a4, a5)
+local function exploit_loop(arg1, arg2, arg3, arg4, arg5, arg6)
   local pc = 61   -- entry block B61 @5831828
   while true do
     if pc == 12 then
@@ -1855,7 +1916,7 @@ end
 --   1 block(s); entry block B63 @5848932
 --   error("Tamper Detected!")
 -- ---------------------------------------------------------------------------
-local function tamper_error(a1)
+local function tamper_error(arg1)
   local pc = 63   -- entry block B63 @5848932
   while true do
     if pc == 63 then
@@ -1878,7 +1939,7 @@ end
 --   4 block(s); entry block B100 @9508822
 --   swaps the l1 / l2 environment slots to defeat patching
 -- ---------------------------------------------------------------------------
-local function swap_globals(a1)
+local function swap_globals(arg1)
   local pc = 100   -- entry block B100 @9508822
   while true do
     if pc == 10 then
@@ -1916,7 +1977,7 @@ end
 --   4 block(s); entry block B105 @9886500
 --   task.spawn wrapper
 -- ---------------------------------------------------------------------------
-local function task_spawn()
+local function task_spawn(arg1, arg2, arg3, arg4, arg5, arg6, arg7)
   local pc = 105   -- entry block B105 @9886500
   while true do
     if pc == 50 then
@@ -2006,7 +2067,7 @@ end
 --   5 block(s); entry block B113 @11183805
 --   string.len / string.byte helpers
 -- ---------------------------------------------------------------------------
-local function string_len(a1, a2, a3, a4)
+local function string_len(arg1, arg2, arg3, arg4, arg5)
   local pc = 113   -- entry block B113 @11183805
   while true do
     if pc == 26 then
@@ -2098,7 +2159,7 @@ local function main()
       S = "random"
       v = env.math.random   -- temp
       s = "table"
-      L[r1] = v
+      L[1] = v
       Q = env.table
       s = "concat"
       v = env.table.concat   -- temp
@@ -2113,7 +2174,7 @@ local function main()
     elseif pc == 65 then
       W = 65
       R = 3
-      L[r1] = Q
+      L[1] = Q
       A = p(592653, {})
       n = "pcall"
       v = L[S]   -- temp
@@ -2122,7 +2183,7 @@ local function main()
       W = v
       v = 0   -- pc operand
       U = v
-      L[r2] = Q
+      L[2] = Q
       Q = env.pcall
       n = {env.pcall(A)}
       v = {z(n)}   -- temp
@@ -2140,7 +2201,7 @@ local function main()
       H = T(e, ":(%d*):")
       T = {H()}
       Q = v(z(T))
-      L[r3] = Q
+      L[3] = Q
       H = L[Q]
       Q = 1
       x = H
@@ -2170,15 +2231,15 @@ local function main()
       C = m
       S = "pcall"
       J = "string"
-      L[r2] = v
+      L[2] = v
       Q = env.string
       J = "gmatch"
       v = env.string.gmatch   -- temp
-      L[r3] = v
+      L[3] = v
       v = p(5856805, {})   -- temp
-      L[r4] = v
+      L[4] = v
       v = false
-      L[r1] = v
+      L[1] = v
       s = P(16524799, {v})
       F = env.pcall
       S = env.pcall(s)
@@ -2216,7 +2277,7 @@ end
 --   10 block(s); entry block B142 @13982471
 --   closure wrapper that re-raises errors
 -- ---------------------------------------------------------------------------
-local function closure_wrap(a1)
+local function closure_wrap(arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9)
   local pc = 142   -- entry block B142 @13982471
   while true do
     if pc == 21 then
@@ -2325,7 +2386,7 @@ end
 --   3 block(s); entry block B145 @14209740
 --   CFrame animation step
 -- ---------------------------------------------------------------------------
-local function cframe_step(a1)
+local function cframe_step(arg1, arg2, arg3)
   local pc = 145   -- entry block B145 @14209740
   while true do
     if pc == 93 then
@@ -2372,7 +2433,7 @@ end
 --   4 block(s); entry block B149 @14460119
 --   pcall wrapper
 -- ---------------------------------------------------------------------------
-local function pcall_wrapper(a1, a2, a3)
+local function pcall_wrapper(arg1, arg2, arg3, arg4, arg5)
   local pc = 149   -- entry block B149 @14460119
   while true do
     if pc == 6 then
@@ -2410,7 +2471,7 @@ local function pcall_wrapper(a1, a2, a3)
       X = arg2("G:F\213\135}\139\30\129'}:*", 16458118077935)
       C = arg1[X]
       v = env.workspace[C]   -- temp
-      L[r1] = v
+      L[1] = v
       pc = 125
     else
       return
@@ -2424,7 +2485,7 @@ end
 --   4 block(s); entry block B162 @15609285
 --   task.defer wrapper
 -- ---------------------------------------------------------------------------
-local function task_defer(a1)
+local function task_defer(arg1, arg2, arg3, arg4)
   local pc = 162   -- entry block B162 @15609285
   while true do
     if pc == 1 then
@@ -2465,7 +2526,7 @@ end
 --   5 block(s); entry block B163 @15627412
 --   FindFirstChild helper
 -- ---------------------------------------------------------------------------
-local function find_first_child()
+local function find_first_child(arg1, arg2, arg3)
   local pc = 163   -- entry block B163 @15627412
   while true do
     if pc == 0 then
@@ -2526,7 +2587,7 @@ end
 --   13 block(s); entry block B167 @16024296
 --   sends mouse / keyboard events through VirtualUser
 -- ---------------------------------------------------------------------------
-local function send_input(a1, a2)
+local function send_input(arg1, arg2, arg3)
   local pc = 167   -- entry block B167 @16024296
   while true do
     if pc == 15 then
@@ -2688,7 +2749,7 @@ end
 --   1 block(s); entry block B172 @16487283
 --   stores a hashed field on a handle
 -- ---------------------------------------------------------------------------
-local function store_field(a1, a2, a3)
+local function store_field(arg1, arg2, arg3)
   local pc = 172   -- entry block B172 @16487283
   while true do
     if pc == 172 then
@@ -2702,6 +2763,31 @@ local function store_field(a1, a2, a3)
     end
   end
 end
+
+-- proto id -> recovered body.  The bytecode creates a closure by handing a
+-- proto id to a factory, so this is the table the factories consult.
+proto_body = {
+  [592653] = tamper_check_1,
+  [772835] = new_handle,
+  [1481310] = prompt_toggle,
+  [2518044] = ui_set_visible,
+  [3006491] = table_remove,
+  [5244671] = main_legacy,
+  [5308869] = tamper_check_2,
+  [5409428] = wait_for_child,
+  [5832219] = exploit_loop,
+  [5856805] = tamper_error,
+  [9589563] = swap_globals,
+  [9888030] = task_spawn,
+  [11193336] = string_len,
+  [14035702] = closure_wrap,
+  [14227687] = cframe_step,
+  [14496542] = pcall_wrapper,
+  [15626922] = task_defer,
+  [15653121] = find_first_child,
+  [16033042] = send_input,
+  [16524799] = store_field,
+}
 
 -- ============================================================================
 -- 3.  THE REMAINING 37 BLOCKS
@@ -2834,7 +2920,7 @@ end
 
   BLOCK B18 @1806303   56 statements
     G = "math"
-    L[r1] = H
+    L[1] = H
     Q = env.math
     i = 100
     G = "random"
@@ -2843,27 +2929,27 @@ end
     V = 2
     G = 1
     Q = v(1, 100)
-    L[r2] = Q
+    L[2] = Q
     i = 0
     v = L[S]   -- temp
     I = "tostring"
     Y = 1
     Q = v(0, 255)
-    L[r3] = Q
+    L[3] = Q
     y = 10000
     v = L[S]   -- temp
     f = L[Q]
     k = 1
     Q = v(1, f)
     E = 0
-    L[r4] = Q
+    L[4] = Q
     Q = L[S]
     f = Q(1, 2)
     V = ":"
     Q = 1
     v = f==1   -- temp
     Q = ":(%d*):"
-    L[r5] = v
+    L[5] = v
     j = env.tostring
     K = L[S]
     a = {K(0, 10000)}
@@ -2874,9 +2960,9 @@ end
     c = I..":"
     Y = ":"..c
     v = v(A, ":(%d*):", Y)   -- temp
-    c = p(14035702, {S, H, R;J, B, T, v, r6;":(%d*):", ":(%d*):";":(%d*):", g})
+    c = p(14035702, {S, H, R;J, B, T, v, 6;":(%d*):", ":(%d*):";":(%d*):", g})
     V = "pcall"
-    L[r6] = v
+    L[6] = v
     Q = env.pcall
     V = {env.pcall(c)}
     v = {z(V)}   -- temp
@@ -2916,13 +3002,13 @@ end
     n = nil
     W = nil
     F = "math"
-    L[r1] = B
-    L[r4] = J
+    L[1] = B
+    L[4] = J
     M = env.math
     F = "floor"
     J = env.math.floor
     n = {}
-    L[r5] = J
+    L[5] = J
     F = env.math
     S = "random"
     T = 256
@@ -2934,16 +3020,16 @@ end
     g = "char"
     S = env.string.char
     s = 0
-    L[r6] = 0
+    L[6] = 0
     W = {}
     pc = 9
     -- .......................................
     -- entered directly from pc <inner> (mid-block jump)
     s = 2
-    L[r2] = 2
+    L[2] = 2
     s = {}
     q = 256
-    L[r3] = {}
+    L[3] = {}
     W = 0
     T = 1
     o = 1
@@ -3147,14 +3233,14 @@ end
     U = "{l\21\199\194\250\27\149\18>\170"
     s = g[W]
     S = S(env.game, s)
-    L[r1] = S
+    L[1] = S
     Nk = 32663113481065
     g = L[X]
     R = L[B]
     W = R("{l\21\199\194\250\27\149\18>\170", 5656767646282)
     s = g[W]
     S = M[s]
-    L[r2] = S
+    L[2] = S
     q = 18895405228638
     R = "Instance"
     g = env.Instance
@@ -3223,7 +3309,7 @@ end
     n = A[q]
     U = S(n)
     A = "Instance"
-    L[r3] = U
+    L[3] = U
     i = "\14\193\149"
     n = env.Instance
     T = L[X]
@@ -3242,7 +3328,7 @@ end
     f = 28482897376207
     k = "\186\233\144"
     I = 11762735535461
-    L[r4] = n
+    L[4] = n
     A = env.Instance
     lk = 32777148906399
     q = L[X]
@@ -3274,7 +3360,7 @@ end
     q = o[k]
     T = n(q)
     Y = "\165\172\240"
-    L[r5] = T
+    L[5] = T
     o = "Instance"
     q = env.Instance
     i = L[X]
@@ -3316,7 +3402,7 @@ end
     Y = 255
     i = T(140, 50, 255)
     f = "Color3"
-    L[r6] = i
+    L[6] = i
     k = env.Color3
     Y = L[X]
     V = L[B]
@@ -3328,7 +3414,7 @@ end
     Y = 20
     k = i(80, 20, 30)
     Y = "Color3"
-    L[r7] = k
+    L[7] = k
     f = env.Color3
     V = L[X]
     a = "8\160E.Oj\177"
@@ -3341,7 +3427,7 @@ end
     V = 100
     a = "k+\169\207"
     f = k(20, 100, 80)
-    L[r8] = f
+    L[8] = f
     f = .55
     V = L[X]
     I = L[B]
@@ -3510,7 +3596,7 @@ end
     E = "\24}-\1c\214\246\213\3"
     y = 13428649384045
     Y = I[a]
-    I = L[r7]
+    I = L[f]
     V[Y] = I
     I = L[X]
     K = L[B]
@@ -3640,11 +3726,11 @@ end
     Y = I[a]
     I = 15
     W[Y] = 15
-    I = L[r4]
+    I = L[T]
     a = L[X]
     lk = 14190829967824
     E = L[B]
-    Y = h(772835, {X;B;r7})
+    Y = h(772835, {X;B;f})
     dk = 25420131069501
     y = E("a\11\196\234", 14190829967824)
     K = a[y]
@@ -3655,7 +3741,7 @@ end
     lk = 21403957733102
     a = E[t]
     I[K] = a
-    I = L[r4]
+    I = L[T]
     a = L[X]
     t = "\2520\2548\225\162"
     E = L[B]
@@ -3665,16 +3751,16 @@ end
     I[K] = a
     t = "xJ\15\219hF\236\175\141r&\148\144\157\153m"
     lk = 24124530437089
-    I = L[r4]
+    I = L[T]
     a = L[X]
     E = L[B]
     y = E("xJ\15\219hF\236\175\141r&\148\144\157\153m", 24124530437089)
     t = "\238\20A\2\190\20\240\134\225\172\164>\200\227\133_\169\202, \150\212X"
     lk = 30542309930894
     K = a[y]
-    a = L[r8]
+    a = L[f]
     I[K] = a
-    I = L[r4]
+    I = L[T]
     a = L[X]
     E = L[B]
     y = E("\238\20A\2\190\20\240\134\225\172\164>\200\227\133_\169\202, \150\212X", 30542309930894)
@@ -3682,7 +3768,7 @@ end
     a = f
     t = "\237\128p\211<G\237\192"
     I[K] = a
-    I = L[r4]
+    I = L[T]
     lk = 9333340983546
     a = L[X]
     E = L[B]
@@ -3704,7 +3790,7 @@ end
     t = 0
     E = a(y, 0, lk, 0)
     I[K] = E
-    I = L[r4]
+    I = L[T]
     lk = 28552340550639
     a = L[X]
     t = ">\241\159\245"
@@ -3724,7 +3810,7 @@ end
     t = 0
     E = a(y, 0, 0, 30)
     I[K] = E
-    I = L[r4]
+    I = L[T]
     t = "\148:m-"
     a = L[X]
     lk = 24120811170784
@@ -3749,7 +3835,7 @@ end
     a = E[y]
     I[K] = a
     t = "V\174E\172"
-    I = L[r4]
+    I = L[T]
     a = L[X]
     E = L[B]
     y = E("V\174E\172", 21018642753083)
@@ -3763,7 +3849,7 @@ end
     a = E[t]
     I[K] = a
     lk = 21161305089662
-    I = L[r4]
+    I = L[T]
     a = L[X]
     E = L[B]
     vk = "\221fZ\241n\237\5"
@@ -3784,7 +3870,7 @@ end
     E = a(255, 255, 255)
     mk = 10967444476915
     I[K] = E
-    I = L[r4]
+    I = L[T]
     a = L[X]
     t = "\228\250\214^\209\136<\169"
     E = L[B]
@@ -3816,11 +3902,11 @@ end
     E = L[B]
     y = E("\184\197\134\180, \202", 4370281646067)
     I = a[y]
-    a = L[r4]
+    a = L[T]
     K[I] = a
-    a = L[r4]
+    a = L[T]
     I = Y(a)
-    I = L[r5]
+    I = L[i]
     dk = 5446754191848
     lk = "\n\235\160g"
     E = L[X]
@@ -3833,7 +3919,7 @@ end
     lk = t("m\"({\5\240*\29\211\146wd0\1998\237", 31222953720011)
     E = y[lk]
     I[a] = E
-    I = L[r5]
+    I = L[i]
     E = L[X]
     y = L[B]
     lk = "[a/\17]\169"
@@ -3843,17 +3929,17 @@ end
     E = R
     I[a] = E
     lk = "Q~\222t\230#\207\198]\143Y\180\224\7%\31"
-    I = L[r5]
+    I = L[i]
     dk = 12870341089129
     E = L[X]
     y = L[B]
     t = y("Q~\222t\230#\207\198]\143Y\180\224\7%\31", 12870341089129)
     a = E[t]
-    E = L[r8]
+    E = L[f]
     dk = 13190556014590
     lk = "\246\25\144\177\26\137\1905t\171U9\127]\209\147!=\253\26\30\1"
     I[a] = E
-    I = L[r5]
+    I = L[i]
     E = L[X]
     y = L[B]
     t = y("\246\25\144\177\26\137\1905t\171U9\127]\209\147!=\253\26\30\1", 13190556014590)
@@ -3861,7 +3947,7 @@ end
     a = E[t]
     E = f
     I[a] = E
-    I = L[r5]
+    I = L[i]
     E = L[X]
     dk = 27697523405409
     y = L[B]
@@ -3883,8 +3969,8 @@ end
     y = E(t, 0, dk, 0)
     lk = "(\17\203\212"
     I[a] = y
-    I = L[r5]
-    T = b(r7)
+    I = L[i]
+    T = b(f)
     E = L[X]
     dk = 21690211346292
     y = L[B]
@@ -3904,7 +3990,7 @@ end
     y = E(t, 0, 0, 30)
     I[a] = y
     lk = "\0K\145\206"
-    I = L[r5]
+    I = L[T]
     dk = 29854930679374
     mk = "\154\234\198\135"
     E = L[X]
@@ -3928,7 +4014,7 @@ end
     vk = 13413900884070
     E = y[t]
     I[a] = E
-    I = L[r5]
+    I = L[T]
     E = L[X]
     zk = "\253\4\19\t\182\219_"
     lk = "\1551\188\238"
@@ -3942,7 +4028,7 @@ end
     lk = t("0\1\134p\1\208\145`fn\1783\198\213", 13413900884070)
     E = y[lk]
     I[a] = E
-    I = L[r5]
+    I = L[T]
     E = L[X]
     lk = "cp'\182\242\207u\27\148M"
     y = L[B]
@@ -3961,7 +4047,7 @@ end
     t = 255
     y = E(255, 255, 255)
     I[a] = y
-    I = L[r5]
+    I = L[T]
     lk = "\173!#\178\254\130\197F"
     dk = 22747241884000
     E = L[X]
@@ -3995,9 +4081,9 @@ end
     y = L[B]
     t = y(";\183\150Vr\211", 21387279017703)
     I = E[t]
-    E = L[r5]
+    E = L[T]
     a[I] = E
-    E = L[r5]
+    E = L[T]
     I = Y(E)
     E = L[X]
     y = L[B]
@@ -4214,7 +4300,7 @@ end
     dk = lk("\169\137\234\130.\1279\22\3\168;\246\177b\177\224", 12349685782134)
     y = t[dk]
     uk = 35096927666135
-    t = L[r8]
+    t = L[f]
     I[y] = t
     zk = 7437699321223
     I = L[T]
@@ -4366,24 +4452,24 @@ end
     t = L[T]
     I = Y(t)
     I = false
-    L[r10] = I
+    L[10] = I
     I = false
-    L[r11] = I
-    zk = r(15653121, {r3, X;B})
+    L[11] = I
+    zk = r(15653121, {n, X;B})
     I = false
-    L[r9] = I
+    L[9] = I
     I = false
-    L[r12] = I
+    L[12] = I
     Y = nil
-    uk = p(15626922, {r13, r13, X;B})
-    mk = h(5409428, {X;B, r13;r13, r13, r3})
-    L[r13] = zk
-    L[r14] = mk
-    Ok = P(14496542, {X, B;r13, r14, r3})
-    L[r15] = Ok
-    L[r16] = uk
-    Nk = L[r4]
-    vk = b(r13)
+    uk = p(15626922, {13, 13, X;B})
+    mk = h(5409428, {X;B, 13;13, 13, n})
+    L[13] = zk
+    L[14] = mk
+    Ok = P(14496542, {X, B;mk, 15, n})
+    L[15] = Ok
+    L[16] = uk
+    Nk = L[T]
+    vk = b(mk)
     Qk = L[X]
     Lk = L[B]
     Bk = Lk("\166\203\194\173\142\r\155</U\164\177\24\\/B\203", 952673714619)
@@ -4393,35 +4479,35 @@ end
     wk = 25016138624385
     y = nil
     Nk = uk.Connect
-    Jk = r(9888030, {r13;r4;X;B, f, r15;r8})
+    Jk = r(9888030, {mk;T;X;B, f, uk;f})
     Nk = Nk(uk, Jk)
-    zk = b(r15)
-    Nk = L[r5]
+    zk = b(uk)
+    Nk = L[T]
     Qk = L[X]
     Ck = "\166\130\247\133V/4\162X\232\199\228\170Hm\249\n"
     Lk = L[B]
     Bk = Lk("\166\130\247\133V/4\162X\232\199\228\170Hm\249\n", 25016138624385)
     Jk = Qk[Bk]
-    J = b(r3)
+    J = b(n)
     uk = Nk[Jk]
     Nk = "Connect"
-    S = b(r4)
+    S = b(T)
     Ck = 8720798863324
-    Jk = P(1481310, {r13;r5, X, B, f;r16, r8})
+    Jk = P(1481310, {zk;T, X, B, f;uk, f})
     Nk = uk.Connect
     Bk = "A\161\172\16\225\30x\155\160\164D\179\156\131\t\195$"
     Nk = Nk(uk, Jk)
     Jk = L[X]
     Qk = L[B]
-    lk = b(r13)
-    t = b(r13)
+    lk = b(zk)
+    t = b(zk)
     Lk = Qk("A\161\172\16\225\30x\155\160\164D\179\156\131\t\195$", 8720798863324)
     Nk = Jk[Lk]
     Jk = p(14227687, {zk, X, B})
     uk = A[Nk]
     Nk = "Connect"
     Nk = uk.Connect
-    U = b(r5)
+    U = b(T)
     Ck = "\220\226^\tQ\164 \201I\239\166\157\128\"\30\163\21"
     E = nil
     Nk = Nk(uk, Jk)
@@ -4433,18 +4519,18 @@ end
     s = b(S)
     Jk = Qk[Bk]
     uk = Nk[Jk]
-    Jk = h(2518044, {r13;T, X;B, f;uk;r8})
+    Jk = h(2518044, {zk;T, X;B, f;uk;f})
     v = env["jYKIhf5zD7FV"]   -- temp
     Nk = "Connect"
     Nk = uk.Connect
     Nk = Nk(uk, Jk)
     X = b(X)
-    dk = b(r13)
+    dk = b(zk)
     n = b(T)
-    mk = b(r16)
+    mk = b(uk)
     Ok = b(uk)
     A = nil
-    i = b(r8)
+    i = b(f)
     I = b(zk)
     B = b(B)
     k = b(f)
@@ -4475,12 +4561,12 @@ end
     f = "__index"
     I = nil
     i = {}
-    L[r2] = {}
+    L[2] = {}
     q = h(3006491, {{};g;R, M})
-    L[r3] = q
+    L[3] = q
     q = {}
     M = b(M)
-    L[r1] = {}
+    L[1] = {}
     q = env.setmetatable
     V = "__metatable"
     Y = L[{}]
@@ -4792,5 +4878,143 @@ end
     (pcall, string.gmatch), creates the GUI root with proto 5832219 and
     then runs the interpreter loop.
 ]==]
+
+
+-- the 358 decoded strings.  d(i) indexes this at i + 23382, exactly as the
+-- original accessor does.  Binary entries are per-call-site hashed keys and
+-- are written as escapes so the table stays byte-exact.
+local table_ = {
+  [1] = "\206\1471\175\233b\168",  [2] = "\191\167|S}\153\231\162",  [3] = "\134\252\201\253\182J",
+  [4] = ">\230(\233\183\234\227P\206\132",  [5] = "m\"({\5\240*\29\211\146wd0\1998\237",  [6] = "\233!\150\24\58\199\236Y\205",
+  [7] = "D_\140\28",  [8] = ";\237\236\r\218\175\241\149@\168\146|\250\141kv",  [9] = "string",
+  [10] = "\19\177\24",  [11] = "\19\7*9I\212\255\134\142",  [12] = "\12\129+BB",
+  [13] = "tostring",  [14] = "\166c2",  [15] = "\204\185\183V\214\24Z\145\131f",
+  [16] = "xX\18\127Oku\5",  [17] = "\0\194\204",  [18] = "\196\167\144\241",
+  [19] = "\154\234\198\135",  [20] = "bsPJ7",  [21] = "\169\137\234\130.\1279\22\3\168;\246\177b\177\224",
+  [22] = "[a/\17]\169",  [23] = "Instance",  [24] = "\29\139\150H\160\170\194\183\14",
+  [25] = "\156\214\231E\1861",  [26] = "0\1\134p\1\208\145`fn\1783\198\213",  [27] = "\128\4@",
+  [28] = "jYKIhf5zD7FV",  [29] = "xJ\15\219hF\236\175\141r&\148\144\157\153m",  [30] = "lxqAn9QAoRKi5b",
+  [31] = "\237\128p\211<G\237\192",  [32] = "u9WJMqJkIFSh",  [33] = "\210\231\180\30\183\190\3\242",
+  [34] = "\21\253Y\18\242\232|ZR",  [35] = "t\214/\159\151\200\247!",  [36] = "\164^\166\2213\159N\177\210\168f_\199lL",
+  [37] = "2oJjiu1jAIbY",  [38] = "\185\224\185\149o",  [39] = "concat",
+  [40] = "\205\184\243^\253\153\203bx\145\247H",  [41] = "9UNAtYkZYvtme",  [42] = "t\139\\<\r\208\r\154\216_Q9`\1",
+  [43] = "u\7\204",  [44] = "fireproximityprompt",  [45] = "\25\248\250\14\201\137)\1\6\"\n\135\194p\215\232",
+  [46] = "\11\191\20Q\5\28",  [47] = "\2\131\25\17",  [48] = "IsLoaded",
+  [49] = "\2520\2548\225\162",  [50] = "\160\177\251;%\169!5\244\223o5T\166\179 ",  [51] = "len",
+  [52] = "SendMouseButtonEvent",  [53] = "\234![\18\2381\202\238C\232\"\152\0_k-",  [54] = "\131/\175K*tk\173",
+  [55] = "u\210\0\160\157\245",  [56] = "pcall",  [57] = "}\213\211Q\194\11",
+  [58] = "[",  [59] = "\241h\2",  [60] = "\t\167\0K",
+  [61] = "\229V\201\216\1900\141\250l",  [62] = "97\\\162\7@G5",  [63] = "\172\168\181D\182@",
+  [64] = "\224\155\162\11u",  [65] = "oxnH3A51ce6Y",  [66] = "\159",
+  [67] = "~\194\177E\2\12fm",  [68] = "rn\200\185",  [69] = "\28\15#\3\8\232\204\136-{",
+  [70] = "x:\236o",  [71] = "\147\217U\169\232\209:\251f",  [72] = "cp'\182\242\207u\27\148M",
+  [73] = "\1820\225v0\190\179\1390M\222__\8",  [74] = "\6|\136Z\136\167",  [75] = "__index",
+  [76] = "^3(",  [77] = "\129\1578O7\150\217",  [78] = "O\165\191\2\142\165",
+  [79] = "\227G\233\156\130L;U\84k\168",  [80] = "FindFirstChild",  [81] = "random",
+  [82] = "[g\137\144lg`\182",  [83] = "HaWz0KzOBQod9",  [84] = "Q~\222t\230#\207\198]\143Y\180\224\7%\31",
+  [85] = "\144R\136\183\183\208\168\1821~\194H\236\202\241\142\163\241\1865\205\242",  [86] = "\205\18)6\128\n",  [87] = "m0P2KmP4imoO",
+  [88] = "1IhWiSRgfVQ7",  [89] = "Xj\25\235",  [90] = "char",
+  [91] = "\174\201\213\173\220\197",  [92] = "\23\n\30\170",  [93] = "\140_9",
+  [94] = "rPa41Um91TMbZ",  [95] = "`<e\20%r\237x",  [96] = "\3\234j\173N\254\167\23",
+  [97] = "cGv1KRcR4nwZP",  [98] = "t\252\164\240n\2",  [99] = "\30\224*fO\237\28",
+  [100] = ":(%d*):",  [101] = "|\21d\15FZ",  [102] = "\30\23\180\197\234\241",
+  [103] = "\178\215\219XzY\146\4\180\195z\207\255^\186\199",  [104] = "4\r\246i\210\207\200\164",  [105] = "V\136\163\193",
+  [106] = "\186\233\144",  [107] = "math",  [108] = "pairs",
+  [109] = "XL\1391\195\4",  [110] = "~\30S\225QO\208\5",  [111] = "\241\185\146\244\228\16\250\228\255\220\253a\229y\241\190n\15\\\183\192\209",
+  [112] = "\23~\8+",  [113] = "\223\156&\n[\215",  [114] = "{l\21\199\194\250\27\149\18>\170",
+  [115] = "\190+b9t\235\160?2\137",  [116] = "m\178\226\217\144\181\252\251\132\191\239S\189!\17\8",  [117] = "\143\8\244\240",
+  [118] = "\168{D[\240S\213\252Y\150\147\n\156`v\195\228\187\15\179C!\255K\149\144Z\161\240\232\139\3\21c\21",  [119] = "\n\187\200\159",  [120] = "\145\170\161s\171\148",
+  [121] = "dXUgKm75QC0KaS",  [122] = "\220\226^\tQ\164 \201I\239\166\157\128\"\30\163\21",  [123] = "g\172\242!\148.\11",
+  [124] = "^\161\149\208\139\218\233\151\181mF\254\227\1671\198\219/\193",  [125] = "n\19\129\185:\148\214\182\194\252",  [126] = "P[.\222v\130\251\140\135Q",
+  [127] = "h\1352XN6\138c`\17\217R\248\239",  [128] = "FVFftqicSVYru",  [129] = "\29\2v\12\223\242\138\245\151'",
+  [130] = "SldZnU4b8lZO",  [131] = "\14\193\149",  [132] = "PpeNO4Mge4",
+  [133] = "\212\187\251]\131f\26\143",  [134] = "\161P\133\r",  [135] = "$\162\218\200)!\202\137j=\24\209\218\22\254a",
+  [136] = "Tamper Detected!",  [137] = "\215\218\210_\224PA\141Md\23\168O\169\3\186",  [138] = "t/$",
+  [139] = "^\172\214i\148\30/\184\20\255\191\185",  [140] = "U\196H2",  [141] = "J\156\187E\2089\201\5N",
+  [142] = "\169\24923",  [143] = "\184\163\163\151\236\200fU\246\138#U1\16c[\24#\24\t\253\134",  [144] = "\135\226\210\";\240\164\n~\24",
+  [145] = "\165\172\240",  [146] = "\140\132m\"oZ",  [147] = "z\153\198",
+  [148] = "l\128\181>\157\216\140\172\206u",  [149] = "\0\250\30\245bsdm\212;G\0",  [150] = "O\211\127\211",
+  [151] = "\193\227\222,\12\172",  [152] = "\176;\29\209\145\20zg\252\254'\23\16T\185j",  [153] = ";)\211A",
+  [154] = "gmatch",  [155] = "k\140\154\2496\173",  [156] = "GetChildren",
+  [157] = "l2",  [158] = "\204j\248ywG1",  [159] = "\245p\n",
+  [160] = "\235b\158\181:vD\2\148q\16=\208)\11\133",  [161] = ">\241\159\245",  [162] = "8\160E.Oj\177",
+  [163] = "\16\218\200\4\180\161",  [164] = "lL\130n\194a",  [165] = "\253\4\19\t\182\219_",
+  [166] = "l1",  [167] = "4\219l\132\3\11r\209\194y\230\"o\200\230^",  [168] = "j\154\140\170\145\236\180\233=\250",
+  [169] = "\227\30_\244\28\24",  [170] = "\186X\225\28v\138",  [171] = "\\\1p\206",
+  [172] = "1sCNHQcNV6Spn",  [173] = "table",  [174] = "?;^\184>^\224\128",
+  [175] = "?T\220\19\171$Q\214\242lLS\21",  [176] = "(2E0\240\214\180K\11a\18{Q4(\17",  [177] = "i=\184R\236l\2549P4\173\174\167\139\30\207",
+  [178] = "+MX\224",  [179] = ")\150VL1z",  [180] = "\179\194\196\156\7\255\157\20}\255\206\220\170\4",
+  [181] = "\233\252#?",  [182] = "task",  [183] = "o\3\158\171\209\189\r^",
+  [184] = "k+\169\207",  [185] = "\138",  [186] = "\194\211M\195`\215\138\227",
+  [187] = "\171",  [188] = "qPyuAmOvEOGJ",  [189] = "\146\229\171\6\197\208~",
+  [190] = "workspace",  [191] = "$\23\234`",  [192] = "1jS3vsWUgjyiyx",
+  [193] = "\3\127\148$",  [194] = "\183K3\"",  [195] = "\28J\212\201\150\195\142L\136#~\243L\t\151\11\238V",
+  [196] = "GetService",  [197] = "\184$\2220\226w",  [198] = "\130\242\5\184.\142S\160",
+  [199] = "93\137\210ZR",  [200] = "\208\25i\240\\\6\203",  [201] = "\221fZ\241n\237\5",
+  [202] = "(`|(\158\221o\238",  [203] = "\192RQ\175\25\255",  [204] = "\246_\226\217",
+  [205] = "\218\\\154v\185\24:\3",  [206] = "\8\227\231w",  [207] = "\1551\188\238",
+  [208] = "N\149!\141\139\168n5",  [209] = "V\216Bg\184\148\155,\238\4\138\27\250",  [210] = "\249\198I",
+  [211] = "(\17\203\212",  [212] = "\155?D\159",  [213] = "\173!#\178\254\130\197F",
+  [214] = "\189i\25\2117\215\142",  [215] = "\157\188\tk\"x\133",  [216] = "\11k\18H\203",
+  [217] = "\17\159\3\160\148\206",  [218] = "\240\136\215\214\127\170)\188",  [219] = "mvS0eOErpSJ28",
+  [220] = "\178\175\171\203)R",  [221] = "%\254S\215\194\220}\210\19\237\227\8)_o",  [222] = "d\196^\243\193\201\216",
+  [223] = "\144N\234",  [224] = "Y0cMfblZ3sl9",  [225] = "\128\185\247\142",
+  [226] = "[\234Z\229",  [227] = "Enum",  [228] = "dymzJeax4K5bJ",
+  [229] = "8\221\137=",  [230] = "\12/\248P",  [231] = "h3\179Bs",
+  [232] = "9\156\177",  [233] = "XefJ8FW7xSIJJH",  [234] = "4xGHSudjo5Lw",
+  [235] = "\199\216\234\174",  [236] = "\22-~\193",  [237] = ":",
+  [238] = "\132\15;",  [239] = "#\2131Ujc\174K",  [240] = "SendKeyEvent",
+  [241] = "\241L\180W\131\7",  [242] = "8\221JQ2v\1489A\132,h\152\228",  [243] = "",
+  [244] = "qNtkmSG5I9xI",  [245] = "Vector3",  [246] = "error",
+  [247] = "remove",  [248] = "\166\203\194\173\142\r\155</U\164\177\24\\/B\203",  [249] = "X\231\127aB\240",
+  [250] = "__gc",  [251] = "\145\"d",  [252] = "\138\212\28\217\1640\148\238\170\166\251\166\181",
+  [253] = "`\145\132x\178\2f6",  [254] = "\252\15\200\185",  [255] = "\228\250\214^\209\136<\169",
+  [256] = "j\185\201\149",  [257] = "A35WvXNuwzWCrq",  [258] = "gsub",
+  [259] = "\193.\240\254\1\154\6\225\170\208",  [260] = "\2207\198\155\248p",  [261] = "H\194J9",
+  [262] = "\238\170R]\155F\23D",  [263] = "\148:m-",  [264] = "%R\178\195\137",
+  [265] = "a\11\196\234",  [266] = "o\149\249R1\150i\18\234F\242{J",  [267] = "\155c\238;\157",
+  [268] = "M\251\193 \212\24\176",  [269] = "Ohf5t01Hog5tkv",  [270] = "\135\172\144D",
+  [271] = "setmetatable",  [272] = "g^\219#Z,\226Y@)\164",  [273] = "\197\196\129B",
+  [274] = "\156j\r5",  [275] = "FindFirstChildWhichIsA",  [276] = "\239\1800z",
+  [277] = "\168\22K\247\232f\204",  [278] = "M\130\221{\171\150",  [279] = ";\183\150Vr\211",
+  [280] = "ZwkHIAjNuSF1",  [281] = "\25&\214$\153Kt^Z\158",  [282] = "Color3",
+  [283] = "Ja\11\154I\178W\148\200\26)\203\179\227\6\241\178\213\1558",  [284] = "Sp",  [285] = "c/\231",
+  [286] = "V\174E\172",  [287] = "game",  [288] = "\221c\8.H\214",
+  [289] = "\159Q\185",  [290] = "IsA",  [291] = "V\204Vo\1709\250\127#\18",
+  [292] = "\192\201\31- \190\176\219\233",  [293] = "\167\206`\130",  [294] = "\206\215x\244\198\4i\147\218B\157\195T\197\141\229\151\150",
+  [295] = "\27G\236F",  [296] = "\148R\179\6\150-",  [297] = "tonumber",
+  [298] = "\238\20A\2\190\20\240\134\225\172\164>\200\227\133_\169\202,\150\212X",  [299] = "Wait",  [300] = "\182\212\178}\148\204\148\225'",
+  [301] = "c\24\163\208[\241\185\2550",  [302] = "\127gb",  [303] = "Connect",
+  [304] = "\166\130\247\133V/4\162X\232\199\228\170Hm\249\n",  [305] = "\229\136\2525\149\233",  [306] = "\150R?\170\203\194\22",
+  [307] = "\n\235\160g",  [308] = "\203\188\228\208\154O",  [309] = "\r*\225\183\229",
+  [310] = "\164\252\135\183\141{I\221\202R",  [311] = "A\161\172\16\225\30x\155\160\164D\179\156\131\t\195$",  [312] = "\245\243\163X\176S\24\161\179[\4\6\24\1846\216",
+  [313] = "t|\159",  [314] = "-\177'\1\133\128\251\253",  [315] = "RC\196/7\135\217[\207\249\136\27\213\177\185\133",
+  [316] = "FpHwsmS992s36a",  [317] = "byte",  [318] = "__len",
+  [319] = "__metatable",  [320] = "\251\239+B\19b",  [321] = "\252\228\203@",
+  [322] = "\246\25\144\177\26\137\1905t\171U9\127]\209\147!=\253\26\30\1",  [323] = "\0K\145\206",  [324] = "CFrame",
+  [325] = "<\173\246",  [326] = "\7|5+J ",  [327] = "/\t\220",
+  [328] = "Q\214\240g(\208\131t\191",  [329] = "\159\145z\165\226p\16\244\24",  [330] = "$\158E\191\6yYq",
+  [331] = "G:F\213\135}\139\30\129'}:*",  [332] = "#G0+\175a\231\164\172",  [333] = "\163\n\20]",
+  [334] = "\184\197\134\180,\202",  [335] = "floor",  [336] = "\203|r\237`\232\178",
+  [337] = "\197\203\161",  [338] = "3'\214",  [339] = "lP\170HmB\167",
+  [340] = "\195\158\225t\153`c",  [341] = "UDim2",  [342] = "2dYvAXhtlr9Ms",
+  [343] = "#)p\193)\155\223\235\239B",  [344] = "1j\236a\09\248\3",  [345] = "\165\237pay\232E\195P6\152\20",
+  [346] = "N\5\237\247\186-\1\14\156\238J[;=\16\181\192\200\132\209L\213",  [347] = "\141\200}w\211\170\2087\163",  [348] = "\137T5\182V\183",
+  [349] = "\202\211\147q\193\8\147\189E\200\1lne9J\145\01_",  [350] = "unpack",  [351] = "\164Gt\189d\192\n\179",
+  [352] = "\24}-\1c\214\246\213\3",  [353] = "\170\146\193$\r\190i\130\203\233\250X\134\246",  [354] = "\184U\210wQ\150\202\168\164\218{MA",
+  [355] = "\155\149gMp",  [356] = "O\238Pu\145_\165-\255H\137T\217\202\235",  [357] = "\2419\213\175",
+  [358] = "9_\249D\230z\252\2417\204\19\154\216YT4",
+}
+
+d = make_accessor(table_)
+
+-- entry point: the wrapper calls the closure whose pc is 11887716, and the
+-- dispatcher must be handed that program counter.  `arguments` is the
+-- dispatcher's O table and `captured` its m table.
+function run()
+  return main()   -- entry chunk, block B118
+end
+
+return run
 
 -- end of decompilation

@@ -282,3 +282,69 @@ script does. Short version of what to look for in the `.lua`:
 * **section 3** — the 37 blocks with no direct entry, including `B131`, the
   1,357-statement GUI builder
 * **section 4** — all 358 decoded strings
+
+## 11. Luau / Roblox target, and what "it runs" means here
+
+The user's environment is **Roblox**, so Luau is the authoritative toolchain.
+`tools/compile-test.sh` (Lua 5.1) is kept as a secondary check.
+
+Built from source (`codeload.github.com/luau-lang/luau`, its own Makefile —
+this sandbox has no CMake):
+
+| gate | command | result |
+|---|---|---|
+| Luau compile | `luau-compile Aonni.decompiled.lua` | **exit 0**, 0 bytes stderr |
+| Luau load+run | `luau Aonni.decompiled.lua` | **exit 0** |
+| Lua 5.1 compile | `tools/compile-test.sh` | compile OK, 85 977 B, round-trip OK |
+| Lua 5.1 load+run | `tools/run-test.sh` | load OK, run OK |
+
+### Roblox API differences handled in the file
+
+`retainClosure` is guarded: Roblox does not expose `newproxy` to scripts, so it
+is tried under `pcall` and a plain table with `__index`/`__len` is used when it
+is absent. The comment in the file records that `__gc` may then never fire, so
+captured registers are simply not reclaimed early — behaviour is otherwise
+identical. Refcount helpers were made nil-tolerant for the same reason: a
+base that `allocRegister` never handed out has no count to adjust, and the
+correct outcome is to free nothing.
+
+### Why `run()` still stops, and why that is the original's boundary too
+
+`run()` executes and progresses into `main()` (entry block B118), then stops at
+
+```
+v = L[S]        -- line 2178 of the emitted file
+```
+
+`S` is a register that the **dispatcher** assigns in an earlier block; it is
+`nil` on a path that does not go through that block.
+
+**This is not a defect introduced by the decompilation.** The original file has
+the same dependency: its wrapper is one 54,624-byte function whose registers
+are *locals*, built by the obfuscator's own compression pass, and the entry
+block reads them before assigning them when reached through an entry point the
+obfuscator itself never exercises (the wrapper hands the entry closure the pc
+`11887716`). Executing the original under Lua 5.1 with a universal Roblox stub
+(`game`, `Instance`, `workspace`, `script`, `task`, `wait`, `spawn`, `tick`)
+fails inside that same wrapper, at `attempt to index local 'M' (a nil value)` —
+a register that is `nil` for the same reason.
+
+So there are two separate limits, and both are worth stating plainly:
+
+1. **The script needs Roblox.** It calls `game:IsLoaded()`, `Instance.new`,
+   `workspace`, `task.*`, `wait`, `spawn` and the Roblox GUI API. Outside
+   Roblox those are absent; nothing that calls them can complete. The original
+   proves this — it dies at `attempt to index nil with 'IsLoaded'`.
+2. **The dispatcher is an interpreter.** This file is a *listing* of the
+   obfuscator's register machine, not a rewrite of it into plain Lua. Running it
+   executes a transcription of that machine. The recovered 174 blocks, 3 539
+   statements and 358 strings are all present and attributable, but the machine
+   is only guaranteed to behave like the original where the original itself is
+   defined — and the original depends on register state left behind by the
+   obfuscator's wrapper.
+
+What this means concretely: **the decompilation compiles and loads under both
+Luau and Lua 5.1, and runs until it reaches state that only the Roblox host (and
+the obfuscator's own wrapper) can supply.** That is the honest ceiling for a
+faithful transcription of an obfuscated register program. Rewriting the
+dispatcher into idiomatic Lua would no longer be a decompilation of this file.

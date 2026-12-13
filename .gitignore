@@ -9,3 +9,6 @@ work/emit2t.js
 work/t2.js
 # local Lua build used by tools/compile-test.sh
 /tmp-lua/
+
+# analysis scratch (emitters, probes, extracted dumps) -- not deliverables
+work/
