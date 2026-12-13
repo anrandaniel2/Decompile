@@ -18,32 +18,26 @@
   + 33 island blocks = 174 of 174.  Nothing is left unattributed.
 
   Reading the letters
-    A, Q, X, T, e, q ...   a register SLOT in the VM, not a variable name.
-                          One slot is reused for unrelated values dozens of
-                          times, so it has no single meaning.  Registers
-                          are per-activation, so the slot is at least
-                          consistent within one function.
-    argN                  the Nth argument of the enclosing function
-    ctxN                  an upvalue of the enclosing closure
-    rN                    a register allocated by w() and never reused
-    env.NAME              a real global of the host (game, workspace, task)
-    env["<bytes>"]        a hashed table key, byte-exact, used once
+    A, Q, X, T ...   a register SLOT, not a variable name.  One slot holds
+                     unrelated values dozens of times; there is no single
+                     meaning to recover.  Slots are per-activation, so a
+                     slot is at least consistent inside one function.
+    argN             argument N of the enclosing function   (L[O[N]])
+    ctxN             upvalue N of the enclosing closure     (m[N])
+    rN               a register from w() that is never reused
+    env.NAME         a real host global (game, workspace, task)
+    env["<bytes>"]   a hashed table key, byte-exact, used once
 
   Notation
-    if pc == n     VM basic block n; `pc` is the program counter
-    pc = n         control transfer (the original `v = <program counter>`)
-    pc = c and X or Y   a conditional branch
-    argN            frame argument N          (L[O[N]])
-    env.NAME        environment lookup        (l["NAME"])
-    ctxN            captured register context (m[N])
-    rN / L[rN]      VM register slot
-    "\ddd..."       raw hashed field key, byte-exact
+    if pc == n              VM basic block n (pc = program counter)
+    pc = n                  jump (the original `v = <program counter>`)
+    pc = c and X or Y       conditional jump
 
   Accuracy
-    Statements, constants, strings and jump targets are exact; block order
-    is exact (program-counter order).  Some VM blocks are entered at a
-    mid-block program counter, so the listing keeps every statement and
-    marks the jump instead of inventing a nesting that would be wrong.
+    Statements, constants, strings and jump targets are exact, and block
+    order is exact.  143 of the 174 blocks can also be entered mid-block,
+    so the listing keeps every statement and marks the jump rather than
+    inventing a nesting that would be wrong.
 ]==]
 
 -- ============================================================================
@@ -2713,21 +2707,19 @@ end
 -- 3.  THE REMAINING 37 BLOCKS
 -- ============================================================================
 --[==[
-  174 blocks divide into three groups.  Section 2 already lists the 137 that a
-  static jump edge reaches from a function root.  The remaining 37 are here.
+  174 blocks in three groups.  Section 2 lists the 137 that a static jump
+  edge reaches from a function root; the other 37 are below.
 
-  3a  INFERRED  -- 4 blocks.  No static edge reaches them, but every static
-      successor of each one lies inside a single function, and that function
-      has no other join point: they are the merge blocks of those functions.
-      The attribution is therefore inferred, not read.
+  3a  INFERRED -- 4 blocks.  No static edge reaches them, but every static
+      successor of each lies in one function that has no other join point,
+      so they are its merge blocks.  Inferred, not read:
 
         B48 -> closure_wrap   B67 -> string_len   B82 -> main   B134 -> string_len
 
-  3b  THE UNENTERED REGION  -- 33 blocks.  No static edge from outside these
-      33 enters any of them: they are reachable only from six blocks that have
-      no predecessor at all (B2, B18, B79, B110, B128, B152).  The interpreter
-      must therefore be handed a *computed* program counter to start any of
-      them; six such computed entries exist and each opens one sub-region:
+  3b  UNENTERED -- 33 blocks.  No static edge from outside enters any of them;
+      they are reachable only from six blocks with no predecessor (B2, B18,
+      B79, B110, B128, B152).  Each of those six is a computed entry, and each
+      opens one sub-region:
 
         entry   blocks reached                              statements
         B2      2, 70, 71, 131, 148, 151                    1,431
@@ -2737,1816 +2729,1810 @@ end
         B110    9, 110                                          16
         B79     79                                               7
 
-      B131 alone is 1,357 statements -- the largest block in the file -- and
-      it is the GUI builder.  Measured, not guessed: it reads the table slots
-      for Instance x13, UDim2 x11, Color3 x10, Enum x5 and game x4.
+      B131 (1,357 statements) is the GUI builder: it reads the table slots for
+      Instance x13, UDim2 x11, Color3 x10, Enum x5 and game x4.  The other
+      blocks are the loops that drive it.
 
-      The rest of the 33 are the loops that drive it.  Only 5 of the 33 have no
-      static successor at all (they end on a value that is not a constant pc).
-
-      What the region is, then: a GUI construction body plus supporting loops,
-      started from a program counter that arrives from outside the file.  The
-      consumer side is in section 2 -- the recovered functions reference
-      workspace, Instance, fireproximityprompt, Enum, CFrame, Vector3, Connect.
-
-      The 33: 2 4 9 18 19 28 39 43 57 60 70 71 77 79 81 83 85 88 98 110 111 116 126 128 129 131 132 137 140 148 151 152 158
-
-  137 + 4 + 33 = 174, so every block in the file is accounted for.
+  137 + 4 + 33 = 174.  Both listings below are quoted raw statements, kept for
+  completeness; they are not executed and they do not form valid functions.
 ]==]
 
--- ---------------------------------------------------------------------------
--- 3a.  INFERRED JOIN BLOCKS
--- ---------------------------------------------------------------------------
--- == block B48 @4631643  -- INFERRED owner: closure_wrap
-  v = arg1   -- temp
-  s = 0
-  g = 255
-  S = v(0, 255)
-  pc = 22
-  -- .......................................
-  -- entered directly from pc <inner> (mid-block jump)
-  B = J
-  C[B] = S
-  B = nil
-
--- == block B67 @6136246  -- INFERRED owner: string_len
-  X = nil
-  F = nil
-  S = nil
-  pc = 89
-
--- == block B82 @8348316  -- INFERRED owner: main
-  pc = 133
-  -- .......................................
-  -- entered directly from pc <inner> (mid-block jump)
-  Y = b(Y)
-  V = nil
-  o = b(o)
-  f = b(f)
-  G = b(G)
-  i = b(i)
-  k = b(k)
-
--- == block B134 @13057298  -- INFERRED owner: string_len
-  e = "string"
-  pc = 101
-  -- .......................................
-  -- entered directly from pc <inner> (mid-block jump)
-  x = env.string
-  s = R
-  e = "byte"
-  H = env.string.byte
-  x = H(C, s)
-  H = arg6
-  e = arg6()
-  T = x+e
-  A = T+F
-  T = 256
-  e = 1
-  n = A%256
-  F = n
-  T = J[B]
-  x = F+1
-  s = nil
-  H = X[x]
-  A = T..H
-  J[B] = A
-
--- ---------------------------------------------------------------------------
--- 3b.  THE DISPATCH ISLAND  (program-counter order)
--- ---------------------------------------------------------------------------
 --[==[
+  3a.  INFERRED JOIN BLOCKS  (raw statements, quoted -- not executed)
+  ---------------------------------------------------------------------------
+  BLOCK B48 @4631643   INFERRED owner: closure_wrap
+  8 statements, verbatim:
+    v = arg1   -- temp
+    s = 0
+    g = 255
+    S = v(0, 255)
+    pc = 22
+    -- .......................................
+    -- entered directly from pc <inner> (mid-block jump)
+    B = J
+    C[B] = S
+    B = nil
+
+  BLOCK B67 @6136246   INFERRED owner: string_len
+  4 statements, verbatim:
+    X = nil
+    F = nil
+    S = nil
+    pc = 89
+
+  BLOCK B82 @8348316   INFERRED owner: main
+  8 statements, verbatim:
+    pc = 133
+    -- .......................................
+    -- entered directly from pc <inner> (mid-block jump)
+    Y = b(Y)
+    V = nil
+    o = b(o)
+    f = b(f)
+    G = b(G)
+    i = b(i)
+    k = b(k)
+
+  BLOCK B134 @13057298   INFERRED owner: string_len
+  21 statements, verbatim:
+    e = "string"
+    pc = 101
+    -- .......................................
+    -- entered directly from pc <inner> (mid-block jump)
+    x = env.string
+    s = R
+    e = "byte"
+    H = env.string.byte
+    x = H(C, s)
+    H = arg6
+    e = arg6()
+    T = x+e
+    A = T+F
+    T = 256
+    e = 1
+    n = A%256
+    F = n
+    T = J[B]
+    x = F+1
+    s = nil
+    H = X[x]
+    A = T..H
+    J[B] = A
+
+  ---------------------------------------------------------------------------
+  3b.  THE DISPATCH ISLAND  (program-counter order)
   Read these as one region, not as 33 functions.  The region is self-contained:
   control enters it at a pc computed at run time and leaves through B48, B67,
   B82 and B134.  Its physical order is therefore meaningless and its blocks are
   printed in pc order, grouped by the loop they belong to.
+  BLOCK B2 @413004   4 statements
+    pc = 151
+    -- .......................................
+    -- entered directly from pc <inner> (mid-block jump)
+    T = #n
+    q = 0
+    A = T==0
+
+  BLOCK B4 @611923   2 statements
+    v = true
+    pc = 85
+
+  BLOCK B9 @780490   11 statements
+    T = T+o
+    i = not G
+    A = T<=q
+    A = i and A
+    i = T>=q
+    i = G and i
+    A = i or A
+    i = 10675081
+    pc = (436070) and 110 or 9
+    -- .......................................
+    -- entered directly from pc <inner> (mid-block jump)
+    A = 436070
+    v = v or 436070   -- temp
+
+  BLOCK B18 @1806303   56 statements
+    G = "math"
+    L[r1] = H
+    Q = env.math
+    i = 100
+    G = "random"
+    v = env.math.random   -- temp
+    k = 255
+    V = 2
+    G = 1
+    Q = v(1, 100)
+    L[r2] = Q
+    i = 0
+    v = L[S]   -- temp
+    I = "tostring"
+    Y = 1
+    Q = v(0, 255)
+    L[r3] = Q
+    y = 10000
+    v = L[S]   -- temp
+    f = L[Q]
+    k = 1
+    Q = v(1, f)
+    E = 0
+    L[r4] = Q
+    Q = L[S]
+    f = Q(1, 2)
+    V = ":"
+    Q = 1
+    v = f==1   -- temp
+    Q = ":(%d*):"
+    L[r5] = v
+    j = env.tostring
+    K = L[S]
+    a = {K(0, 10000)}
+    v = "gsub"   -- temp
+    I = env.tostring(z(a))
+    v = A[v]   -- temp
+    j = ":"
+    c = I..":"
+    Y = ":"..c
+    v = v(A, ":(%d*):", Y)   -- temp
+    c = p(14035702, {S, H, R;J, B, T, v, r6;":(%d*):", ":(%d*):";":(%d*):", g})
+    V = "pcall"
+    L[r6] = v
+    Q = env.pcall
+    V = {env.pcall(c)}
+    v = {z(V)}   -- temp
+    V = v
+    v = L[v]   -- temp
+    pc = ("gsub") and 129 or 60
+
+  BLOCK B19 @2046641   3 statements
+    x = W==U
+    H = x
+    pc = 57
+
+  BLOCK B28 @2558347   3 statements
+    v = j   -- temp
+    Q = c
+    pc = 98
+
+  BLOCK B39 @3899823   59 statements
+    B = b(B)
+    s = nil
+    A = nil
+    g = b(g)
+    A = 1
+    B = nil
+    M = b(M)
+    J = b(J)
+    F = nil
+    S = b(S)
+    R = b(R)
+    s = "table"
+    g = "string"
+    X = b(X)
+    T = b(T)
+    U = nil
+    S = "math"
+    J = nil
+    n = nil
+    W = nil
+    F = "math"
+    L[r1] = B
+    L[r4] = J
+    M = env.math
+    F = "floor"
+    J = env.math.floor
+    n = {}
+    L[r5] = J
+    F = env.math
+    S = "random"
+    T = 256
+    J = env.math.random
+    S = env.table
+    s = "remove"
+    F = env.table.remove
+    s = env.string
+    g = "char"
+    S = env.string.char
+    s = 0
+    L[r6] = 0
+    W = {}
+    pc = 9
+    -- .......................................
+    -- entered directly from pc <inner> (mid-block jump)
+    s = 2
+    L[r2] = 2
+    s = {}
+    q = 256
+    L[r3] = {}
+    W = 0
+    T = 1
+    o = 1
+    T = 0
+    G = 1<0
+    T = 0
+
+  BLOCK B43 @4055534   11 statements
+    v = L[S]   -- temp
+    q = 6
+    e = 1
+    x = v(1, 6)
+    q = "l2"
+    v = "l2"   -- temp
+    env[v] = x
+    e = env.l2
+    q = 2
+    v = env.l2>2   -- temp
+    pc = ("l2") and 137 or 111
+
+  BLOCK B57 @5463090   3 statements
+    L[B] = H
+    v = L[H]   -- temp
+    pc = (v) and 77 or 4
+
+  BLOCK B60 @5813805   3 statements
+    j = L[B]
+    pc = (j) and 81 or 116
+    -- .......................................
+    -- entered directly from pc <inner> (mid-block jump)
+    c = j
+
+  BLOCK B70 @6642440   4 statements
+    T = #n
+    q = 0
+    A = T==0
+    pc = (A) and 148 or 151
+
+  BLOCK B71 @6878321   13 statements
+    F = "game"
+    M = env.game
+    pc = 131
+    -- .......................................
+    -- entered directly from pc <inner> (mid-block jump)
+    W = 28265111794537
+    S = L[X]
+    R = "|\21d\15FZ"
+    s = L[B]
+    g = s("|\21d\15FZ", 28265111794537)
+    F = S[g]
+    J = env.game[F]
+    M = "Wait"
+    M = J.Wait
+    M = M(J)
+
+  BLOCK B77 @7790550   1 statements
+    pc = 39
+
+  BLOCK B79 @7833143   7 statements
+    v = arg10   -- temp
+    B = arg11
+    C[v] = arg11
+    v = arg12   -- temp
+    B = {v(C)}
+    v = env["rPa41Um91TMbZ"]   -- temp
+    Q = {z(B)}
+    pc = nil   -- return from this function
+
+  BLOCK B81 @8288933   4 statements
+    pc = 116
+    -- .......................................
+    -- entered directly from pc <inner> (mid-block jump)
+    I = 1
+    j = V[1]
+    c = j
+
+  BLOCK B83 @8420350   1 statements
+    pc = 158
+
+  BLOCK B85 @8613997   4 statements
+    v = p(9589563, {X})   -- temp
+    x = {v()}
+    Q = {z(x)}
+    v = env["Y0cMfblZ3sl9"]   -- temp
+    pc = nil   -- return from this function
+
+  BLOCK B88 @8677282   6 statements
+    a = 2
+    K = V[2]
+    pc = 28
+    -- .......................................
+    -- entered directly from pc <inner> (mid-block jump)
+    a = L[Y]
+    I = K==a
+    c = I
+
+  BLOCK B98 @9332339   2 statements
+    pc = 82
+    -- .......................................
+    -- entered directly from pc <inner> (mid-block jump)
+    L[B] = Q
+
+  BLOCK B110 @10574589   5 statements
+    A = T
+    i = A
+    pc = 9
+    -- .......................................
+    -- entered directly from pc <inner> (mid-block jump)
+    n[A] = i
+    A = nil
+
+  BLOCK B111 @10829059   5 statements
+    q = "l2"
+    v = env.l2   -- load global
+    q = "l1"
+    env["l1"] = v
+    pc = 140
+
+  BLOCK B116 @11589673   15 statements
+    E = 1
+    L[B] = c
+    a = L[k]
+    K = a+1
+    I = V[K]
+    j = W+I
+    I = 256
+    v = j%256   -- temp
+    W = v
+    K = L[i]
+    I = U+K
+    K = 256
+    pc = 82
+    -- .......................................
+    -- entered directly from pc <inner> (mid-block jump)
+    j = I%256
+    U = j
+
+  BLOCK B126 @12276211   7 statements
+    j = v
+    a = 1
+    K = V[1]
+    a = false
+    I = K==a
+    pc = (I) and 88 or 28
+    -- .......................................
+    -- entered directly from pc <inner> (mid-block jump)
+    c = I
+
+  BLOCK B128 @12549585   3 statements
+    x = L[B]
+    pc = (x) and 19 or 57
+    -- .......................................
+    -- entered directly from pc <inner> (mid-block jump)
+    H = x
+
+  BLOCK B129 @12578794   3 statements
+    c = L[B]
+    pc = (c) and 126 or 98
+    -- .......................................
+    -- entered directly from pc <inner> (mid-block jump)
+    Q = c
+
+  BLOCK B131 @12685627   1357 statements
+    M = "game"
+    k = 1377312883329
+    R = "M\251\193 \212\24\176"
+    Y = 18653554303470
+    J = env.game
+    S = L[X]
+    s = L[B]
+    W = 22190368843869
+    U = 12608793024239
+    T = 3947397973806
+    g = s("M\251\193 \212\24\176", 22190368843869)
+    F = S[g]
+    M = "GetService"
+    M = env.game.GetService
+    M = M(env.game, F)
+    F = "game"
+    J = env.game
+    s = L[X]
+    W = "V\204Vo\1709\250\127#\18"
+    g = L[B]
+    A = "^3("
+    F = "GetService"
+    F = env.game.GetService
+    R = g("V\204Vo\1709\250\127#\18", 12608793024239)
+    S = s[R]
+    F = F(env.game, S)
+    S = "game"
+    U = "^\161\149\208\139\218\233\151\181mF\254\227\1671\198\219/\193"
+    i = 11818302985599
+    J = env.game
+    S = "GetService"
+    n = 30116866307784
+    S = env.game.GetService
+    g = L[X]
+    R = L[B]
+    W = R("^\161\149\208\139\218\233\151\181mF\254\227\1671\198\219/\193", 30116866307784)
+    n = 5656767646282
+    U = "{l\21\199\194\250\27\149\18>\170"
+    s = g[W]
+    S = S(env.game, s)
+    L[r1] = S
+    Nk = 32663113481065
+    g = L[X]
+    R = L[B]
+    W = R("{l\21\199\194\250\27\149\18>\170", 5656767646282)
+    s = g[W]
+    S = M[s]
+    L[r2] = S
+    q = 18895405228638
+    R = "Instance"
+    g = env.Instance
+    W = L[X]
+    U = L[B]
+    n = U("^3(", 3947397973806)
+    K = 27449060504045
+    T = 20926634157584
+    R = W[n]
+    S = env.Instance[R]
+    A = "\141\200}w\211\170\2087\163"
+    W = L[X]
+    U = L[B]
+    E = 22425524152522
+    n = U("\141\200}w\211\170\2087\163", 20926634157584)
+    R = W[n]
+    g = S(R)
+    W = "Instance"
+    R = env.Instance
+    U = L[X]
+    n = L[B]
+    wk = 952673714619
+    o = 33773906099567
+    T = "\197\203\161"
+    A = n("\197\203\161", 18895405228638)
+    W = U[A]
+    S = env.Instance[W]
+    T = "\r*\225\183\229"
+    U = L[X]
+    n = L[B]
+    q = 25143242681788
+    A = n("\r*\225\183\229", 25143242681788)
+    W = U[A]
+    R = S(W)
+    U = "Instance"
+    W = env.Instance
+    n = L[X]
+    A = L[B]
+    q = "3'\214"
+    T = A("3'\214", 33773906099567)
+    a = 4520926038073
+    o = 7213901548831
+    U = n[T]
+    S = env.Instance[U]
+    q = "\21\253Y\18\242\232|ZR"
+    n = L[X]
+    A = L[B]
+    T = A("\21\253Y\18\242\232|ZR", 7213901548831)
+    U = n[T]
+    W = S(U)
+    n = "Instance"
+    U = env.Instance
+    o = "\19\177\24"
+    A = L[X]
+    T = L[B]
+    q = T("\19\177\24", 11818302985599)
+    V = 12227377468989
+    n = A[q]
+    o = "\193.\240\254\1\154\6\225\170\208"
+    S = env.Instance[n]
+    A = L[X]
+    Ck = "\166\203\194\173\142\r\155</U\164\177\24\\/B\203"
+    i = 28072223847184
+    T = L[B]
+    q = T("\193.\240\254\1\154\6\225\170\208", 28072223847184)
+    n = A[q]
+    U = S(n)
+    A = "Instance"
+    L[r3] = U
+    i = "\14\193\149"
+    n = env.Instance
+    T = L[X]
+    q = L[B]
+    o = q("\14\193\149", 1377312883329)
+    i = "#)p\193)\155\223\235\239B"
+    A = T[o]
+    k = 26861018034396
+    U = env.Instance[A]
+    T = L[X]
+    q = L[B]
+    o = q("#)p\193)\155\223\235\239B", 26861018034396)
+    A = T[o]
+    T = "Instance"
+    n = U(A)
+    f = 28482897376207
+    k = "\186\233\144"
+    I = 11762735535461
+    L[r4] = n
+    A = env.Instance
+    lk = 32777148906399
+    q = L[X]
+    o = L[B]
+    i = o("\186\233\144", 28482897376207)
+    k = "\29\2v\12\223\242\138\245\151'"
+    f = 15840249093328
+    T = q[i]
+    n = env.Instance[T]
+    mk = 19860896441376
+    q = L[X]
+    o = L[B]
+    i = o("\29\2v\12\223\242\138\245\151'", 15840249093328)
+    T = q[i]
+    q = "Instance"
+    A = n(T)
+    T = env.Instance
+    o = L[X]
+    i = L[B]
+    f = "\145\"d"
+    k = i("\145\"d", 18653554303470)
+    q = o[k]
+    Y = 11667155490104
+    f = "\25&\214$\153Kt^Z\158"
+    n = env.Instance[q]
+    o = L[X]
+    i = L[B]
+    k = i("\25&\214$\153Kt^Z\158", 11667155490104)
+    q = o[k]
+    T = n(q)
+    Y = "\165\172\240"
+    L[r5] = T
+    o = "Instance"
+    q = env.Instance
+    i = L[X]
+    k = L[B]
+    f = k("\165\172\240", 12227377468989)
+    o = i[f]
+    T = env.Instance[o]
+    y = 11852816782735
+    i = L[X]
+    Y = "\210\231\180\30\183\190\3\242"
+    V = 34723087892265
+    k = L[B]
+    f = k("\210\231\180\30\183\190\3\242", 34723087892265)
+    o = i[f]
+    q = T(o)
+    i = "Color3"
+    o = env.Color3
+    V = "\206\1471\175\233b\168"
+    k = L[X]
+    f = L[B]
+    Y = f("\206\1471\175\233b\168", 11762735535461)
+    i = k[Y]
+    f = 20
+    k = 10
+    T = env.Color3[i]
+    i = 15
+    o = T(15, 10, 20)
+    k = "Color3"
+    i = env.Color3
+    I = "\208\25i\240\\\6\203"
+    f = L[X]
+    Y = L[B]
+    V = Y("\208\25i\240\\\6\203", 27449060504045)
+    k = f[V]
+    T = env.Color3[k]
+    k = 140
+    K = "g\172\242!\148.\11"
+    f = 50
+    Y = 255
+    i = T(140, 50, 255)
+    f = "Color3"
+    L[r6] = i
+    k = env.Color3
+    Y = L[X]
+    V = L[B]
+    I = V("g\172\242!\148.\11", 4520926038073)
+    f = Y[I]
+    i = env.Color3[f]
+    V = 30
+    f = 80
+    Y = 20
+    k = i(80, 20, 30)
+    Y = "Color3"
+    L[r7] = k
+    f = env.Color3
+    V = L[X]
+    a = "8\160E.Oj\177"
+    I = L[B]
+    K = I("8\160E.Oj\177", 22425524152522)
+    I = 80
+    Y = V[K]
+    k = env.Color3[Y]
+    Y = 20
+    V = 100
+    a = "k+\169\207"
+    f = k(20, 100, 80)
+    L[r8] = f
+    f = .55
+    V = L[X]
+    I = L[B]
+    E = 191798968409
+    K = I("k+\169\207", 191798968409)
+    E = "\28J\212\201\150\195\142L\136#~\243L\t\151\11\238V"
+    Y = V[K]
+    I = L[X]
+    t = "\168\22K\247\232f\204"
+    K = L[B]
+    a = K("\28J\212\201\150\195\142L\136#~\243L\t\151\11\238V", 11852816782735)
+    V = I[a]
+    g[Y] = V
+    a = "\134\252\201\253\182J"
+    V = L[X]
+    E = 7974702452353
+    I = L[B]
+    K = I("\134\252\201\253\182J", 7974702452353)
+    Y = V[K]
+    I = "game"
+    V = env.game
+    a = L[X]
+    I = "GetService"
+    E = L[B]
+    I = env.game.GetService
+    y = E("\168\22K\247\232f\204", 32777148906399)
+    K = a[y]
+    I = I(env.game, K)
+    t = "\132\15;"
+    g[Y] = I
+    V = L[X]
+    y = 3418638861879
+    I = L[B]
+    E = 4341684193253
+    a = "\246_\226\217"
+    K = I("\246_\226\217", 4341684193253)
+    Y = V[K]
+    E = "\159\145z\165\226p\16\244\24"
+    I = L[X]
+    K = L[B]
+    a = K("\159\145z\165\226p\16\244\24", 3418638861879)
+    V = I[a]
+    R[Y] = V
+    V = L[X]
+    E = 25857888595721
+    a = "\192RQ\175\25\255"
+    I = L[B]
+    K = I("\192RQ\175\25\255", 25857888595721)
+    Y = V[K]
+    E = 26532053037122
+    V = g
+    R[Y] = V
+    a = "\235b\158\181:vD\2\148q\16=\208)\11\133"
+    V = L[X]
+    I = L[B]
+    K = I("\235b\158\181:vD\2\148q\16=\208)\11\133", 26532053037122)
+    Y = V[K]
+    V = o
+    E = 16027431886119
+    a = "\184\163\163\151\236\200fU\246\138#U1\16c[\24#\24\t\253\134"
+    R[Y] = V
+    V = L[X]
+    I = L[B]
+    K = I("\184\163\163\151\236\200fU\246\138#U1\16c[\24#\24\t\253\134", 16027431886119)
+    Y = V[K]
+    E = 20790382798289
+    V = f
+    a = "N\149!\141\139\168n5"
+    R[Y] = V
+    V = L[X]
+    lk = 32188820683405
+    I = L[B]
+    K = I("N\149!\141\139\168n5", 20790382798289)
+    Y = V[K]
+    K = "UDim2"
+    I = env.UDim2
+    a = L[X]
+    E = L[B]
+    y = E("\132\15;", 32188820683405)
+    E = 0.5
+    K = a[y]
+    y = -110
+    V = env.UDim2[K]
+    a = -100
+    K = 0.5
+    I = V(0.5, -100, 0.5, -110)
+    a = "\155?D\159"
+    R[Y] = I
+    V = L[X]
+    E = 19974829876309
+    I = L[B]
+    K = I("\155?D\159", 19974829876309)
+    Y = V[K]
+    K = "UDim2"
+    lk = 6532644867042
+    Ok = 27194315256183
+    I = env.UDim2
+    t = "<\173\246"
+    a = L[X]
+    E = L[B]
+    y = E("<\173\246", 6532644867042)
+    K = a[y]
+    V = env.UDim2[K]
+    a = 200
+    K = 0
+    y = 220
+    E = 0
+    I = V(0, 200, 0, 220)
+    E = 15899853806827
+    R[Y] = I
+    V = L[X]
+    a = "O\165\191\2\142\165"
+    I = L[B]
+    K = I("O\165\191\2\142\165", 15899853806827)
+    Y = V[K]
+    a = "\19\7*9I\212\255\134\142"
+    V = true
+    R[Y] = V
+    V = L[X]
+    E = 9933700452881
+    y = "9\156\177"
+    I = L[B]
+    K = I("\19\7*9I\212\255\134\142", 9933700452881)
+    Y = V[K]
+    V = true
+    lk = "t|\159"
+    a = "\223\156&\n[\215"
+    vk = 957473407421
+    R[Y] = V
+    V = L[X]
+    I = L[B]
+    t = 23113755355659
+    E = 5122178861393
+    K = I("\223\156&\n[\215", 5122178861393)
+    Y = V[K]
+    V = R
+    I = "Instance"
+    q[Y] = V
+    V = env.Instance
+    K = L[X]
+    a = L[B]
+    E = a("9\156\177", 23113755355659)
+    I = K[E]
+    Y = env.Instance[I]
+    K = L[X]
+    a = L[B]
+    t = 21752003454865
+    y = "4\r\246i\210\207\200\164"
+    E = a("4\r\246i\210\207\200\164", 21752003454865)
+    I = K[E]
+    V = Y(I)
+    E = "k\140\154\2496\173"
+    zk = 10692161786738
+    y = 33194402724961
+    I = L[X]
+    K = L[B]
+    a = K("k\140\154\2496\173", 33194402724961)
+    Y = I[a]
+    I = R
+    V[Y] = I
+    y = 24491068238988
+    I = L[X]
+    K = L[B]
+    E = "\155c\238;\157"
+    a = K("\155c\238;\157", 24491068238988)
+    E = "\24}-\1c\214\246\213\3"
+    y = 13428649384045
+    Y = I[a]
+    I = L[r7]
+    V[Y] = I
+    I = L[X]
+    K = L[B]
+    a = K("\24}-\1c\214\246\213\3", 13428649384045)
+    y = 26492927995952
+    Y = I[a]
+    I = 1.5
+    V[Y] = 1.5
+    I = L[X]
+    K = L[B]
+    E = "\165\237pay\232E\195P6\152\20"
+    a = K("\165\237pay\232E\195P6\152\20", 26492927995952)
+    Y = I[a]
+    t = 32082203687515
+    I = .2
+    y = 5146945243484
+    V[Y] = I
+    E = "Xj\25\235"
+    I = L[X]
+    K = L[B]
+    dk = 14738446932687
+    a = K("Xj\25\235", 5146945243484)
+    Y = I[a]
+    y = "\185\224\185\149o"
+    K = L[X]
+    a = L[B]
+    E = a("\185\224\185\149o", 32082203687515)
+    I = K[E]
+    y = 2975711380841
+    W[Y] = I
+    I = L[X]
+    E = "\186X\225\28v\138"
+    K = L[B]
+    a = K("\186X\225\28v\138", 2975711380841)
+    E = "\144R\136\183\183\208\168\1821~\194H\236\202\241\142\163\241\1865\205\242"
+    Y = I[a]
+    I = R
+    y = 17374322712474
+    W[Y] = I
+    I = L[X]
+    K = L[B]
+    a = K("\144R\136\183\183\208\168\1821~\194H\236\202\241\142\163\241\1865\205\242", 17374322712474)
+    Y = I[a]
+    I = 1
+    W[Y] = 1
+    I = L[X]
+    K = L[B]
+    E = "\156j\r5"
+    y = 31620919474564
+    a = K("\156j\r5", 31620919474564)
+    Y = I[a]
+    a = "UDim2"
+    K = env.UDim2
+    E = L[X]
+    y = L[B]
+    t = y("t|\159", 14738446932687)
+    dk = "\239\1800z"
+    a = E[t]
+    I = env.UDim2[a]
+    E = 0
+    t = 30
+    a = 1
+    y = 0
+    K = I(1, 0, 0, 30)
+    W[Y] = K
+    I = L[X]
+    E = "\197\196\129B"
+    F = nil
+    K = L[B]
+    y = 9639011111304
+    a = K("\197\196\129B", 9639011111304)
+    E = "Enum"
+    Y = I[a]
+    a = env.Enum
+    y = L[X]
+    t = L[B]
+    lk = t("\239\1800z", 957473407421)
+    E = y[lk]
+    K = env.Enum[E]
+    E = L[X]
+    y = L[B]
+    lk = "\182\212\178}\148\204\148\225'"
+    dk = 1979598979993
+    t = y("\182\212\178}\148\204\148\225'", 1979598979993)
+    y = 9830810079713
+    a = E[t]
+    I = K[a]
+    W[Y] = I
+    I = L[X]
+    E = "\12/\248P"
+    K = L[B]
+    a = K("\12/\248P", 9830810079713)
+    Y = I[a]
+    K = L[X]
+    a = L[B]
+    y = "\206\215x\244\198\4i\147\218B\157\195T\197\141\229\151\150"
+    t = 12810290190157
+    E = a("\206\215x\244\198\4i\147\218B\157\195T\197\141\229\151\150", 12810290190157)
+    I = K[E]
+    E = "\233!\150\24\58\199\236Y\205"
+    lk = "\203|r\237`\232\178"
+    dk = 7423586897280
+    W[Y] = I
+    y = 9954301432347
+    I = L[X]
+    K = L[B]
+    a = K("\233!\150\24\58\199\236Y\205", 9954301432347)
+    Y = I[a]
+    a = "Color3"
+    K = env.Color3
+    E = L[X]
+    y = L[B]
+    t = y("\203|r\237`\232\178", 7423586897280)
+    a = E[t]
+    t = "a\11\196\234"
+    I = env.Color3[a]
+    E = 200
+    a = 230
+    y = 255
+    K = I(230, 200, 255)
+    W[Y] = K
+    E = "[g\137\144lg`\182"
+    y = 17151974383411
+    I = L[X]
+    K = L[B]
+    a = K("[g\137\144lg`\182", 17151974383411)
+    Y = I[a]
+    I = 15
+    W[Y] = 15
+    I = L[r4]
+    a = L[X]
+    lk = 14190829967824
+    E = L[B]
+    Y = h(772835, {X;B;r7})
+    dk = 25420131069501
+    y = E("a\11\196\234", 14190829967824)
+    K = a[y]
+    lk = "\176;\29\209\145\20zg\252\254'\23\16T\185j"
+    E = L[X]
+    y = L[B]
+    t = y("\176;\29\209\145\20zg\252\254'\23\16T\185j", 25420131069501)
+    lk = 21403957733102
+    a = E[t]
+    I[K] = a
+    I = L[r4]
+    a = L[X]
+    t = "\2520\2548\225\162"
+    E = L[B]
+    y = E("\2520\2548\225\162", 21403957733102)
+    K = a[y]
+    a = R
+    I[K] = a
+    t = "xJ\15\219hF\236\175\141r&\148\144\157\153m"
+    lk = 24124530437089
+    I = L[r4]
+    a = L[X]
+    E = L[B]
+    y = E("xJ\15\219hF\236\175\141r&\148\144\157\153m", 24124530437089)
+    t = "\238\20A\2\190\20\240\134\225\172\164>\200\227\133_\169\202, \150\212X"
+    lk = 30542309930894
+    K = a[y]
+    a = L[r8]
+    I[K] = a
+    I = L[r4]
+    a = L[X]
+    E = L[B]
+    y = E("\238\20A\2\190\20\240\134\225\172\164>\200\227\133_\169\202, \150\212X", 30542309930894)
+    K = a[y]
+    a = f
+    t = "\237\128p\211<G\237\192"
+    I[K] = a
+    I = L[r4]
+    lk = 9333340983546
+    a = L[X]
+    E = L[B]
+    y = E("\237\128p\211<G\237\192", 9333340983546)
+    K = a[y]
+    y = "UDim2"
+    E = env.UDim2
+    t = L[X]
+    lk = L[B]
+    vk = "\245p\n"
+    dk = lk("\245p\n", 10692161786738)
+    y = t[dk]
+    vk = "\166c2"
+    a = env.UDim2[y]
+    lk = .2
+    dk = 0
+    zk = 33824409238918
+    y = .1
+    t = 0
+    E = a(y, 0, lk, 0)
+    I[K] = E
+    I = L[r4]
+    lk = 28552340550639
+    a = L[X]
+    t = ">\241\159\245"
+    E = L[B]
+    y = E(">\241\159\245", 28552340550639)
+    K = a[y]
+    y = "UDim2"
+    E = env.UDim2
+    t = L[X]
+    lk = L[B]
+    dk = lk("\166c2", 33824409238918)
+    y = t[dk]
+    dk = 30
+    a = env.UDim2[y]
+    y = .8
+    lk = 0
+    t = 0
+    E = a(y, 0, 0, 30)
+    I[K] = E
+    I = L[r4]
+    t = "\148:m-"
+    a = L[X]
+    lk = 24120811170784
+    E = L[B]
+    y = E("\148:m-", 24120811170784)
+    t = "Enum"
+    K = a[y]
+    y = env.Enum
+    zk = "x:\236o"
+    lk = L[X]
+    dk = L[B]
+    vk = dk("x:\236o", 19860896441376)
+    t = lk[vk]
+    vk = "\135\226\210\";\240\164\n~\24"
+    E = env.Enum[t]
+    t = L[X]
+    lk = L[B]
+    zk = 3786982377187
+    dk = lk("\135\226\210\";\240\164\n~\24", 3786982377187)
+    y = t[dk]
+    lk = 21018642753083
+    a = E[y]
+    I[K] = a
+    t = "V\174E\172"
+    I = L[r4]
+    a = L[X]
+    E = L[B]
+    y = E("V\174E\172", 21018642753083)
+    K = a[y]
+    dk = 22836607838602
+    zk = 17455190122432
+    E = L[X]
+    y = L[B]
+    lk = "h\1352XN6\138c`\17\217R\248\239"
+    t = y("h\1352XN6\138c`\17\217R\248\239", 22836607838602)
+    a = E[t]
+    I[K] = a
+    lk = 21161305089662
+    I = L[r4]
+    a = L[X]
+    E = L[B]
+    vk = "\221fZ\241n\237\5"
+    t = "\190+b9t\235\160?2\137"
+    y = E("\190+b9t\235\160?2\137", 21161305089662)
+    K = a[y]
+    y = "Color3"
+    E = env.Color3
+    t = L[X]
+    lk = L[B]
+    dk = lk("\221fZ\241n\237\5", 17455190122432)
+    y = t[dk]
+    vk = 31222953720011
+    lk = 255
+    a = env.Color3[y]
+    y = 255
+    t = 255
+    E = a(255, 255, 255)
+    mk = 10967444476915
+    I[K] = E
+    I = L[r4]
+    a = L[X]
+    t = "\228\250\214^\209\136<\169"
+    E = L[B]
+    lk = 2390682666073
+    y = E("\228\250\214^\209\136<\169", 2390682666073)
+    dk = 30800316200966
+    K = a[y]
+    a = 14
+    I[K] = 14
+    a = "Instance"
+    K = env.Instance
+    E = L[X]
+    zk = "t/$"
+    y = L[B]
+    lk = "\241h\2"
+    t = y("\241h\2", 30800316200966)
+    a = E[t]
+    dk = 18412663529854
+    I = env.Instance[a]
+    E = L[X]
+    lk = "\191\167|S}\153\231\162"
+    y = L[B]
+    t = y("\191\167|S}\153\231\162", 18412663529854)
+    a = E[t]
+    t = "\184\197\134\180, \202"
+    K = I(a)
+    a = L[X]
+    lk = 4370281646067
+    E = L[B]
+    y = E("\184\197\134\180, \202", 4370281646067)
+    I = a[y]
+    a = L[r4]
+    K[I] = a
+    a = L[r4]
+    I = Y(a)
+    I = L[r5]
+    dk = 5446754191848
+    lk = "\n\235\160g"
+    E = L[X]
+    y = L[B]
+    t = y("\n\235\160g", 5446754191848)
+    a = E[t]
+    y = L[X]
+    dk = "m\"({\5\240*\29\211\146wd0\1998\237"
+    t = L[B]
+    lk = t("m\"({\5\240*\29\211\146wd0\1998\237", 31222953720011)
+    E = y[lk]
+    I[a] = E
+    I = L[r5]
+    E = L[X]
+    y = L[B]
+    lk = "[a/\17]\169"
+    dk = 14324583094798
+    t = y("[a/\17]\169", 14324583094798)
+    a = E[t]
+    E = R
+    I[a] = E
+    lk = "Q~\222t\230#\207\198]\143Y\180\224\7%\31"
+    I = L[r5]
+    dk = 12870341089129
+    E = L[X]
+    y = L[B]
+    t = y("Q~\222t\230#\207\198]\143Y\180\224\7%\31", 12870341089129)
+    a = E[t]
+    E = L[r8]
+    dk = 13190556014590
+    lk = "\246\25\144\177\26\137\1905t\171U9\127]\209\147!=\253\26\30\1"
+    I[a] = E
+    I = L[r5]
+    E = L[X]
+    y = L[B]
+    t = y("\246\25\144\177\26\137\1905t\171U9\127]\209\147!=\253\26\30\1", 13190556014590)
+    lk = "\240\136\215\214\127\170)\188"
+    a = E[t]
+    E = f
+    I[a] = E
+    I = L[r5]
+    E = L[X]
+    dk = 27697523405409
+    y = L[B]
+    t = y("\240\136\215\214\127\170)\188", 27697523405409)
+    a = E[t]
+    t = "UDim2"
+    y = env.UDim2
+    lk = L[X]
+    dk = L[B]
+    vk = dk("t/$", 10967444476915)
+    mk = 21913523496924
+    t = lk[vk]
+    E = env.UDim2[t]
+    vk = 0
+    t = .1
+    zk = "z\153\198"
+    lk = 0
+    dk = .4
+    y = E(t, 0, dk, 0)
+    lk = "(\17\203\212"
+    I[a] = y
+    I = L[r5]
+    T = b(r7)
+    E = L[X]
+    dk = 21690211346292
+    y = L[B]
+    t = y("(\17\203\212", 21690211346292)
+    a = E[t]
+    t = "UDim2"
+    y = env.UDim2
+    lk = L[X]
+    dk = L[B]
+    vk = dk("z\153\198", 21913523496924)
+    t = lk[vk]
+    E = env.UDim2[t]
+    lk = 0
+    t = .8
+    vk = 30
+    dk = 0
+    y = E(t, 0, 0, 30)
+    I[a] = y
+    lk = "\0K\145\206"
+    I = L[r5]
+    dk = 29854930679374
+    mk = "\154\234\198\135"
+    E = L[X]
+    y = L[B]
+    t = y("\0K\145\206", 29854930679374)
+    a = E[t]
+    lk = "Enum"
+    t = env.Enum
+    dk = L[X]
+    vk = L[B]
+    zk = vk("\154\234\198\135", 27194315256183)
+    lk = dk[zk]
+    mk = 919981375916
+    y = env.Enum[lk]
+    lk = L[X]
+    dk = L[B]
+    zk = "\204\185\183V\214\24Z\145\131f"
+    vk = dk("\204\185\183V\214\24Z\145\131f", 919981375916)
+    dk = 20090689643659
+    t = lk[vk]
+    vk = 13413900884070
+    E = y[t]
+    I[a] = E
+    I = L[r5]
+    E = L[X]
+    zk = "\253\4\19\t\182\219_"
+    lk = "\1551\188\238"
+    y = L[B]
+    t = y("\1551\188\238", 20090689643659)
+    dk = "0\1\134p\1\208\145`fn\1783\198\213"
+    a = E[t]
+    mk = 15448627485721
+    y = L[X]
+    t = L[B]
+    lk = t("0\1\134p\1\208\145`fn\1783\198\213", 13413900884070)
+    E = y[lk]
+    I[a] = E
+    I = L[r5]
+    E = L[X]
+    lk = "cp'\182\242\207u\27\148M"
+    y = L[B]
+    dk = 25044511813006
+    t = y("cp'\182\242\207u\27\148M", 25044511813006)
+    a = E[t]
+    t = "Color3"
+    y = env.Color3
+    lk = L[X]
+    dk = L[B]
+    vk = dk("\253\4\19\t\182\219_", 15448627485721)
+    t = lk[vk]
+    lk = 255
+    E = env.Color3[t]
+    dk = 255
+    t = 255
+    y = E(255, 255, 255)
+    I[a] = y
+    I = L[r5]
+    lk = "\173!#\178\254\130\197F"
+    dk = 22747241884000
+    E = L[X]
+    y = L[B]
+    vk = 552301494529
+    zk = "d\196^\243\193\201\216"
+    t = y("\173!#\178\254\130\197F", 22747241884000)
+    a = E[t]
+    E = 14
+    I[a] = 14
+    E = "Instance"
+    a = env.Instance
+    y = L[X]
+    dk = "u\7\204"
+    t = L[B]
+    lk = t("u\7\204", 552301494529)
+    vk = 8816595931145
+    E = y[lk]
+    I = env.Instance[E]
+    dk = "#\2131Ujc\174K"
+    y = L[X]
+    t = L[B]
+    lk = t("#\2131Ujc\174K", 8816595931145)
+    E = y[lk]
+    a = I(E)
+    lk = ";\183\150Vr\211"
+    mk = 16329728122292
+    vk = 28677492388905
+    dk = 21387279017703
+    E = L[X]
+    y = L[B]
+    t = y(";\183\150Vr\211", 21387279017703)
+    I = E[t]
+    E = L[r5]
+    a[I] = E
+    E = L[r5]
+    I = Y(E)
+    E = L[X]
+    y = L[B]
+    lk = "\252\228\203@"
+    dk = 24673112665313
+    t = y("\252\228\203@", 24673112665313)
+    dk = "J\156\187E\2089\201\5N"
+    I = E[t]
+    y = L[X]
+    t = L[B]
+    lk = t("J\156\187E\2089\201\5N", 28677492388905)
+    E = y[lk]
+    A[I] = E
+    E = L[X]
+    y = L[B]
+    lk = "\17\159\3\160\148\206"
+    dk = 25174261394890
+    t = y("\17\159\3\160\148\206", 25174261394890)
+    I = E[t]
+    lk = "RC\196/7\135\217[\207\249\136\27\213\177\185\133"
+    E = R
+    A[I] = E
+    E = L[X]
+    y = L[B]
+    dk = 10507383313180
+    t = y("RC\196/7\135\217[\207\249\136\27\213\177\185\133", 10507383313180)
+    I = E[t]
+    t = "Color3"
+    y = env.Color3
+    lk = L[X]
+    dk = L[B]
+    vk = dk("d\196^\243\193\201\216", 16329728122292)
+    t = lk[vk]
+    E = env.Color3[t]
+    dk = 100
+    t = 80
+    lk = 40
+    y = E(80, 40, 100)
+    lk = "\241\185\146\244\228\16\250\228\255\220\253a\229y\241\190n\15\\\183\192\209"
+    dk = 11151194379336
+    A[I] = y
+    E = L[X]
+    zk = "\128\4@"
+    y = L[B]
+    t = y("\241\185\146\244\228\16\250\228\255\220\253a\229y\241\190n\15\\\183\192\209", 11151194379336)
+    I = E[t]
+    dk = 27962573435613
+    E = f
+    A[I] = E
+    E = L[X]
+    Ok = 12213892666935
+    y = L[B]
+    lk = "\238\170R]\155F\23D"
+    t = y("\238\170R]\155F\23D", 27962573435613)
+    I = E[t]
+    t = "UDim2"
+    y = env.UDim2
+    mk = 18720410788365
+    lk = L[X]
+    dk = L[B]
+    W = nil
+    vk = dk("\128\4@", 18720410788365)
+    t = lk[vk]
+    dk = .6
+    E = env.UDim2[t]
+    vk = 0
+    t = .1
+    mk = 11190864860251
+    lk = 0
+    y = E(t, 0, dk, 0)
+    A[I] = y
+    dk = 6767138475087
+    lk = "\3\127\148$"
+    zk = "c/\231"
+    E = L[X]
+    y = L[B]
+    t = y("\3\127\148$", 6767138475087)
+    I = E[t]
+    t = "UDim2"
+    y = env.UDim2
+    lk = L[X]
+    dk = L[B]
+    vk = dk("c/\231", 11190864860251)
+    dk = 0
+    t = lk[vk]
+    E = env.UDim2[t]
+    t = .8
+    lk = 0
+    vk = 30
+    g = nil
+    y = E(t, 0, 0, 30)
+    dk = 23090692434432
+    mk = "\2419\213\175"
+    lk = "8\221\137="
+    A[I] = y
+    E = L[X]
+    y = L[B]
+    t = y("8\221\137=", 23090692434432)
+    Q = {}
+    lk = "Enum"
+    I = E[t]
+    t = env.Enum
+    dk = L[X]
+    vk = L[B]
+    zk = vk("\2419\213\175", 12213892666935)
+    lk = dk[zk]
+    zk = "P[.\222v\130\251\140\135Q"
+    y = env.Enum[lk]
+    lk = L[X]
+    mk = 7229446475046
+    dk = L[B]
+    vk = dk("P[.\222v\130\251\140\135Q", 7229446475046)
+    dk = 2230903424014
+    t = lk[vk]
+    E = y[t]
+    vk = 25084233756064
+    A[I] = E
+    lk = "O\211\127\211"
+    E = L[X]
+    y = L[B]
+    t = y("O\211\127\211", 2230903424014)
+    mk = 29928426829424
+    I = E[t]
+    y = L[X]
+    t = L[B]
+    dk = "V\216Bg\184\148\155, \238\4\138\27\250"
+    zk = "\157\188\tk\"x\133"
+    lk = t("V\216Bg\184\148\155, \238\4\138\27\250", 25084233756064)
+    E = y[lk]
+    A[I] = E
+    lk = "n\19\129\185:\148\214\182\194\252"
+    dk = 20420002489636
+    E = L[X]
+    y = L[B]
+    t = y("n\19\129\185:\148\214\182\194\252", 20420002489636)
+    I = E[t]
+    t = "Color3"
+    y = env.Color3
+    lk = L[X]
+    dk = L[B]
+    vk = dk("\157\188\tk\"x\133", 29928426829424)
+    t = lk[vk]
+    dk = 255
+    lk = 220
+    E = env.Color3[t]
+    t = 200
+    y = E(200, 220, 255)
+    dk = 867306144147
+    lk = "$\158E\191\6yYq"
+    zk = 6925841730713
+    A[I] = y
+    E = L[X]
+    vk = "/\t\220"
+    y = L[B]
+    t = y("$\158E\191\6yYq", 867306144147)
+    I = E[t]
+    E = 14
+    y = "Instance"
+    A[I] = 14
+    E = env.Instance
+    t = L[X]
+    lk = L[B]
+    dk = lk("/\t\220", 6925841730713)
+    y = t[dk]
+    I = env.Instance[y]
+    zk = 16657578237516
+    t = L[X]
+    o = nil
+    lk = L[B]
+    vk = "\3\234j\173N\254\167\23"
+    dk = lk("\3\234j\173N\254\167\23", 16657578237516)
+    y = t[dk]
+    mk = 17577559613433
+    E = I(y)
+    zk = 34120157003280
+    y = L[X]
+    vk = 30722236823522
+    dk = "\137T5\182V\183"
+    t = L[B]
+    lk = t("\137T5\182V\183", 30722236823522)
+    I = y[lk]
+    y = A
+    E[I] = y
+    I = Y(A)
+    I = L[T]
+    t = L[X]
+    vk = "\183K3\""
+    Ok = "\0\194\204"
+    lk = L[B]
+    dk = lk("\183K3\"", 34120157003280)
+    y = t[dk]
+    lk = L[X]
+    zk = "\227G\233\156\130L;U\84k\168"
+    q = nil
+    dk = L[B]
+    vk = dk("\227G\233\156\130L;U\84k\168", 17577559613433)
+    M = nil
+    t = lk[vk]
+    I[y] = t
+    I = L[T]
+    vk = "u\210\0\160\157\245"
+    zk = 15628554378349
+    t = L[X]
+    lk = L[B]
+    dk = lk("u\210\0\160\157\245", 15628554378349)
+    y = t[dk]
+    t = R
+    zk = 12349685782134
+    vk = "\169\137\234\130.\1279\22\3\168;\246\177b\177\224"
+    I[y] = t
+    I = L[T]
+    t = L[X]
+    lk = L[B]
+    dk = lk("\169\137\234\130.\1279\22\3\168;\246\177b\177\224", 12349685782134)
+    y = t[dk]
+    uk = 35096927666135
+    t = L[r8]
+    I[y] = t
+    zk = 7437699321223
+    I = L[T]
+    t = L[X]
+    lk = L[B]
+    V = nil
+    vk = "N\5\237\247\186-\1\14\156\238J[;=\16\181\192\200\132\209L\213"
+    dk = lk("N\5\237\247\186-\1\14\156\238J[;=\16\181\192\200\132\209L\213", 7437699321223)
+    zk = 31077181864071
+    y = t[dk]
+    t = f
+    I[y] = t
+    vk = "(`|(\158\221o\238"
+    I = L[T]
+    t = L[X]
+    a = nil
+    lk = L[B]
+    dk = lk("(`|(\158\221o\238", 31077181864071)
+    y = t[dk]
+    dk = "UDim2"
+    lk = env.UDim2
+    vk = L[X]
+    zk = L[B]
+    mk = zk("\0\194\204", 35096927666135)
+    dk = vk[mk]
+    vk = 0
+    zk = .8
+    t = env.UDim2[dk]
+    dk = .1
+    mk = 0
+    lk = t(dk, 0, zk, 0)
+    I[y] = lk
+    I = L[T]
+    vk = "\135\172\144D"
+    zk = 7990000815752
+    t = L[X]
+    lk = L[B]
+    dk = lk("\135\172\144D", 7990000815752)
+    uk = 4709405690000
+    y = t[dk]
+    dk = "UDim2"
+    lk = env.UDim2
+    vk = L[X]
+    zk = L[B]
+    Ok = "\249\198I"
+    mk = zk("\249\198I", 4709405690000)
+    dk = vk[mk]
+    t = env.UDim2[dk]
+    dk = .8
+    vk = 0
+    uk = "\128\185\247\142"
+    mk = 30
+    zk = 0
+    lk = t(dk, 0, 0, 30)
+    I[y] = lk
+    I = L[T]
+    t = L[X]
+    zk = 21299834578622
+    lk = L[B]
+    vk = "j\185\201\149"
+    dk = lk("j\185\201\149", 21299834578622)
+    y = t[dk]
+    vk = "Enum"
+    dk = env.Enum
+    zk = L[X]
+    mk = L[B]
+    Ok = mk("\128\185\247\142", 32663113481065)
+    uk = 33386898078906
+    vk = zk[Ok]
+    lk = env.Enum[vk]
+    vk = L[X]
+    zk = L[B]
+    Ok = ">\230(\233\183\234\227P\206\132"
+    mk = zk(">\230(\233\183\234\227P\206\132", 33386898078906)
+    dk = vk[mk]
+    zk = 11289723868297
+    t = lk[dk]
+    vk = "\23~\8+"
+    I[y] = t
+    I = L[T]
+    t = L[X]
+    lk = L[B]
+    dk = lk("\23~\8+", 11289723868297)
+    mk = 7986124689030
+    y = t[dk]
+    zk = "$\162\218\200)!\202\137j=\24\209\218\22\254a"
+    lk = L[X]
+    dk = L[B]
+    Ok = "\189i\25\2117\215\142"
+    vk = dk("$\162\218\200)!\202\137j=\24\209\218\22\254a", 7986124689030)
+    zk = 14532254095983
+    t = lk[vk]
+    vk = "\28\15#\3\8\232\204\136-{"
+    I[y] = t
+    I = L[T]
+    t = L[X]
+    lk = L[B]
+    uk = 22440918247633
+    dk = lk("\28\15#\3\8\232\204\136-{", 14532254095983)
+    y = t[dk]
+    dk = "Color3"
+    lk = env.Color3
+    vk = L[X]
+    zk = L[B]
+    mk = zk("\189i\25\2117\215\142", 22440918247633)
+    dk = vk[mk]
+    zk = 255
+    t = env.Color3[dk]
+    vk = 220
+    dk = 200
+    lk = t(200, 220, 255)
+    I[y] = lk
+    vk = "xX\18\127Oku\5"
+    I = L[T]
+    t = L[X]
+    zk = 764326019427
+    lk = L[B]
+    dk = lk("xX\18\127Oku\5", 764326019427)
+    y = t[dk]
+    zk = "\140_9"
+    t = 14
+    I[y] = 14
+    t = "Instance"
+    y = env.Instance
+    mk = 33252664884348
+    K = nil
+    lk = L[X]
+    dk = L[B]
+    vk = dk("\140_9", 33252664884348)
+    f = nil
+    t = lk[vk]
+    I = env.Instance[t]
+    lk = L[X]
+    mk = 29208056739105
+    zk = "97\\\162\7@G5"
+    dk = L[B]
+    vk = dk("97\\\162\7@G5", 29208056739105)
+    zk = 11955190879679
+    t = lk[vk]
+    y = I(t)
+    R = nil
+    vk = "\251\239+B\19b"
+    t = L[X]
+    lk = L[B]
+    dk = lk("\251\239+B\19b", 11955190879679)
+    I = t[dk]
+    t = L[T]
+    y[I] = t
+    t = L[T]
+    I = Y(t)
+    I = false
+    L[r10] = I
+    I = false
+    L[r11] = I
+    zk = r(15653121, {r3, X;B})
+    I = false
+    L[r9] = I
+    I = false
+    L[r12] = I
+    Y = nil
+    uk = p(15626922, {r13, r13, X;B})
+    mk = h(5409428, {X;B, r13;r13, r13, r3})
+    L[r13] = zk
+    L[r14] = mk
+    Ok = P(14496542, {X, B;r13, r14, r3})
+    L[r15] = Ok
+    L[r16] = uk
+    Nk = L[r4]
+    vk = b(r13)
+    Qk = L[X]
+    Lk = L[B]
+    Bk = Lk("\166\203\194\173\142\r\155</U\164\177\24\\/B\203", 952673714619)
+    Jk = Qk[Bk]
+    uk = Nk[Jk]
+    Nk = "Connect"
+    wk = 25016138624385
+    y = nil
+    Nk = uk.Connect
+    Jk = r(9888030, {r13;r4;X;B, f, r15;r8})
+    Nk = Nk(uk, Jk)
+    zk = b(r15)
+    Nk = L[r5]
+    Qk = L[X]
+    Ck = "\166\130\247\133V/4\162X\232\199\228\170Hm\249\n"
+    Lk = L[B]
+    Bk = Lk("\166\130\247\133V/4\162X\232\199\228\170Hm\249\n", 25016138624385)
+    Jk = Qk[Bk]
+    J = b(r3)
+    uk = Nk[Jk]
+    Nk = "Connect"
+    S = b(r4)
+    Ck = 8720798863324
+    Jk = P(1481310, {r13;r5, X, B, f;r16, r8})
+    Nk = uk.Connect
+    Bk = "A\161\172\16\225\30x\155\160\164D\179\156\131\t\195$"
+    Nk = Nk(uk, Jk)
+    Jk = L[X]
+    Qk = L[B]
+    lk = b(r13)
+    t = b(r13)
+    Lk = Qk("A\161\172\16\225\30x\155\160\164D\179\156\131\t\195$", 8720798863324)
+    Nk = Jk[Lk]
+    Jk = p(14227687, {zk, X, B})
+    uk = A[Nk]
+    Nk = "Connect"
+    Nk = uk.Connect
+    U = b(r5)
+    Ck = "\220\226^\tQ\164 \201I\239\166\157\128\"\30\163\21"
+    E = nil
+    Nk = Nk(uk, Jk)
+    Nk = L[T]
+    wk = 493471039717
+    Qk = L[X]
+    Lk = L[B]
+    Bk = Lk("\220\226^\tQ\164 \201I\239\166\157\128\"\30\163\21", 493471039717)
+    s = b(S)
+    Jk = Qk[Bk]
+    uk = Nk[Jk]
+    Jk = h(2518044, {r13;T, X;B, f;uk;r8})
+    v = env["jYKIhf5zD7FV"]   -- temp
+    Nk = "Connect"
+    Nk = uk.Connect
+    Nk = Nk(uk, Jk)
+    X = b(X)
+    dk = b(r13)
+    n = b(T)
+    mk = b(r16)
+    Ok = b(uk)
+    A = nil
+    i = b(r8)
+    I = b(zk)
+    B = b(B)
+    k = b(f)
+    pc = nil   -- return from this function
+
+  BLOCK B132 @12849492   2 statements
+    Q = {}
+    v = env["qPyuAmOvEOGJ"]   -- temp
+    pc = nil   -- return from this function
+
+  BLOCK B137 @13731584   8 statements
+    e = "tostring"
+    v = env.tostring   -- load global
+    o = "l1"
+    q = env.l1
+    e = v(env.l1)
+    v = "l2"   -- temp
+    env[v] = e
+    pc = 140
+
+  BLOCK B140 @13848142   1 statements
+    pc = 158
+
+  BLOCK B148 @14317284   41 statements
+    G = "setmetatable"
+    n = nil
+    A = {}
+    f = "__index"
+    I = nil
+    i = {}
+    L[r2] = {}
+    q = h(3006491, {{};g;R, M})
+    L[r3] = q
+    q = {}
+    M = b(M)
+    L[r1] = {}
+    q = env.setmetatable
+    V = "__metatable"
+    Y = L[{}]
+    k = {["__index"]=Y, ["__metatable"]=I}
+    S = nil
+    G = env.setmetatable({}, k)
+    L[X] = G
+    s = nil
+    q = D(11193336, {{};{};U;g;R, env.setmetatable})
+    U = b(U)
+    W = nil
+    o = b({})
+    F = nil
+    J = nil
+    A = b(q)
+    L[B] = q
+    R = b(R)
+    g = b(g)
+    T = b({})
+    F = "game"
+    M = env.game
+    F = "IsLoaded"
+    F = env.game.IsLoaded
+    F = F(env.game)
+    J = not F
+    pc = (nil) and 71 or 131
+
+  BLOCK B151 @14787636   12 statements
+    T = 1
+    q = #n
+    A = J(1, q)
+    T = F(n, A)
+    A = nil
+    i = 1
+    q = L[U]
+    pc = 70
+    -- .......................................
+    -- entered directly from pc <inner> (mid-block jump)
+    G = T-1
+    o = S(G)
+    q[T] = o
+    T = nil
+
+  BLOCK B152 @14868528   2 statements
+    v = true
+    pc = (true) and 83 or 85
+
+  BLOCK B158 @15152590   2 statements
+    v = true
+    pc = (true) and 43 or 132
+
 ]==]
--- == island block B2 @413004  (4 statement(s))
-  pc = 151
-  -- .......................................
-  -- entered directly from pc <inner> (mid-block jump)
-  T = #n
-  q = 0
-  A = T==0
-
--- == island block B4 @611923  (2 statement(s))
-  v = true
-  pc = 85
-
--- == island block B9 @780490  (11 statement(s))
-  T = T+o
-  i = not G
-  A = T<=q
-  A = i and A
-  i = T>=q
-  i = G and i
-  A = i or A
-  i = 10675081
-  pc = (436070) and 110 or 9
-  -- .......................................
-  -- entered directly from pc <inner> (mid-block jump)
-  A = 436070
-  v = v or 436070   -- temp
-
--- == island block B18 @1806303  (56 statement(s))
-  G = "math"
-  L[r1] = H
-  Q = env.math
-  i = 100
-  G = "random"
-  v = env.math.random   -- temp
-  k = 255
-  V = 2
-  G = 1
-  Q = v(1, 100)
-  L[r2] = Q
-  i = 0
-  v = L[S]   -- temp
-  I = "tostring"
-  Y = 1
-  Q = v(0, 255)
-  L[r3] = Q
-  y = 10000
-  v = L[S]   -- temp
-  f = L[Q]
-  k = 1
-  Q = v(1, f)
-  E = 0
-  L[r4] = Q
-  Q = L[S]
-  f = Q(1, 2)
-  V = ":"
-  Q = 1
-  v = f==1   -- temp
-  Q = ":(%d*):"
-  L[r5] = v
-  j = env.tostring
-  K = L[S]
-  a = {K(0, 10000)}
-  v = "gsub"   -- temp
-  I = env.tostring(z(a))
-  v = A[v]   -- temp
-  j = ":"
-  c = I..":"
-  Y = ":"..c
-  v = v(A, ":(%d*):", Y)   -- temp
-  c = p(14035702, {S, H, R;J, B, T, v, r6;":(%d*):", ":(%d*):";":(%d*):", g})
-  V = "pcall"
-  L[r6] = v
-  Q = env.pcall
-  V = {env.pcall(c)}
-  v = {z(V)}   -- temp
-  V = v
-  v = L[v]   -- temp
-  pc = ("gsub") and 129 or 60
-
--- == island block B19 @2046641  (3 statement(s))
-  x = W==U
-  H = x
-  pc = 57
-
--- == island block B28 @2558347  (3 statement(s))
-  v = j   -- temp
-  Q = c
-  pc = 98
-
--- == island block B39 @3899823  (59 statement(s))
-  B = b(B)
-  s = nil
-  A = nil
-  g = b(g)
-  A = 1
-  B = nil
-  M = b(M)
-  J = b(J)
-  F = nil
-  S = b(S)
-  R = b(R)
-  s = "table"
-  g = "string"
-  X = b(X)
-  T = b(T)
-  U = nil
-  S = "math"
-  J = nil
-  n = nil
-  W = nil
-  F = "math"
-  L[r1] = B
-  L[r4] = J
-  M = env.math
-  F = "floor"
-  J = env.math.floor
-  n = {}
-  L[r5] = J
-  F = env.math
-  S = "random"
-  T = 256
-  J = env.math.random
-  S = env.table
-  s = "remove"
-  F = env.table.remove
-  s = env.string
-  g = "char"
-  S = env.string.char
-  s = 0
-  L[r6] = 0
-  W = {}
-  pc = 9
-  -- .......................................
-  -- entered directly from pc <inner> (mid-block jump)
-  s = 2
-  L[r2] = 2
-  s = {}
-  q = 256
-  L[r3] = {}
-  W = 0
-  T = 1
-  o = 1
-  T = 0
-  G = 1<0
-  T = 0
-
--- == island block B43 @4055534  (11 statement(s))
-  v = L[S]   -- temp
-  q = 6
-  e = 1
-  x = v(1, 6)
-  q = "l2"
-  v = "l2"   -- temp
-  env[v] = x
-  e = env.l2
-  q = 2
-  v = env.l2>2   -- temp
-  pc = ("l2") and 137 or 111
-
--- == island block B57 @5463090  (3 statement(s))
-  L[B] = H
-  v = L[H]   -- temp
-  pc = (v) and 77 or 4
-
--- == island block B60 @5813805  (3 statement(s))
-  j = L[B]
-  pc = (j) and 81 or 116
-  -- .......................................
-  -- entered directly from pc <inner> (mid-block jump)
-  c = j
-
--- == island block B70 @6642440  (4 statement(s))
-  T = #n
-  q = 0
-  A = T==0
-  pc = (A) and 148 or 151
-
--- == island block B71 @6878321  (13 statement(s))
-  F = "game"
-  M = env.game
-  pc = 131
-  -- .......................................
-  -- entered directly from pc <inner> (mid-block jump)
-  W = 28265111794537
-  S = L[X]
-  R = "|\21d\15FZ"
-  s = L[B]
-  g = s("|\21d\15FZ", 28265111794537)
-  F = S[g]
-  J = env.game[F]
-  M = "Wait"
-  M = J.Wait
-  M = M(J)
-
--- == island block B77 @7790550  (1 statement(s))
-  pc = 39
-
--- == island block B79 @7833143  (7 statement(s))
-  v = arg10   -- temp
-  B = arg11
-  C[v] = arg11
-  v = arg12   -- temp
-  B = {v(C)}
-  v = env["rPa41Um91TMbZ"]   -- temp
-  Q = {z(B)}
-  pc = nil   -- return from this function
-
--- == island block B81 @8288933  (4 statement(s))
-  pc = 116
-  -- .......................................
-  -- entered directly from pc <inner> (mid-block jump)
-  I = 1
-  j = V[1]
-  c = j
-
--- == island block B83 @8420350  (1 statement(s))
-  pc = 158
-
--- == island block B85 @8613997  (4 statement(s))
-  v = p(9589563, {X})   -- temp
-  x = {v()}
-  Q = {z(x)}
-  v = env["Y0cMfblZ3sl9"]   -- temp
-  pc = nil   -- return from this function
-
--- == island block B88 @8677282  (6 statement(s))
-  a = 2
-  K = V[2]
-  pc = 28
-  -- .......................................
-  -- entered directly from pc <inner> (mid-block jump)
-  a = L[Y]
-  I = K==a
-  c = I
-
--- == island block B98 @9332339  (2 statement(s))
-  pc = 82
-  -- .......................................
-  -- entered directly from pc <inner> (mid-block jump)
-  L[B] = Q
-
--- == island block B110 @10574589  (5 statement(s))
-  A = T
-  i = A
-  pc = 9
-  -- .......................................
-  -- entered directly from pc <inner> (mid-block jump)
-  n[A] = i
-  A = nil
-
--- == island block B111 @10829059  (5 statement(s))
-  q = "l2"
-  v = env.l2   -- load global
-  q = "l1"
-  env["l1"] = v
-  pc = 140
-
--- == island block B116 @11589673  (15 statement(s))
-  E = 1
-  L[B] = c
-  a = L[k]
-  K = a+1
-  I = V[K]
-  j = W+I
-  I = 256
-  v = j%256   -- temp
-  W = v
-  K = L[i]
-  I = U+K
-  K = 256
-  pc = 82
-  -- .......................................
-  -- entered directly from pc <inner> (mid-block jump)
-  j = I%256
-  U = j
-
--- == island block B126 @12276211  (7 statement(s))
-  j = v
-  a = 1
-  K = V[1]
-  a = false
-  I = K==a
-  pc = (I) and 88 or 28
-  -- .......................................
-  -- entered directly from pc <inner> (mid-block jump)
-  c = I
-
--- == island block B128 @12549585  (3 statement(s))
-  x = L[B]
-  pc = (x) and 19 or 57
-  -- .......................................
-  -- entered directly from pc <inner> (mid-block jump)
-  H = x
-
--- == island block B129 @12578794  (3 statement(s))
-  c = L[B]
-  pc = (c) and 126 or 98
-  -- .......................................
-  -- entered directly from pc <inner> (mid-block jump)
-  Q = c
-
--- == island block B131 @12685627  (1357 statement(s))
-  M = "game"
-  k = 1377312883329
-  R = "M\251\193 \212\24\176"
-  Y = 18653554303470
-  J = env.game
-  S = L[X]
-  s = L[B]
-  W = 22190368843869
-  U = 12608793024239
-  T = 3947397973806
-  g = s("M\251\193 \212\24\176", 22190368843869)
-  F = S[g]
-  M = "GetService"
-  M = env.game.GetService
-  M = M(env.game, F)
-  F = "game"
-  J = env.game
-  s = L[X]
-  W = "V\204Vo\1709\250\127#\18"
-  g = L[B]
-  A = "^3("
-  F = "GetService"
-  F = env.game.GetService
-  R = g("V\204Vo\1709\250\127#\18", 12608793024239)
-  S = s[R]
-  F = F(env.game, S)
-  S = "game"
-  U = "^\161\149\208\139\218\233\151\181mF\254\227\1671\198\219/\193"
-  i = 11818302985599
-  J = env.game
-  S = "GetService"
-  n = 30116866307784
-  S = env.game.GetService
-  g = L[X]
-  R = L[B]
-  W = R("^\161\149\208\139\218\233\151\181mF\254\227\1671\198\219/\193", 30116866307784)
-  n = 5656767646282
-  U = "{l\21\199\194\250\27\149\18>\170"
-  s = g[W]
-  S = S(env.game, s)
-  L[r1] = S
-  Nk = 32663113481065
-  g = L[X]
-  R = L[B]
-  W = R("{l\21\199\194\250\27\149\18>\170", 5656767646282)
-  s = g[W]
-  S = M[s]
-  L[r2] = S
-  q = 18895405228638
-  R = "Instance"
-  g = env.Instance
-  W = L[X]
-  U = L[B]
-  n = U("^3(", 3947397973806)
-  K = 27449060504045
-  T = 20926634157584
-  R = W[n]
-  S = env.Instance[R]
-  A = "\141\200}w\211\170\2087\163"
-  W = L[X]
-  U = L[B]
-  E = 22425524152522
-  n = U("\141\200}w\211\170\2087\163", 20926634157584)
-  R = W[n]
-  g = S(R)
-  W = "Instance"
-  R = env.Instance
-  U = L[X]
-  n = L[B]
-  wk = 952673714619
-  o = 33773906099567
-  T = "\197\203\161"
-  A = n("\197\203\161", 18895405228638)
-  W = U[A]
-  S = env.Instance[W]
-  T = "\r*\225\183\229"
-  U = L[X]
-  n = L[B]
-  q = 25143242681788
-  A = n("\r*\225\183\229", 25143242681788)
-  W = U[A]
-  R = S(W)
-  U = "Instance"
-  W = env.Instance
-  n = L[X]
-  A = L[B]
-  q = "3'\214"
-  T = A("3'\214", 33773906099567)
-  a = 4520926038073
-  o = 7213901548831
-  U = n[T]
-  S = env.Instance[U]
-  q = "\21\253Y\18\242\232|ZR"
-  n = L[X]
-  A = L[B]
-  T = A("\21\253Y\18\242\232|ZR", 7213901548831)
-  U = n[T]
-  W = S(U)
-  n = "Instance"
-  U = env.Instance
-  o = "\19\177\24"
-  A = L[X]
-  T = L[B]
-  q = T("\19\177\24", 11818302985599)
-  V = 12227377468989
-  n = A[q]
-  o = "\193.\240\254\1\154\6\225\170\208"
-  S = env.Instance[n]
-  A = L[X]
-  Ck = "\166\203\194\173\142\r\155</U\164\177\24\\/B\203"
-  i = 28072223847184
-  T = L[B]
-  q = T("\193.\240\254\1\154\6\225\170\208", 28072223847184)
-  n = A[q]
-  U = S(n)
-  A = "Instance"
-  L[r3] = U
-  i = "\14\193\149"
-  n = env.Instance
-  T = L[X]
-  q = L[B]
-  o = q("\14\193\149", 1377312883329)
-  i = "#)p\193)\155\223\235\239B"
-  A = T[o]
-  k = 26861018034396
-  U = env.Instance[A]
-  T = L[X]
-  q = L[B]
-  o = q("#)p\193)\155\223\235\239B", 26861018034396)
-  A = T[o]
-  T = "Instance"
-  n = U(A)
-  f = 28482897376207
-  k = "\186\233\144"
-  I = 11762735535461
-  L[r4] = n
-  A = env.Instance
-  lk = 32777148906399
-  q = L[X]
-  o = L[B]
-  i = o("\186\233\144", 28482897376207)
-  k = "\29\2v\12\223\242\138\245\151'"
-  f = 15840249093328
-  T = q[i]
-  n = env.Instance[T]
-  mk = 19860896441376
-  q = L[X]
-  o = L[B]
-  i = o("\29\2v\12\223\242\138\245\151'", 15840249093328)
-  T = q[i]
-  q = "Instance"
-  A = n(T)
-  T = env.Instance
-  o = L[X]
-  i = L[B]
-  f = "\145\"d"
-  k = i("\145\"d", 18653554303470)
-  q = o[k]
-  Y = 11667155490104
-  f = "\25&\214$\153Kt^Z\158"
-  n = env.Instance[q]
-  o = L[X]
-  i = L[B]
-  k = i("\25&\214$\153Kt^Z\158", 11667155490104)
-  q = o[k]
-  T = n(q)
-  Y = "\165\172\240"
-  L[r5] = T
-  o = "Instance"
-  q = env.Instance
-  i = L[X]
-  k = L[B]
-  f = k("\165\172\240", 12227377468989)
-  o = i[f]
-  T = env.Instance[o]
-  y = 11852816782735
-  i = L[X]
-  Y = "\210\231\180\30\183\190\3\242"
-  V = 34723087892265
-  k = L[B]
-  f = k("\210\231\180\30\183\190\3\242", 34723087892265)
-  o = i[f]
-  q = T(o)
-  i = "Color3"
-  o = env.Color3
-  V = "\206\1471\175\233b\168"
-  k = L[X]
-  f = L[B]
-  Y = f("\206\1471\175\233b\168", 11762735535461)
-  i = k[Y]
-  f = 20
-  k = 10
-  T = env.Color3[i]
-  i = 15
-  o = T(15, 10, 20)
-  k = "Color3"
-  i = env.Color3
-  I = "\208\25i\240\\\6\203"
-  f = L[X]
-  Y = L[B]
-  V = Y("\208\25i\240\\\6\203", 27449060504045)
-  k = f[V]
-  T = env.Color3[k]
-  k = 140
-  K = "g\172\242!\148.\11"
-  f = 50
-  Y = 255
-  i = T(140, 50, 255)
-  f = "Color3"
-  L[r6] = i
-  k = env.Color3
-  Y = L[X]
-  V = L[B]
-  I = V("g\172\242!\148.\11", 4520926038073)
-  f = Y[I]
-  i = env.Color3[f]
-  V = 30
-  f = 80
-  Y = 20
-  k = i(80, 20, 30)
-  Y = "Color3"
-  L[r7] = k
-  f = env.Color3
-  V = L[X]
-  a = "8\160E.Oj\177"
-  I = L[B]
-  K = I("8\160E.Oj\177", 22425524152522)
-  I = 80
-  Y = V[K]
-  k = env.Color3[Y]
-  Y = 20
-  V = 100
-  a = "k+\169\207"
-  f = k(20, 100, 80)
-  L[r8] = f
-  f = .55
-  V = L[X]
-  I = L[B]
-  E = 191798968409
-  K = I("k+\169\207", 191798968409)
-  E = "\28J\212\201\150\195\142L\136#~\243L\t\151\11\238V"
-  Y = V[K]
-  I = L[X]
-  t = "\168\22K\247\232f\204"
-  K = L[B]
-  a = K("\28J\212\201\150\195\142L\136#~\243L\t\151\11\238V", 11852816782735)
-  V = I[a]
-  g[Y] = V
-  a = "\134\252\201\253\182J"
-  V = L[X]
-  E = 7974702452353
-  I = L[B]
-  K = I("\134\252\201\253\182J", 7974702452353)
-  Y = V[K]
-  I = "game"
-  V = env.game
-  a = L[X]
-  I = "GetService"
-  E = L[B]
-  I = env.game.GetService
-  y = E("\168\22K\247\232f\204", 32777148906399)
-  K = a[y]
-  I = I(env.game, K)
-  t = "\132\15;"
-  g[Y] = I
-  V = L[X]
-  y = 3418638861879
-  I = L[B]
-  E = 4341684193253
-  a = "\246_\226\217"
-  K = I("\246_\226\217", 4341684193253)
-  Y = V[K]
-  E = "\159\145z\165\226p\16\244\24"
-  I = L[X]
-  K = L[B]
-  a = K("\159\145z\165\226p\16\244\24", 3418638861879)
-  V = I[a]
-  R[Y] = V
-  V = L[X]
-  E = 25857888595721
-  a = "\192RQ\175\25\255"
-  I = L[B]
-  K = I("\192RQ\175\25\255", 25857888595721)
-  Y = V[K]
-  E = 26532053037122
-  V = g
-  R[Y] = V
-  a = "\235b\158\181:vD\2\148q\16=\208)\11\133"
-  V = L[X]
-  I = L[B]
-  K = I("\235b\158\181:vD\2\148q\16=\208)\11\133", 26532053037122)
-  Y = V[K]
-  V = o
-  E = 16027431886119
-  a = "\184\163\163\151\236\200fU\246\138#U1\16c[\24#\24\t\253\134"
-  R[Y] = V
-  V = L[X]
-  I = L[B]
-  K = I("\184\163\163\151\236\200fU\246\138#U1\16c[\24#\24\t\253\134", 16027431886119)
-  Y = V[K]
-  E = 20790382798289
-  V = f
-  a = "N\149!\141\139\168n5"
-  R[Y] = V
-  V = L[X]
-  lk = 32188820683405
-  I = L[B]
-  K = I("N\149!\141\139\168n5", 20790382798289)
-  Y = V[K]
-  K = "UDim2"
-  I = env.UDim2
-  a = L[X]
-  E = L[B]
-  y = E("\132\15;", 32188820683405)
-  E = 0.5
-  K = a[y]
-  y = -110
-  V = env.UDim2[K]
-  a = -100
-  K = 0.5
-  I = V(0.5, -100, 0.5, -110)
-  a = "\155?D\159"
-  R[Y] = I
-  V = L[X]
-  E = 19974829876309
-  I = L[B]
-  K = I("\155?D\159", 19974829876309)
-  Y = V[K]
-  K = "UDim2"
-  lk = 6532644867042
-  Ok = 27194315256183
-  I = env.UDim2
-  t = "<\173\246"
-  a = L[X]
-  E = L[B]
-  y = E("<\173\246", 6532644867042)
-  K = a[y]
-  V = env.UDim2[K]
-  a = 200
-  K = 0
-  y = 220
-  E = 0
-  I = V(0, 200, 0, 220)
-  E = 15899853806827
-  R[Y] = I
-  V = L[X]
-  a = "O\165\191\2\142\165"
-  I = L[B]
-  K = I("O\165\191\2\142\165", 15899853806827)
-  Y = V[K]
-  a = "\19\7*9I\212\255\134\142"
-  V = true
-  R[Y] = V
-  V = L[X]
-  E = 9933700452881
-  y = "9\156\177"
-  I = L[B]
-  K = I("\19\7*9I\212\255\134\142", 9933700452881)
-  Y = V[K]
-  V = true
-  lk = "t|\159"
-  a = "\223\156&\n[\215"
-  vk = 957473407421
-  R[Y] = V
-  V = L[X]
-  I = L[B]
-  t = 23113755355659
-  E = 5122178861393
-  K = I("\223\156&\n[\215", 5122178861393)
-  Y = V[K]
-  V = R
-  I = "Instance"
-  q[Y] = V
-  V = env.Instance
-  K = L[X]
-  a = L[B]
-  E = a("9\156\177", 23113755355659)
-  I = K[E]
-  Y = env.Instance[I]
-  K = L[X]
-  a = L[B]
-  t = 21752003454865
-  y = "4\r\246i\210\207\200\164"
-  E = a("4\r\246i\210\207\200\164", 21752003454865)
-  I = K[E]
-  V = Y(I)
-  E = "k\140\154\2496\173"
-  zk = 10692161786738
-  y = 33194402724961
-  I = L[X]
-  K = L[B]
-  a = K("k\140\154\2496\173", 33194402724961)
-  Y = I[a]
-  I = R
-  V[Y] = I
-  y = 24491068238988
-  I = L[X]
-  K = L[B]
-  E = "\155c\238;\157"
-  a = K("\155c\238;\157", 24491068238988)
-  E = "\24}-\1c\214\246\213\3"
-  y = 13428649384045
-  Y = I[a]
-  I = L[r7]
-  V[Y] = I
-  I = L[X]
-  K = L[B]
-  a = K("\24}-\1c\214\246\213\3", 13428649384045)
-  y = 26492927995952
-  Y = I[a]
-  I = 1.5
-  V[Y] = 1.5
-  I = L[X]
-  K = L[B]
-  E = "\165\237pay\232E\195P6\152\20"
-  a = K("\165\237pay\232E\195P6\152\20", 26492927995952)
-  Y = I[a]
-  t = 32082203687515
-  I = .2
-  y = 5146945243484
-  V[Y] = I
-  E = "Xj\25\235"
-  I = L[X]
-  K = L[B]
-  dk = 14738446932687
-  a = K("Xj\25\235", 5146945243484)
-  Y = I[a]
-  y = "\185\224\185\149o"
-  K = L[X]
-  a = L[B]
-  E = a("\185\224\185\149o", 32082203687515)
-  I = K[E]
-  y = 2975711380841
-  W[Y] = I
-  I = L[X]
-  E = "\186X\225\28v\138"
-  K = L[B]
-  a = K("\186X\225\28v\138", 2975711380841)
-  E = "\144R\136\183\183\208\168\1821~\194H\236\202\241\142\163\241\1865\205\242"
-  Y = I[a]
-  I = R
-  y = 17374322712474
-  W[Y] = I
-  I = L[X]
-  K = L[B]
-  a = K("\144R\136\183\183\208\168\1821~\194H\236\202\241\142\163\241\1865\205\242", 17374322712474)
-  Y = I[a]
-  I = 1
-  W[Y] = 1
-  I = L[X]
-  K = L[B]
-  E = "\156j\r5"
-  y = 31620919474564
-  a = K("\156j\r5", 31620919474564)
-  Y = I[a]
-  a = "UDim2"
-  K = env.UDim2
-  E = L[X]
-  y = L[B]
-  t = y("t|\159", 14738446932687)
-  dk = "\239\1800z"
-  a = E[t]
-  I = env.UDim2[a]
-  E = 0
-  t = 30
-  a = 1
-  y = 0
-  K = I(1, 0, 0, 30)
-  W[Y] = K
-  I = L[X]
-  E = "\197\196\129B"
-  F = nil
-  K = L[B]
-  y = 9639011111304
-  a = K("\197\196\129B", 9639011111304)
-  E = "Enum"
-  Y = I[a]
-  a = env.Enum
-  y = L[X]
-  t = L[B]
-  lk = t("\239\1800z", 957473407421)
-  E = y[lk]
-  K = env.Enum[E]
-  E = L[X]
-  y = L[B]
-  lk = "\182\212\178}\148\204\148\225'"
-  dk = 1979598979993
-  t = y("\182\212\178}\148\204\148\225'", 1979598979993)
-  y = 9830810079713
-  a = E[t]
-  I = K[a]
-  W[Y] = I
-  I = L[X]
-  E = "\12/\248P"
-  K = L[B]
-  a = K("\12/\248P", 9830810079713)
-  Y = I[a]
-  K = L[X]
-  a = L[B]
-  y = "\206\215x\244\198\4i\147\218B\157\195T\197\141\229\151\150"
-  t = 12810290190157
-  E = a("\206\215x\244\198\4i\147\218B\157\195T\197\141\229\151\150", 12810290190157)
-  I = K[E]
-  E = "\233!\150\24\58\199\236Y\205"
-  lk = "\203|r\237`\232\178"
-  dk = 7423586897280
-  W[Y] = I
-  y = 9954301432347
-  I = L[X]
-  K = L[B]
-  a = K("\233!\150\24\58\199\236Y\205", 9954301432347)
-  Y = I[a]
-  a = "Color3"
-  K = env.Color3
-  E = L[X]
-  y = L[B]
-  t = y("\203|r\237`\232\178", 7423586897280)
-  a = E[t]
-  t = "a\11\196\234"
-  I = env.Color3[a]
-  E = 200
-  a = 230
-  y = 255
-  K = I(230, 200, 255)
-  W[Y] = K
-  E = "[g\137\144lg`\182"
-  y = 17151974383411
-  I = L[X]
-  K = L[B]
-  a = K("[g\137\144lg`\182", 17151974383411)
-  Y = I[a]
-  I = 15
-  W[Y] = 15
-  I = L[r4]
-  a = L[X]
-  lk = 14190829967824
-  E = L[B]
-  Y = h(772835, {X;B;r7})
-  dk = 25420131069501
-  y = E("a\11\196\234", 14190829967824)
-  K = a[y]
-  lk = "\176;\29\209\145\20zg\252\254'\23\16T\185j"
-  E = L[X]
-  y = L[B]
-  t = y("\176;\29\209\145\20zg\252\254'\23\16T\185j", 25420131069501)
-  lk = 21403957733102
-  a = E[t]
-  I[K] = a
-  I = L[r4]
-  a = L[X]
-  t = "\2520\2548\225\162"
-  E = L[B]
-  y = E("\2520\2548\225\162", 21403957733102)
-  K = a[y]
-  a = R
-  I[K] = a
-  t = "xJ\15\219hF\236\175\141r&\148\144\157\153m"
-  lk = 24124530437089
-  I = L[r4]
-  a = L[X]
-  E = L[B]
-  y = E("xJ\15\219hF\236\175\141r&\148\144\157\153m", 24124530437089)
-  t = "\238\20A\2\190\20\240\134\225\172\164>\200\227\133_\169\202, \150\212X"
-  lk = 30542309930894
-  K = a[y]
-  a = L[r8]
-  I[K] = a
-  I = L[r4]
-  a = L[X]
-  E = L[B]
-  y = E("\238\20A\2\190\20\240\134\225\172\164>\200\227\133_\169\202, \150\212X", 30542309930894)
-  K = a[y]
-  a = f
-  t = "\237\128p\211<G\237\192"
-  I[K] = a
-  I = L[r4]
-  lk = 9333340983546
-  a = L[X]
-  E = L[B]
-  y = E("\237\128p\211<G\237\192", 9333340983546)
-  K = a[y]
-  y = "UDim2"
-  E = env.UDim2
-  t = L[X]
-  lk = L[B]
-  vk = "\245p\n"
-  dk = lk("\245p\n", 10692161786738)
-  y = t[dk]
-  vk = "\166c2"
-  a = env.UDim2[y]
-  lk = .2
-  dk = 0
-  zk = 33824409238918
-  y = .1
-  t = 0
-  E = a(y, 0, lk, 0)
-  I[K] = E
-  I = L[r4]
-  lk = 28552340550639
-  a = L[X]
-  t = ">\241\159\245"
-  E = L[B]
-  y = E(">\241\159\245", 28552340550639)
-  K = a[y]
-  y = "UDim2"
-  E = env.UDim2
-  t = L[X]
-  lk = L[B]
-  dk = lk("\166c2", 33824409238918)
-  y = t[dk]
-  dk = 30
-  a = env.UDim2[y]
-  y = .8
-  lk = 0
-  t = 0
-  E = a(y, 0, 0, 30)
-  I[K] = E
-  I = L[r4]
-  t = "\148:m-"
-  a = L[X]
-  lk = 24120811170784
-  E = L[B]
-  y = E("\148:m-", 24120811170784)
-  t = "Enum"
-  K = a[y]
-  y = env.Enum
-  zk = "x:\236o"
-  lk = L[X]
-  dk = L[B]
-  vk = dk("x:\236o", 19860896441376)
-  t = lk[vk]
-  vk = "\135\226\210\";\240\164\n~\24"
-  E = env.Enum[t]
-  t = L[X]
-  lk = L[B]
-  zk = 3786982377187
-  dk = lk("\135\226\210\";\240\164\n~\24", 3786982377187)
-  y = t[dk]
-  lk = 21018642753083
-  a = E[y]
-  I[K] = a
-  t = "V\174E\172"
-  I = L[r4]
-  a = L[X]
-  E = L[B]
-  y = E("V\174E\172", 21018642753083)
-  K = a[y]
-  dk = 22836607838602
-  zk = 17455190122432
-  E = L[X]
-  y = L[B]
-  lk = "h\1352XN6\138c`\17\217R\248\239"
-  t = y("h\1352XN6\138c`\17\217R\248\239", 22836607838602)
-  a = E[t]
-  I[K] = a
-  lk = 21161305089662
-  I = L[r4]
-  a = L[X]
-  E = L[B]
-  vk = "\221fZ\241n\237\5"
-  t = "\190+b9t\235\160?2\137"
-  y = E("\190+b9t\235\160?2\137", 21161305089662)
-  K = a[y]
-  y = "Color3"
-  E = env.Color3
-  t = L[X]
-  lk = L[B]
-  dk = lk("\221fZ\241n\237\5", 17455190122432)
-  y = t[dk]
-  vk = 31222953720011
-  lk = 255
-  a = env.Color3[y]
-  y = 255
-  t = 255
-  E = a(255, 255, 255)
-  mk = 10967444476915
-  I[K] = E
-  I = L[r4]
-  a = L[X]
-  t = "\228\250\214^\209\136<\169"
-  E = L[B]
-  lk = 2390682666073
-  y = E("\228\250\214^\209\136<\169", 2390682666073)
-  dk = 30800316200966
-  K = a[y]
-  a = 14
-  I[K] = 14
-  a = "Instance"
-  K = env.Instance
-  E = L[X]
-  zk = "t/$"
-  y = L[B]
-  lk = "\241h\2"
-  t = y("\241h\2", 30800316200966)
-  a = E[t]
-  dk = 18412663529854
-  I = env.Instance[a]
-  E = L[X]
-  lk = "\191\167|S}\153\231\162"
-  y = L[B]
-  t = y("\191\167|S}\153\231\162", 18412663529854)
-  a = E[t]
-  t = "\184\197\134\180, \202"
-  K = I(a)
-  a = L[X]
-  lk = 4370281646067
-  E = L[B]
-  y = E("\184\197\134\180, \202", 4370281646067)
-  I = a[y]
-  a = L[r4]
-  K[I] = a
-  a = L[r4]
-  I = Y(a)
-  I = L[r5]
-  dk = 5446754191848
-  lk = "\n\235\160g"
-  E = L[X]
-  y = L[B]
-  t = y("\n\235\160g", 5446754191848)
-  a = E[t]
-  y = L[X]
-  dk = "m\"({\5\240*\29\211\146wd0\1998\237"
-  t = L[B]
-  lk = t("m\"({\5\240*\29\211\146wd0\1998\237", 31222953720011)
-  E = y[lk]
-  I[a] = E
-  I = L[r5]
-  E = L[X]
-  y = L[B]
-  lk = "[a/\17]\169"
-  dk = 14324583094798
-  t = y("[a/\17]\169", 14324583094798)
-  a = E[t]
-  E = R
-  I[a] = E
-  lk = "Q~\222t\230#\207\198]\143Y\180\224\7%\31"
-  I = L[r5]
-  dk = 12870341089129
-  E = L[X]
-  y = L[B]
-  t = y("Q~\222t\230#\207\198]\143Y\180\224\7%\31", 12870341089129)
-  a = E[t]
-  E = L[r8]
-  dk = 13190556014590
-  lk = "\246\25\144\177\26\137\1905t\171U9\127]\209\147!=\253\26\30\1"
-  I[a] = E
-  I = L[r5]
-  E = L[X]
-  y = L[B]
-  t = y("\246\25\144\177\26\137\1905t\171U9\127]\209\147!=\253\26\30\1", 13190556014590)
-  lk = "\240\136\215\214\127\170)\188"
-  a = E[t]
-  E = f
-  I[a] = E
-  I = L[r5]
-  E = L[X]
-  dk = 27697523405409
-  y = L[B]
-  t = y("\240\136\215\214\127\170)\188", 27697523405409)
-  a = E[t]
-  t = "UDim2"
-  y = env.UDim2
-  lk = L[X]
-  dk = L[B]
-  vk = dk("t/$", 10967444476915)
-  mk = 21913523496924
-  t = lk[vk]
-  E = env.UDim2[t]
-  vk = 0
-  t = .1
-  zk = "z\153\198"
-  lk = 0
-  dk = .4
-  y = E(t, 0, dk, 0)
-  lk = "(\17\203\212"
-  I[a] = y
-  I = L[r5]
-  T = b(r7)
-  E = L[X]
-  dk = 21690211346292
-  y = L[B]
-  t = y("(\17\203\212", 21690211346292)
-  a = E[t]
-  t = "UDim2"
-  y = env.UDim2
-  lk = L[X]
-  dk = L[B]
-  vk = dk("z\153\198", 21913523496924)
-  t = lk[vk]
-  E = env.UDim2[t]
-  lk = 0
-  t = .8
-  vk = 30
-  dk = 0
-  y = E(t, 0, 0, 30)
-  I[a] = y
-  lk = "\0K\145\206"
-  I = L[r5]
-  dk = 29854930679374
-  mk = "\154\234\198\135"
-  E = L[X]
-  y = L[B]
-  t = y("\0K\145\206", 29854930679374)
-  a = E[t]
-  lk = "Enum"
-  t = env.Enum
-  dk = L[X]
-  vk = L[B]
-  zk = vk("\154\234\198\135", 27194315256183)
-  lk = dk[zk]
-  mk = 919981375916
-  y = env.Enum[lk]
-  lk = L[X]
-  dk = L[B]
-  zk = "\204\185\183V\214\24Z\145\131f"
-  vk = dk("\204\185\183V\214\24Z\145\131f", 919981375916)
-  dk = 20090689643659
-  t = lk[vk]
-  vk = 13413900884070
-  E = y[t]
-  I[a] = E
-  I = L[r5]
-  E = L[X]
-  zk = "\253\4\19\t\182\219_"
-  lk = "\1551\188\238"
-  y = L[B]
-  t = y("\1551\188\238", 20090689643659)
-  dk = "0\1\134p\1\208\145`fn\1783\198\213"
-  a = E[t]
-  mk = 15448627485721
-  y = L[X]
-  t = L[B]
-  lk = t("0\1\134p\1\208\145`fn\1783\198\213", 13413900884070)
-  E = y[lk]
-  I[a] = E
-  I = L[r5]
-  E = L[X]
-  lk = "cp'\182\242\207u\27\148M"
-  y = L[B]
-  dk = 25044511813006
-  t = y("cp'\182\242\207u\27\148M", 25044511813006)
-  a = E[t]
-  t = "Color3"
-  y = env.Color3
-  lk = L[X]
-  dk = L[B]
-  vk = dk("\253\4\19\t\182\219_", 15448627485721)
-  t = lk[vk]
-  lk = 255
-  E = env.Color3[t]
-  dk = 255
-  t = 255
-  y = E(255, 255, 255)
-  I[a] = y
-  I = L[r5]
-  lk = "\173!#\178\254\130\197F"
-  dk = 22747241884000
-  E = L[X]
-  y = L[B]
-  vk = 552301494529
-  zk = "d\196^\243\193\201\216"
-  t = y("\173!#\178\254\130\197F", 22747241884000)
-  a = E[t]
-  E = 14
-  I[a] = 14
-  E = "Instance"
-  a = env.Instance
-  y = L[X]
-  dk = "u\7\204"
-  t = L[B]
-  lk = t("u\7\204", 552301494529)
-  vk = 8816595931145
-  E = y[lk]
-  I = env.Instance[E]
-  dk = "#\2131Ujc\174K"
-  y = L[X]
-  t = L[B]
-  lk = t("#\2131Ujc\174K", 8816595931145)
-  E = y[lk]
-  a = I(E)
-  lk = ";\183\150Vr\211"
-  mk = 16329728122292
-  vk = 28677492388905
-  dk = 21387279017703
-  E = L[X]
-  y = L[B]
-  t = y(";\183\150Vr\211", 21387279017703)
-  I = E[t]
-  E = L[r5]
-  a[I] = E
-  E = L[r5]
-  I = Y(E)
-  E = L[X]
-  y = L[B]
-  lk = "\252\228\203@"
-  dk = 24673112665313
-  t = y("\252\228\203@", 24673112665313)
-  dk = "J\156\187E\2089\201\5N"
-  I = E[t]
-  y = L[X]
-  t = L[B]
-  lk = t("J\156\187E\2089\201\5N", 28677492388905)
-  E = y[lk]
-  A[I] = E
-  E = L[X]
-  y = L[B]
-  lk = "\17\159\3\160\148\206"
-  dk = 25174261394890
-  t = y("\17\159\3\160\148\206", 25174261394890)
-  I = E[t]
-  lk = "RC\196/7\135\217[\207\249\136\27\213\177\185\133"
-  E = R
-  A[I] = E
-  E = L[X]
-  y = L[B]
-  dk = 10507383313180
-  t = y("RC\196/7\135\217[\207\249\136\27\213\177\185\133", 10507383313180)
-  I = E[t]
-  t = "Color3"
-  y = env.Color3
-  lk = L[X]
-  dk = L[B]
-  vk = dk("d\196^\243\193\201\216", 16329728122292)
-  t = lk[vk]
-  E = env.Color3[t]
-  dk = 100
-  t = 80
-  lk = 40
-  y = E(80, 40, 100)
-  lk = "\241\185\146\244\228\16\250\228\255\220\253a\229y\241\190n\15\\\183\192\209"
-  dk = 11151194379336
-  A[I] = y
-  E = L[X]
-  zk = "\128\4@"
-  y = L[B]
-  t = y("\241\185\146\244\228\16\250\228\255\220\253a\229y\241\190n\15\\\183\192\209", 11151194379336)
-  I = E[t]
-  dk = 27962573435613
-  E = f
-  A[I] = E
-  E = L[X]
-  Ok = 12213892666935
-  y = L[B]
-  lk = "\238\170R]\155F\23D"
-  t = y("\238\170R]\155F\23D", 27962573435613)
-  I = E[t]
-  t = "UDim2"
-  y = env.UDim2
-  mk = 18720410788365
-  lk = L[X]
-  dk = L[B]
-  W = nil
-  vk = dk("\128\4@", 18720410788365)
-  t = lk[vk]
-  dk = .6
-  E = env.UDim2[t]
-  vk = 0
-  t = .1
-  mk = 11190864860251
-  lk = 0
-  y = E(t, 0, dk, 0)
-  A[I] = y
-  dk = 6767138475087
-  lk = "\3\127\148$"
-  zk = "c/\231"
-  E = L[X]
-  y = L[B]
-  t = y("\3\127\148$", 6767138475087)
-  I = E[t]
-  t = "UDim2"
-  y = env.UDim2
-  lk = L[X]
-  dk = L[B]
-  vk = dk("c/\231", 11190864860251)
-  dk = 0
-  t = lk[vk]
-  E = env.UDim2[t]
-  t = .8
-  lk = 0
-  vk = 30
-  g = nil
-  y = E(t, 0, 0, 30)
-  dk = 23090692434432
-  mk = "\2419\213\175"
-  lk = "8\221\137="
-  A[I] = y
-  E = L[X]
-  y = L[B]
-  t = y("8\221\137=", 23090692434432)
-  Q = {}
-  lk = "Enum"
-  I = E[t]
-  t = env.Enum
-  dk = L[X]
-  vk = L[B]
-  zk = vk("\2419\213\175", 12213892666935)
-  lk = dk[zk]
-  zk = "P[.\222v\130\251\140\135Q"
-  y = env.Enum[lk]
-  lk = L[X]
-  mk = 7229446475046
-  dk = L[B]
-  vk = dk("P[.\222v\130\251\140\135Q", 7229446475046)
-  dk = 2230903424014
-  t = lk[vk]
-  E = y[t]
-  vk = 25084233756064
-  A[I] = E
-  lk = "O\211\127\211"
-  E = L[X]
-  y = L[B]
-  t = y("O\211\127\211", 2230903424014)
-  mk = 29928426829424
-  I = E[t]
-  y = L[X]
-  t = L[B]
-  dk = "V\216Bg\184\148\155, \238\4\138\27\250"
-  zk = "\157\188\tk\"x\133"
-  lk = t("V\216Bg\184\148\155, \238\4\138\27\250", 25084233756064)
-  E = y[lk]
-  A[I] = E
-  lk = "n\19\129\185:\148\214\182\194\252"
-  dk = 20420002489636
-  E = L[X]
-  y = L[B]
-  t = y("n\19\129\185:\148\214\182\194\252", 20420002489636)
-  I = E[t]
-  t = "Color3"
-  y = env.Color3
-  lk = L[X]
-  dk = L[B]
-  vk = dk("\157\188\tk\"x\133", 29928426829424)
-  t = lk[vk]
-  dk = 255
-  lk = 220
-  E = env.Color3[t]
-  t = 200
-  y = E(200, 220, 255)
-  dk = 867306144147
-  lk = "$\158E\191\6yYq"
-  zk = 6925841730713
-  A[I] = y
-  E = L[X]
-  vk = "/\t\220"
-  y = L[B]
-  t = y("$\158E\191\6yYq", 867306144147)
-  I = E[t]
-  E = 14
-  y = "Instance"
-  A[I] = 14
-  E = env.Instance
-  t = L[X]
-  lk = L[B]
-  dk = lk("/\t\220", 6925841730713)
-  y = t[dk]
-  I = env.Instance[y]
-  zk = 16657578237516
-  t = L[X]
-  o = nil
-  lk = L[B]
-  vk = "\3\234j\173N\254\167\23"
-  dk = lk("\3\234j\173N\254\167\23", 16657578237516)
-  y = t[dk]
-  mk = 17577559613433
-  E = I(y)
-  zk = 34120157003280
-  y = L[X]
-  vk = 30722236823522
-  dk = "\137T5\182V\183"
-  t = L[B]
-  lk = t("\137T5\182V\183", 30722236823522)
-  I = y[lk]
-  y = A
-  E[I] = y
-  I = Y(A)
-  I = L[T]
-  t = L[X]
-  vk = "\183K3\""
-  Ok = "\0\194\204"
-  lk = L[B]
-  dk = lk("\183K3\"", 34120157003280)
-  y = t[dk]
-  lk = L[X]
-  zk = "\227G\233\156\130L;U\84k\168"
-  q = nil
-  dk = L[B]
-  vk = dk("\227G\233\156\130L;U\84k\168", 17577559613433)
-  M = nil
-  t = lk[vk]
-  I[y] = t
-  I = L[T]
-  vk = "u\210\0\160\157\245"
-  zk = 15628554378349
-  t = L[X]
-  lk = L[B]
-  dk = lk("u\210\0\160\157\245", 15628554378349)
-  y = t[dk]
-  t = R
-  zk = 12349685782134
-  vk = "\169\137\234\130.\1279\22\3\168;\246\177b\177\224"
-  I[y] = t
-  I = L[T]
-  t = L[X]
-  lk = L[B]
-  dk = lk("\169\137\234\130.\1279\22\3\168;\246\177b\177\224", 12349685782134)
-  y = t[dk]
-  uk = 35096927666135
-  t = L[r8]
-  I[y] = t
-  zk = 7437699321223
-  I = L[T]
-  t = L[X]
-  lk = L[B]
-  V = nil
-  vk = "N\5\237\247\186-\1\14\156\238J[;=\16\181\192\200\132\209L\213"
-  dk = lk("N\5\237\247\186-\1\14\156\238J[;=\16\181\192\200\132\209L\213", 7437699321223)
-  zk = 31077181864071
-  y = t[dk]
-  t = f
-  I[y] = t
-  vk = "(`|(\158\221o\238"
-  I = L[T]
-  t = L[X]
-  a = nil
-  lk = L[B]
-  dk = lk("(`|(\158\221o\238", 31077181864071)
-  y = t[dk]
-  dk = "UDim2"
-  lk = env.UDim2
-  vk = L[X]
-  zk = L[B]
-  mk = zk("\0\194\204", 35096927666135)
-  dk = vk[mk]
-  vk = 0
-  zk = .8
-  t = env.UDim2[dk]
-  dk = .1
-  mk = 0
-  lk = t(dk, 0, zk, 0)
-  I[y] = lk
-  I = L[T]
-  vk = "\135\172\144D"
-  zk = 7990000815752
-  t = L[X]
-  lk = L[B]
-  dk = lk("\135\172\144D", 7990000815752)
-  uk = 4709405690000
-  y = t[dk]
-  dk = "UDim2"
-  lk = env.UDim2
-  vk = L[X]
-  zk = L[B]
-  Ok = "\249\198I"
-  mk = zk("\249\198I", 4709405690000)
-  dk = vk[mk]
-  t = env.UDim2[dk]
-  dk = .8
-  vk = 0
-  uk = "\128\185\247\142"
-  mk = 30
-  zk = 0
-  lk = t(dk, 0, 0, 30)
-  I[y] = lk
-  I = L[T]
-  t = L[X]
-  zk = 21299834578622
-  lk = L[B]
-  vk = "j\185\201\149"
-  dk = lk("j\185\201\149", 21299834578622)
-  y = t[dk]
-  vk = "Enum"
-  dk = env.Enum
-  zk = L[X]
-  mk = L[B]
-  Ok = mk("\128\185\247\142", 32663113481065)
-  uk = 33386898078906
-  vk = zk[Ok]
-  lk = env.Enum[vk]
-  vk = L[X]
-  zk = L[B]
-  Ok = ">\230(\233\183\234\227P\206\132"
-  mk = zk(">\230(\233\183\234\227P\206\132", 33386898078906)
-  dk = vk[mk]
-  zk = 11289723868297
-  t = lk[dk]
-  vk = "\23~\8+"
-  I[y] = t
-  I = L[T]
-  t = L[X]
-  lk = L[B]
-  dk = lk("\23~\8+", 11289723868297)
-  mk = 7986124689030
-  y = t[dk]
-  zk = "$\162\218\200)!\202\137j=\24\209\218\22\254a"
-  lk = L[X]
-  dk = L[B]
-  Ok = "\189i\25\2117\215\142"
-  vk = dk("$\162\218\200)!\202\137j=\24\209\218\22\254a", 7986124689030)
-  zk = 14532254095983
-  t = lk[vk]
-  vk = "\28\15#\3\8\232\204\136-{"
-  I[y] = t
-  I = L[T]
-  t = L[X]
-  lk = L[B]
-  uk = 22440918247633
-  dk = lk("\28\15#\3\8\232\204\136-{", 14532254095983)
-  y = t[dk]
-  dk = "Color3"
-  lk = env.Color3
-  vk = L[X]
-  zk = L[B]
-  mk = zk("\189i\25\2117\215\142", 22440918247633)
-  dk = vk[mk]
-  zk = 255
-  t = env.Color3[dk]
-  vk = 220
-  dk = 200
-  lk = t(200, 220, 255)
-  I[y] = lk
-  vk = "xX\18\127Oku\5"
-  I = L[T]
-  t = L[X]
-  zk = 764326019427
-  lk = L[B]
-  dk = lk("xX\18\127Oku\5", 764326019427)
-  y = t[dk]
-  zk = "\140_9"
-  t = 14
-  I[y] = 14
-  t = "Instance"
-  y = env.Instance
-  mk = 33252664884348
-  K = nil
-  lk = L[X]
-  dk = L[B]
-  vk = dk("\140_9", 33252664884348)
-  f = nil
-  t = lk[vk]
-  I = env.Instance[t]
-  lk = L[X]
-  mk = 29208056739105
-  zk = "97\\\162\7@G5"
-  dk = L[B]
-  vk = dk("97\\\162\7@G5", 29208056739105)
-  zk = 11955190879679
-  t = lk[vk]
-  y = I(t)
-  R = nil
-  vk = "\251\239+B\19b"
-  t = L[X]
-  lk = L[B]
-  dk = lk("\251\239+B\19b", 11955190879679)
-  I = t[dk]
-  t = L[T]
-  y[I] = t
-  t = L[T]
-  I = Y(t)
-  I = false
-  L[r10] = I
-  I = false
-  L[r11] = I
-  zk = r(15653121, {r3, X;B})
-  I = false
-  L[r9] = I
-  I = false
-  L[r12] = I
-  Y = nil
-  uk = p(15626922, {r13, r13, X;B})
-  mk = h(5409428, {X;B, r13;r13, r13, r3})
-  L[r13] = zk
-  L[r14] = mk
-  Ok = P(14496542, {X, B;r13, r14, r3})
-  L[r15] = Ok
-  L[r16] = uk
-  Nk = L[r4]
-  vk = b(r13)
-  Qk = L[X]
-  Lk = L[B]
-  Bk = Lk("\166\203\194\173\142\r\155</U\164\177\24\\/B\203", 952673714619)
-  Jk = Qk[Bk]
-  uk = Nk[Jk]
-  Nk = "Connect"
-  wk = 25016138624385
-  y = nil
-  Nk = uk.Connect
-  Jk = r(9888030, {r13;r4;X;B, f, r15;r8})
-  Nk = Nk(uk, Jk)
-  zk = b(r15)
-  Nk = L[r5]
-  Qk = L[X]
-  Ck = "\166\130\247\133V/4\162X\232\199\228\170Hm\249\n"
-  Lk = L[B]
-  Bk = Lk("\166\130\247\133V/4\162X\232\199\228\170Hm\249\n", 25016138624385)
-  Jk = Qk[Bk]
-  J = b(r3)
-  uk = Nk[Jk]
-  Nk = "Connect"
-  S = b(r4)
-  Ck = 8720798863324
-  Jk = P(1481310, {r13;r5, X, B, f;r16, r8})
-  Nk = uk.Connect
-  Bk = "A\161\172\16\225\30x\155\160\164D\179\156\131\t\195$"
-  Nk = Nk(uk, Jk)
-  Jk = L[X]
-  Qk = L[B]
-  lk = b(r13)
-  t = b(r13)
-  Lk = Qk("A\161\172\16\225\30x\155\160\164D\179\156\131\t\195$", 8720798863324)
-  Nk = Jk[Lk]
-  Jk = p(14227687, {zk, X, B})
-  uk = A[Nk]
-  Nk = "Connect"
-  Nk = uk.Connect
-  U = b(r5)
-  Ck = "\220\226^\tQ\164 \201I\239\166\157\128\"\30\163\21"
-  E = nil
-  Nk = Nk(uk, Jk)
-  Nk = L[T]
-  wk = 493471039717
-  Qk = L[X]
-  Lk = L[B]
-  Bk = Lk("\220\226^\tQ\164 \201I\239\166\157\128\"\30\163\21", 493471039717)
-  s = b(S)
-  Jk = Qk[Bk]
-  uk = Nk[Jk]
-  Jk = h(2518044, {r13;T, X;B, f;uk;r8})
-  v = env["jYKIhf5zD7FV"]   -- temp
-  Nk = "Connect"
-  Nk = uk.Connect
-  Nk = Nk(uk, Jk)
-  X = b(X)
-  dk = b(r13)
-  n = b(T)
-  mk = b(r16)
-  Ok = b(uk)
-  A = nil
-  i = b(r8)
-  I = b(zk)
-  B = b(B)
-  k = b(f)
-  pc = nil   -- return from this function
-
--- == island block B132 @12849492  (2 statement(s))
-  Q = {}
-  v = env["qPyuAmOvEOGJ"]   -- temp
-  pc = nil   -- return from this function
-
--- == island block B137 @13731584  (8 statement(s))
-  e = "tostring"
-  v = env.tostring   -- load global
-  o = "l1"
-  q = env.l1
-  e = v(env.l1)
-  v = "l2"   -- temp
-  env[v] = e
-  pc = 140
-
--- == island block B140 @13848142  (1 statement(s))
-  pc = 158
-
--- == island block B148 @14317284  (41 statement(s))
-  G = "setmetatable"
-  n = nil
-  A = {}
-  f = "__index"
-  I = nil
-  i = {}
-  L[r2] = {}
-  q = h(3006491, {{};g;R, M})
-  L[r3] = q
-  q = {}
-  M = b(M)
-  L[r1] = {}
-  q = env.setmetatable
-  V = "__metatable"
-  Y = L[{}]
-  k = {["__index"]=Y, ["__metatable"]=I}
-  S = nil
-  G = env.setmetatable({}, k)
-  L[X] = G
-  s = nil
-  q = D(11193336, {{};{};U;g;R, env.setmetatable})
-  U = b(U)
-  W = nil
-  o = b({})
-  F = nil
-  J = nil
-  A = b(q)
-  L[B] = q
-  R = b(R)
-  g = b(g)
-  T = b({})
-  F = "game"
-  M = env.game
-  F = "IsLoaded"
-  F = env.game.IsLoaded
-  F = F(env.game)
-  J = not F
-  pc = (nil) and 71 or 131
-
--- == island block B151 @14787636  (12 statement(s))
-  T = 1
-  q = #n
-  A = J(1, q)
-  T = F(n, A)
-  A = nil
-  i = 1
-  q = L[U]
-  pc = 70
-  -- .......................................
-  -- entered directly from pc <inner> (mid-block jump)
-  G = T-1
-  o = S(G)
-  q[T] = o
-  T = nil
-
--- == island block B152 @14868528  (2 statement(s))
-  v = true
-  pc = (true) and 83 or 85
-
--- == island block B158 @15152590  (2 statement(s))
-  v = true
-  pc = (true) and 43 or 132
 
 -- ============================================================================
 -- 4.  STRING TABLE

@@ -17,7 +17,8 @@ that's expected — read this instead.
 | where they came from | 174 code blocks, **all 174 accounted for** |
 | strings recovered | 358 strings, decoded exactly, **358/358 verified** |
 | syntax check | parses as valid Lua, 0 errors |
-| **compiler test** | **compiles with the real PUC-Rio Lua 5.1 compiler**, 122,783 bytes of bytecode, and the bytecode round-trips |
+| **compiler test** | **compiles with the real PUC-Rio Lua 5.1 compiler** and the bytecode round-trips |
+| **run test** | **executes without a runtime error** — `sh tools/run-test.sh` |
 
 Nothing is summarised or skipped. Every instruction in the original appears in
 the output. The 41 "register allocations" aren't missing — they became the

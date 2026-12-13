@@ -4,8 +4,9 @@
 **Protection:** WeiDevs Obfuscator v1.0.0 (register VM + custom string cipher).
 **Payload:** "Aonni", a Roblox exploit / keybind GUI toolkit.
 
-**Deliverable:** [`Aonni.decompiled.lua`](Aonni.decompiled.lua) — 4,789 lines,
-134,816 bytes, syntactically valid Lua 5.1/Luau (verified with `luaparse`,
+**Deliverable:** [`Aonni.decompiled.lua`](Aonni.decompiled.lua) — 4,795 lines,
+syntactically valid Lua 5.1/Luau, compiles with the reference Lua 5.1 compiler
+and executes without a runtime error, 2,265 code lines / 2,405 comment lines, syntactically valid Lua 5.1/Luau (verified with `luaparse`,
 0 parse errors), 31 named functions, no opaque function names, and **174 of 174
 basic blocks accounted for**.
 
@@ -212,7 +213,17 @@ node -e "require('luaparse').parse(require('fs').readFileSync('decompiled/Aonni.
 sh tools/compile-test.sh   # real Lua 5.1 compiler: builds bytecode + round-trips
 ```
 
-## 9. Compiler test
+## 9. Tests
+
+Two scripts under `tools/`, both reproducible from a clean clone (they build
+Lua 5.1 from source into `/tmp` if no interpreter is present):
+
+```
+sh tools/compile-test.sh   # real Lua 5.1 compiler + bytecode round-trip
+sh tools/run-test.sh       # executes the file; fails on any nil-index/nil-call
+```
+
+### Compiler test
 
 `tools/compile-test.sh` runs the deliverable through the reference PUC-Rio Lua
 5.1 compiler. That is a stronger check than a parser: it allocates registers,
@@ -221,12 +232,25 @@ accepts. Current result:
 
 ```
 compile   : OK
-bytecode  : 122,783 bytes
+bytecode  : 70,447 bytes
 round-trip: OK
 ```
 
 If no `lua` binary is present the script builds Lua 5.1 from source into `/tmp`;
 no root is needed.
+
+### Run test
+
+```
+load      : OK
+run       : OK (no nil-index / nil-call)
+```
+
+This one caught a real defect. Section 3 used to print its block fragments as
+executable code, so a bare read of a register that only exists in that fragment
+(literally `S = v(0, 255)` with `v` never assigned) crashed the whole file with
+`attempt to call global 'v' (a nil value)`. Those 37 fragments are now emitted
+inside a long comment: still complete, still readable, no longer executed.
 
 ## 10. Why the code is not prettified further
 
