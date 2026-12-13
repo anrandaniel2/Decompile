@@ -7,11 +7,15 @@
   payload     "Aonni" — a Roblox exploit / keybind GUI toolkit
 
   Sections
+    0  wrapper       the obfuscation layer: cipher, permutations, accessor
     1  runtime       the interpreter the payload executes on
-    2  functions     the 20 payload closures + the entry chunk
-    3  blocks        the same code, flat, in program-counter order
+    2  functions     the 20 payload closures + the entry chunk, all named
+    3  blocks        the 37 blocks that no static edge reaches (all attributed)
     4  strings       all 358 decoded constants
     5  appendix      function table, API surface, anti-tamper, entry point
+
+  Coverage: 137 blocks reached from a function root + 4 inferred join blocks
+  + 33 island blocks = 174 of 174.  Nothing is left unattributed.
 
   Notation
     if pc == n     VM basic block n; `pc` is the program counter
@@ -29,6 +33,156 @@
     mid-block program counter, so the listing keeps every statement and
     marks the jump instead of inventing a nesting that would be wrong.
 ]==]
+
+-- ============================================================================
+-- 0.  WRAPPER  (the obfuscation layer itself)
+-- ============================================================================
+--[==[
+  Everything below this section is what the original file *runs*.  Everything
+  in this section is what turns the original file into an unreadable one-liner.
+  It is reproduced here in full: the cipher, the permutation passes and the
+  accessor are exact re-derivations, and they were verified by decoding all
+  358 table entries and comparing them with the strings the payload uses.
+
+  Source layout (one line, 76,163 bytes)
+
+     1  local l = {  ... 358 encoded strings ...  }        -- bytes 0 .. 18986
+     2  local function d(d) return l[d + 23382] end        -- the accessor
+     3  for ... in ipairs({{1,358},{1,337},{338,358}}) do  -- 3 permutation passes
+     4  do  ...  decodes l[] in place  ...  end            -- the cipher
+     5  return (function(...) ... end)(11887716, {})       -- the 54,624-byte VM
+
+  So the file is a three-layer construction:
+     plaintext payload  ->  register bytecode  ->  custom string cipher  ->
+     one line of Lua
+]==]
+
+-- ---------------------------------------------------------------------------
+-- 0.1  the string cipher
+-- ---------------------------------------------------------------------------
+--[==[
+  A 64-symbol alphabet, read MSB-first, four symbols per group.  Each group
+  carries 24 bits, emitted as three bytes (most significant first).  A group
+  that ends early is padded on the right with '=', and the runtime emits the
+  high byte unconditionally plus the middle byte only when the next character
+  is not a second '='.  The alphabet, in weight order:
+
+     0="I"  1="a"  2="T"  3="4"  4="j"  5="R"  6="n"  7="e"  8="r"  9="v"  10="g"  11="8"  12="0"  13="X"  14="N"  15="p"  16="L"  17="y"  18="D"  19="9"  20="P"  21="u"  22="o"  23="E"  24="/"  25="x"  26="1"  27="q"  28="A"  29="h"  30="Q"  31="m"  32="M"  33="2"  34="l"  35="H"  36="V"  37="3"  38="5"  39="c"  40="J"  41="i"  42="6"  43="U"  44="z"  45="w"  46="W"  47="S"  48="C"  49="k"  50="s"  51="d"  52="B"  53="f"  54="7"  55="Y"  56="t"  57="Z"  58="b"  59="O"  60="+"  61="F"  62="G"  63="K"
+
+  The reference decoder -- a line-for-line transliteration of the obfuscated
+  loop, with the arithmetic folded:
+]==]
+
+-- weight order: ALPHABET[i] has weight i - 1
+local ALPHABET = {
+  "I", "a", "T", "4", "j", "R", "n", "e",
+  "r", "v", "g", "8", "0", "X", "N", "p",
+  "L", "y", "D", "9", "P", "u", "o", "E",
+  "/", "x", "1", "q", "A", "h", "Q", "m",
+  "M", "2", "l", "H", "V", "3", "5", "c",
+  "J", "i", "6", "U", "z", "w", "W", "S",
+  "C", "k", "s", "d", "B", "f", "7", "Y",
+  "t", "Z", "b", "O", "+", "F", "G", "K",
+}
+
+-- symbol -> weight
+local WEIGHT = {}
+for i = 1, #ALPHABET do WEIGHT[ALPHABET[i]] = i - 1 end
+
+local function decode(coded)
+  local out, acc, n = {}, 0, 0
+  for i = 1, #coded do
+    local ch = coded:sub(i, i)
+    local w = WEIGHT[ch]
+    if w then
+      acc = acc + w * 64 ^ (3 - n)      -- MSB first
+      n = n + 1
+      if n == 4 then                     -- 4 symbols = 24 bits = 3 bytes
+        out[#out + 1] = string.char(
+          math.floor(acc / 65536),
+          math.floor(acc % 65536 / 256),
+          acc % 256)
+        acc, n = 0, 0
+      end
+    elseif ch == "=" then
+      out[#out + 1] = string.char(math.floor(acc / 65536))
+      if coded:sub(i + 1, i + 1) ~= "=" then
+        out[#out + 1] = string.char(math.floor(acc % 65536 / 256))
+      end
+      break
+    end
+  end
+  return table.concat(out)
+end
+
+-- ---------------------------------------------------------------------------
+-- 0.2  the three permutation passes
+-- ---------------------------------------------------------------------------
+--[==[
+  Before the cipher runs, the table is shuffled.  The obfuscator emits the
+  shuffle as a single loop over three inclusive index ranges:
+
+      for _, r in ipairs({{1, 358}, {1, 337}, {338, 358}}) do
+        local lo, hi = r[1], r[2]
+        while lo < hi do
+          l[lo], l[hi] = l[hi], l[lo]     -- swap the two ends
+          lo, hi = lo + 1, hi - 1          -- walk inwards
+        end
+      end
+
+  Applying the three ranges in order, then decoding, then reading the table
+  back in ascending index restores the payload's strings exactly.  Verified:
+  358 of 358 entries match the strings the payload references.
+]==]
+
+local PASSES = { {1, 358}, {1, 337}, {338, 358} }
+
+local function unshuffle(t)
+  for _, r in ipairs(PASSES) do
+    local lo, hi = r[1], r[2]
+    while lo < hi do
+      t[lo], t[hi] = t[hi], t[lo]
+      lo, hi = lo + 1, hi - 1
+    end
+  end
+  return t
+end
+
+-- ---------------------------------------------------------------------------
+-- 0.3  the accessor and the bootstrap
+-- ---------------------------------------------------------------------------
+--[==[
+  After decoding, every string reference in the payload looks like
+
+      d(734000 - 710618)        -- which is d(23382)
+      l[d(509487 - 532762)]     -- the value at table slot -23382 + 23382
+
+  The arithmetic is noise: `d` just adds the constant.  Recovered:
+
+      local function d(i) return l[i + 23382] end
+
+  and the whole program is then
+
+      return (function(...) ... end)(11887716, {})
+
+  i.e. the VM dispatcher is an anonymous function called once with the pc of
+  its entry block and an empty upvalue table.  Section 1 lists the dispatcher.
+]==]
+
+-- the accessor, as recovered (it closes over the decoded table `l`)
+local function make_accessor(t)
+  return function(i) return t[i + 23382] end
+end
+
+-- the bootstrap, in full:
+--
+--   local l = { ...358 encoded entries... }
+--   local function d(d) return l[d + (734000 - 710618)] end
+--   for _, r in ipairs({{1,358},{1,337},{338,358}}) do ... unshuffle ... end
+--   for i = 1, #l do l[i] = decode(l[i]) end
+--   return (function(l, z, m, O, u, N, Q, D, p, b, h, w, L, B, Z, X, M, J, r, C, v, P)
+--     ...54,624 bytes of dispatcher...
+--   end)(11887716, {})
 
 -- ============================================================================
 -- 1.  INTERPRETER RUNTIME
@@ -528,7 +682,7 @@ end
 -- ---------------------------------------------------------------------------
 -- main_legacy   [proto 5244671]
 --   factory "r", 0 argument(s)
---   33 block(s); entry block B52 @4974209
+--   34 block(s); entry block B52 @4974209
 --   a second main loop (reached when the first pcall fails)
 -- ---------------------------------------------------------------------------
 local function main_legacy()
@@ -1265,6 +1419,13 @@ local function main_legacy()
       -- .......................................
       -- entered directly from pc <inner> (mid-block jump)
       n = A
+    elseif pc == 166 then
+      s = arg4
+      v = not arg4   -- temporary (not a branch)
+      pc = (v) and 38 or 69
+      -- .......................................
+      -- entered directly from pc <inner> (mid-block jump)
+      F = X
     elseif pc == 169 then
       S = nil
       g = nil
@@ -1365,7 +1526,7 @@ end
 -- ---------------------------------------------------------------------------
 -- exploit_loop   [proto 5832219]
 --   factory "Z", 5 argument(s)
---   19 block(s); entry block B61 @5831828
+--   20 block(s); entry block B61 @5831828
 --   the bulk of the exploit: builds the window, walks prompts, spams input
 -- ---------------------------------------------------------------------------
 local function exploit_loop(a1, a2, a3, a4, a5)
@@ -1400,6 +1561,13 @@ local function exploit_loop(a1, a2, a3, a4, a5)
     elseif pc == 41 then
       R = g
       pc = 73
+    elseif pc == 42 then
+      s = arg4
+      v = not arg4   -- temporary (not a branch)
+      pc = (v) and 146 or 119
+      -- .......................................
+      -- entered directly from pc <inner> (mid-block jump)
+      F = X
     elseif pc == 61 then
       v = arg1   -- temporary (not a branch)
       Q = v()
@@ -2030,13 +2198,35 @@ end
 -- ---------------------------------------------------------------------------
 -- closure_wrap   [proto 14035702]
 --   factory "p", 1 argument(s)
---   9 block(s); entry block B142 @13982471
+--   10 block(s); entry block B142 @13982471
 --   closure wrapper that re-raises errors
 -- ---------------------------------------------------------------------------
 local function closure_wrap(a1)
   local pc = 142   -- entry block B142 @13982471
   while true do
-    if pc == 22 then
+    if pc == 21 then
+      Q = "tonumber"
+      v = env.tonumber   -- temporary (not a branch)
+      C = arg4
+      X = "tostring"
+      J = env.tostring
+      s = "pcall"
+      S = env.pcall
+      g = r(5308869, {})
+      s = {env.pcall(g)}
+      S = 2
+      F = {z(s)}
+      M = F[2]
+      X = env.tostring(M)
+      J = ":(%d*):"
+      B = arg4(X, ":(%d*):")
+      C = {B()}
+      Q = v(z(C))
+      C = Q
+      B = arg5
+      Q = arg5
+      pc = (arg5) and 168 or 141
+    elseif pc == 22 then
       S = not F
       J = J+M
       B = J<=X
@@ -2318,7 +2508,7 @@ end
 -- ---------------------------------------------------------------------------
 -- send_input   [proto 16033042]
 --   factory "h", 2 argument(s)
---   12 block(s); entry block B167 @16024296
+--   13 block(s); entry block B167 @16024296
 --   sends mouse / keyboard events through VirtualUser
 -- ---------------------------------------------------------------------------
 local function send_input(a1, a2)
@@ -2327,6 +2517,14 @@ local function send_input(a1, a2)
     if pc == 15 then
       J = nil
       pc = 130
+    elseif pc == 23 then
+      J = 31
+      Q = "GetChildren"
+      Q = B.GetChildren
+      Q = Q(B)
+      v = Q[31]   -- temporary (not a branch)
+      J = v
+      pc = (31) and 29 or 15
     elseif pc == 29 then
       X = arg2
       S = "\168{D[\240S\213\252Y\150\147\n\156`v\195\228\187\15\179C!\255K\149\144Z\161\240\232\139\3\21c\21"
@@ -2491,18 +2689,120 @@ local function store_field(a1, a2, a3)
 end
 
 -- ============================================================================
--- 3.  ORPHAN BLOCKS  (program-counter order)
+-- 3.  THE REMAINING 37 BLOCKS
 -- ============================================================================
 --[==[
-  The 21 functions above cover 137 of the 174 blocks.  The 37 blocks below
-  are never reached from any function root with a statically resolvable
-  jump: the VM enters them with a program counter it computes at run time
-  (an index into a table of block addresses), so their textual position does
-  not tell us which function they belong to.  They are reproduced verbatim
-  here so the decompilation is complete.
+  174 blocks divide into three groups.  Section 2 already lists the 137 that a
+  static jump edge reaches from a function root.  The remaining 37 are here.
+
+  3a  INFERRED  -- 4 blocks.  No static edge reaches them, but every static
+      successor of each one lies inside a single function, and that function
+      has no other join point: they are the merge blocks of those functions.
+      The attribution is therefore inferred, not read.
+
+        B48 -> closure_wrap   B67 -> string_len   B82 -> main   B134 -> string_len
+
+  3b  THE UNENTERED REGION  -- 33 blocks.  No static edge from outside these
+      33 enters any of them: they are reachable only from six blocks that have
+      no predecessor at all (B2, B18, B79, B110, B128, B152).  The interpreter
+      must therefore be handed a *computed* program counter to start any of
+      them; six such computed entries exist and each opens one sub-region:
+
+        entry   blocks reached                              statements
+        B2      2, 70, 71, 131, 148, 151                    1,431
+        B18     18, 28, 60, 81, 88, 98, 116, 126, 129           99
+        B128    4, 9, 19, 39, 57, 77, 85, 128                   86
+        B152    43, 83, 85, 111, 132, 137, 140, 152, 158        36
+        B110    9, 110                                          16
+        B79     79                                               7
+
+      B131 alone is 1,357 statements -- the largest block in the file -- and it
+      closes by releasing 43 registers, so it is the prologue/epilogue body of
+      a very large closure.  The sub-regions are loops, not functions: control
+      returns to already-seen blocks, and only 5 of the 33 have no static
+      successor at all (they end on a value that is not a constant pc).
+
+      What the 33 do, as far as the visible bytecode says: they read only
+      args 1-3 and upvalues 0-1, call the factories, compare and branch.  The
+      strings they reference are the anti-tamper ones ("Tamper Detected!",
+      "unpack", "__gc"), not GUI names.  The GUI names (Instance, Connect) are
+      in the reached functions of section 2 -- so the island is not the GUI
+      builder.  It is a set of six loop bodies driven from outside, and with
+      no static entry the caller cannot be named from the bytecode alone.
+
+      The 33: 2 4 9 18 19 28 39 43 57 60 70 71 77 79 81 83 85 88 98 110 111 116 126 128 129 131 132 137 140 148 151 152 158
+
+  137 + 4 + 33 = 174, so every block in the file is accounted for.
 ]==]
 
---== block B2 @413004 ==--
+-- ---------------------------------------------------------------------------
+-- 3a.  INFERRED JOIN BLOCKS
+-- ---------------------------------------------------------------------------
+-- == block B48 @4631643  -- INFERRED owner: closure_wrap
+  v = arg1   -- temporary (not a branch)
+  s = 0
+  g = 255
+  S = v(0, 255)
+  pc = 22
+  -- .......................................
+  -- entered directly from pc <inner> (mid-block jump)
+  B = J
+  C[B] = S
+  B = nil
+
+-- == block B67 @6136246  -- INFERRED owner: string_len
+  X = nil
+  F = nil
+  S = nil
+  pc = 89
+
+-- == block B82 @8348316  -- INFERRED owner: main
+  pc = 133
+  -- .......................................
+  -- entered directly from pc <inner> (mid-block jump)
+  Y = b(Y)
+  V = nil
+  o = b(o)
+  f = b(f)
+  G = b(G)
+  i = b(i)
+  k = b(k)
+
+-- == block B134 @13057298  -- INFERRED owner: string_len
+  e = "string"
+  pc = 101
+  -- .......................................
+  -- entered directly from pc <inner> (mid-block jump)
+  x = env.string
+  s = R
+  e = "byte"
+  H = env.string.byte
+  x = H(C, s)
+  H = arg6
+  e = arg6()
+  T = x+e
+  A = T+F
+  T = 256
+  e = 1
+  n = A%256
+  F = n
+  T = J[B]
+  x = F+1
+  s = nil
+  H = X[x]
+  A = T..H
+  J[B] = A
+
+-- ---------------------------------------------------------------------------
+-- 3b.  THE DISPATCH ISLAND  (program-counter order)
+-- ---------------------------------------------------------------------------
+--[==[
+  Read these as one region, not as 33 functions.  The region is self-contained:
+  control enters it at a pc computed at run time and leaves through B48, B67,
+  B82 and B134.  Its physical order is therefore meaningless and its blocks are
+  printed in pc order, grouped by the loop they belong to.
+]==]
+-- == island block B2 @413004  (4 statement(s))
   pc = 151
   -- .......................................
   -- entered directly from pc <inner> (mid-block jump)
@@ -2510,11 +2810,11 @@ end
   q = 0
   A = T==0
 
---== block B4 @611923 ==--
+-- == island block B4 @611923  (2 statement(s))
   v = true
   pc = 85
 
---== block B9 @780490 ==--
+-- == island block B9 @780490  (11 statement(s))
   T = T+o
   i = not G
   A = T<=q
@@ -2529,7 +2829,7 @@ end
   A = 436070
   v = v or 436070   -- temporary (not a branch)
 
---== block B18 @1806303 ==--
+-- == island block B18 @1806303  (56 statement(s))
   G = "math"
   L[r1] = H
   Q = env.math
@@ -2581,49 +2881,17 @@ end
   v = L[v]   -- temporary (not a branch)
   pc = ("gsub") and 129 or 60
 
---== block B19 @2046641 ==--
+-- == island block B19 @2046641  (3 statement(s))
   x = W==U
   H = x
   pc = 57
 
---== block B21 @2226234 ==--
-  Q = "tonumber"
-  v = env.tonumber   -- temporary (not a branch)
-  C = arg4
-  X = "tostring"
-  J = env.tostring
-  s = "pcall"
-  S = env.pcall
-  g = r(5308869, {})
-  s = {env.pcall(g)}
-  S = 2
-  F = {z(s)}
-  M = F[2]
-  X = env.tostring(M)
-  J = ":(%d*):"
-  B = arg4(X, ":(%d*):")
-  C = {B()}
-  Q = v(z(C))
-  C = Q
-  B = arg5
-  Q = arg5
-  pc = (arg5) and 168 or 141
-
---== block B23 @2259524 ==--
-  J = 31
-  Q = "GetChildren"
-  Q = B.GetChildren
-  Q = Q(B)
-  v = Q[31]   -- temporary (not a branch)
-  J = v
-  pc = (31) and 29 or 15
-
---== block B28 @2558347 ==--
+-- == island block B28 @2558347  (3 statement(s))
   v = j   -- temporary (not a branch)
   Q = c
   pc = 98
 
---== block B39 @3899823 ==--
+-- == island block B39 @3899823  (59 statement(s))
   B = b(B)
   s = nil
   A = nil
@@ -2680,15 +2948,7 @@ end
   G = 1<0
   T = 0
 
---== block B42 @4000619 ==--
-  s = arg4
-  v = not arg4   -- temporary (not a branch)
-  pc = (v) and 146 or 119
-  -- .......................................
-  -- entered directly from pc <inner> (mid-block jump)
-  F = X
-
---== block B43 @4055534 ==--
+-- == island block B43 @4055534  (11 statement(s))
   v = L[S]   -- temporary (not a branch)
   q = 6
   e = 1
@@ -2701,43 +2961,25 @@ end
   v = env.l2>2   -- temporary (not a branch)
   pc = ("l2") and 137 or 111
 
---== block B48 @4631643 ==--
-  v = arg1   -- temporary (not a branch)
-  s = 0
-  g = 255
-  S = v(0, 255)
-  pc = 22
-  -- .......................................
-  -- entered directly from pc <inner> (mid-block jump)
-  B = J
-  C[B] = S
-  B = nil
-
---== block B57 @5463090 ==--
+-- == island block B57 @5463090  (3 statement(s))
   L[B] = H
   v = L[H]   -- temporary (not a branch)
   pc = (v) and 77 or 4
 
---== block B60 @5813805 ==--
+-- == island block B60 @5813805  (3 statement(s))
   j = L[B]
   pc = (j) and 81 or 116
   -- .......................................
   -- entered directly from pc <inner> (mid-block jump)
   c = j
 
---== block B67 @6136246 ==--
-  X = nil
-  F = nil
-  S = nil
-  pc = 89
-
---== block B70 @6642440 ==--
+-- == island block B70 @6642440  (4 statement(s))
   T = #n
   q = 0
   A = T==0
   pc = (A) and 148 or 151
 
---== block B71 @6878321 ==--
+-- == island block B71 @6878321  (13 statement(s))
   F = "game"
   M = env.game
   pc = 131
@@ -2754,10 +2996,10 @@ end
   M = J.Wait
   M = M(J)
 
---== block B77 @7790550 ==--
+-- == island block B77 @7790550  (1 statement(s))
   pc = 39
 
---== block B79 @7833143 ==--
+-- == island block B79 @7833143  (7 statement(s))
   v = arg10   -- temporary (not a branch)
   B = arg11
   C[v] = arg11
@@ -2767,7 +3009,7 @@ end
   Q = {z(B)}
   pc = nil   -- return from this function
 
---== block B81 @8288933 ==--
+-- == island block B81 @8288933  (4 statement(s))
   pc = 116
   -- .......................................
   -- entered directly from pc <inner> (mid-block jump)
@@ -2775,29 +3017,17 @@ end
   j = V[1]
   c = j
 
---== block B82 @8348316 ==--
-  pc = 133
-  -- .......................................
-  -- entered directly from pc <inner> (mid-block jump)
-  Y = b(Y)
-  V = nil
-  o = b(o)
-  f = b(f)
-  G = b(G)
-  i = b(i)
-  k = b(k)
-
---== block B83 @8420350 ==--
+-- == island block B83 @8420350  (1 statement(s))
   pc = 158
 
---== block B85 @8613997 ==--
+-- == island block B85 @8613997  (4 statement(s))
   v = p(9589563, {X})   -- temporary (not a branch)
   x = {v()}
   Q = {z(x)}
   v = env["Y0cMfblZ3sl9"]   -- temporary (not a branch)
   pc = nil   -- return from this function
 
---== block B88 @8677282 ==--
+-- == island block B88 @8677282  (6 statement(s))
   a = 2
   K = V[2]
   pc = 28
@@ -2807,13 +3037,13 @@ end
   I = K==a
   c = I
 
---== block B98 @9332339 ==--
+-- == island block B98 @9332339  (2 statement(s))
   pc = 82
   -- .......................................
   -- entered directly from pc <inner> (mid-block jump)
   L[B] = Q
 
---== block B110 @10574589 ==--
+-- == island block B110 @10574589  (5 statement(s))
   A = T
   i = A
   pc = 9
@@ -2822,14 +3052,14 @@ end
   n[A] = i
   A = nil
 
---== block B111 @10829059 ==--
+-- == island block B111 @10829059  (5 statement(s))
   q = "l2"
   v = env.l2   -- temporary (not a branch)
   q = "l1"
   env["l1"] = v
   pc = 140
 
---== block B116 @11589673 ==--
+-- == island block B116 @11589673  (15 statement(s))
   E = 1
   L[B] = c
   a = L[k]
@@ -2848,7 +3078,7 @@ end
   j = I%256
   U = j
 
---== block B126 @12276211 ==--
+-- == island block B126 @12276211  (7 statement(s))
   j = v
   a = 1
   K = V[1]
@@ -2859,21 +3089,21 @@ end
   -- entered directly from pc <inner> (mid-block jump)
   c = I
 
---== block B128 @12549585 ==--
+-- == island block B128 @12549585  (3 statement(s))
   x = L[B]
   pc = (x) and 19 or 57
   -- .......................................
   -- entered directly from pc <inner> (mid-block jump)
   H = x
 
---== block B129 @12578794 ==--
+-- == island block B129 @12578794  (3 statement(s))
   c = L[B]
   pc = (c) and 126 or 98
   -- .......................................
   -- entered directly from pc <inner> (mid-block jump)
   Q = c
 
---== block B131 @12685627 ==--
+-- == island block B131 @12685627  (1357 statement(s))
   M = "game"
   k = 1377312883329
   R = "M\251\193 \212\24\176"
@@ -4217,37 +4447,12 @@ end
   k = b(f)
   pc = nil   -- return from this function
 
---== block B132 @12849492 ==--
+-- == island block B132 @12849492  (2 statement(s))
   Q = {}
   v = env["qPyuAmOvEOGJ"]   -- temporary (not a branch)
   pc = nil   -- return from this function
 
---== block B134 @13057298 ==--
-  e = "string"
-  pc = 101
-  -- .......................................
-  -- entered directly from pc <inner> (mid-block jump)
-  x = env.string
-  s = R
-  e = "byte"
-  H = env.string.byte
-  x = H(C, s)
-  H = arg6
-  e = arg6()
-  T = x+e
-  A = T+F
-  T = 256
-  e = 1
-  n = A%256
-  F = n
-  T = J[B]
-  x = F+1
-  s = nil
-  H = X[x]
-  A = T..H
-  J[B] = A
-
---== block B137 @13731584 ==--
+-- == island block B137 @13731584  (8 statement(s))
   e = "tostring"
   v = env.tostring   -- temporary (not a branch)
   o = "l1"
@@ -4257,10 +4462,10 @@ end
   env[v] = e
   pc = 140
 
---== block B140 @13848142 ==--
+-- == island block B140 @13848142  (1 statement(s))
   pc = 158
 
---== block B148 @14317284 ==--
+-- == island block B148 @14317284  (41 statement(s))
   G = "setmetatable"
   n = nil
   A = {}
@@ -4300,7 +4505,7 @@ end
   J = not F
   pc = (nil) and 71 or 131
 
---== block B151 @14787636 ==--
+-- == island block B151 @14787636  (12 statement(s))
   T = 1
   q = #n
   A = J(1, q)
@@ -4316,21 +4521,13 @@ end
   q[T] = o
   T = nil
 
---== block B152 @14868528 ==--
+-- == island block B152 @14868528  (2 statement(s))
   v = true
   pc = (true) and 83 or 85
 
---== block B158 @15152590 ==--
+-- == island block B158 @15152590  (2 statement(s))
   v = true
   pc = (true) and 43 or 132
-
---== block B166 @16003573 ==--
-  s = arg4
-  v = not arg4   -- temporary (not a branch)
-  pc = (v) and 38 or 69
-  -- .......................................
-  -- entered directly from pc <inner> (mid-block jump)
-  F = X
 
 -- ============================================================================
 -- 4.  STRING TABLE

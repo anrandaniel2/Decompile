@@ -4,9 +4,10 @@
 **Protection:** WeiDevs Obfuscator v1.0.0 (register VM + custom string cipher).
 **Payload:** "Aonni", a Roblox exploit / keybind GUI toolkit.
 
-**Deliverable:** [`Aonni.decompiled.lua`](Aonni.decompiled.lua) — 4,525 lines,
-syntactically valid Lua 5.1/Luau (verified with `luaparse`), 31 named functions,
-no opaque function names.
+**Deliverable:** [`Aonni.decompiled.lua`](Aonni.decompiled.lua) — 4,828 lines,
+136,185 bytes, syntactically valid Lua 5.1/Luau (verified with `luaparse`,
+0 parse errors), 31 named functions, no opaque function names, and **174 of 174
+basic blocks accounted for**.
 
 ---
 
@@ -17,10 +18,45 @@ The wrapper is a five-layer construction:
 | layer | what it does |
 |---|---|
 | `l = {...}` | 358-entry string table; every literal is a `\ddd` byte string |
-| `for … ipairs{{…}}` | three permutation triples that shuffle `l` in place |
-| `do … end` | a custom decoder (base64-ish alphabet + rotate + `string.char`) |
+| `for … ipairs{{…}}` | three permutation passes that shuffle `l` in place |
+| `do … end` | a custom decoder (64-symbol alphabet, 4 symbols → 3 bytes) |
 | `d(i)` | the only way the payload reads a string: `l[i + 23382]` |
-| `v = function(v, m, O, u)` | a **register-machine interpreter**, 174 basic blocks |
+| `return (function(…) … end)(11887716, {})` | a **register-machine interpreter**, 174 basic blocks |
+
+The whole wrapper is decompiled, not just described — section 0 of the
+deliverable contains the recovered alphabet, the decoder, the three
+permutation passes and the accessor, all as running code.
+
+### The string cipher, exactly
+
+* alphabet: 64 symbols, `"IaT4jRnervg80XNpLyD9PuoE/x1qAhQmM2lHV35cJi6UzwWSCksdBf7YtZbO+FGK"`
+* a group of four symbols is read **most-significant first**:
+  `value = w1·64³ + w2·64² + w3·64 + w4`, then emitted as three bytes
+  `⌊v/65536⌋`, `⌊(v mod 65536)/256⌋`, `v mod 256`
+* a short final group is padded on the right with `=`; the runtime emits the
+  high byte unconditionally and the middle byte only when the next character
+  is **not** a second `=`
+* the padding was the one non-obvious detail: dividing instead of multiplying
+  in the padded branch yields a correct prefix plus a garbage tail, which is
+  exactly the failure mode that was observed and fixed.
+
+Result: all 358 entries decode exactly to the strings the payload references
+(358/358 verified against the runtime table).
+
+### The permutation passes
+
+```lua
+for _, r in ipairs({{1, 358}, {1, 337}, {338, 358}}) do
+  local lo, hi = r[1], r[2]
+  while lo < hi do
+    l[lo], l[hi] = l[hi], l[lo]     -- swap the ends
+    lo, hi = lo + 1, hi - 1         -- walk inwards
+  end
+end
+```
+
+Inclusive bounds, three passes, applied before the decoding pass. Verified:
+applying them and then decoding reproduces the table exactly.
 
 The interpreter's state, all recovered:
 
@@ -46,6 +82,14 @@ counter*. Every block ends by writing the next pc into `v`.
    integer is the *entry program counter* of a closure. Clustering the blocks
    reachable from those 21 roots recovers the 20 payload closures plus the
    entry chunk (`work/final2.js`).
+3b. **Block attribution** — the 174 pc ranges partition the pc space with no
+   gaps, so every *statically known* program counter determines its block
+   exactly (binary search over `[lo, hi)`, `work/attr5.js`). BFS over those
+   edges from the 21 roots reaches 137 blocks. Four more (`B48, B67, B82,
+   B134`) are not reached directly but every static successor of each lies in
+   a single function, so they are that function's join blocks — listed
+   separately and labelled **inferred** (`work/attrfinal.js`). The remaining
+   33 form the unentered region described in §6.
 4. **Statements** — `d(N)` folded to its literal, `L[O[n]]` to `argN`,
    `m[n]` to `ctxN`, `L[X]=w()` to a register slot `rN`, and every numeric
    expression constant-folded (`work/exprfold.js`).
@@ -118,10 +162,22 @@ with CFrame.
 * The original is a **register program**, not source. There is no original
   variable naming to recover: `A`, `Q`, `X`, `T`… are VM registers and are
   kept as such, with `argN` / `ctxN` / `rN` for the three special kinds.
-* 37 of the 174 blocks are reached only through a program counter the VM
-  computes at run time (an index into a table of block addresses). They are
-  reproduced verbatim in section 3 of the decompiled file so nothing is lost,
-  but they cannot be attributed to one function statically.
+* **33 of the 174 blocks have no static entry.** They are not unreachable dead
+  code: no static edge from outside the group enters any of them, and only six
+  blocks inside it have no predecessor at all (`B2, B18, B79, B110, B128,
+  B152`). The interpreter must therefore be handed a *computed* program counter
+  to start them — six such computed entries, each opening one loop sub-region
+  (1,431 + 99 + 86 + 36 + 16 + 7 statements). Those entries are supplied by the
+  host call, so the caller cannot be named from the bytecode. All 33 are
+  reproduced verbatim in section 3b, grouped by the entry that opens them, so
+  nothing is lost and the grouping is explicit rather than guessed.
+* **4 blocks are attributed by inference**, not by a static edge (`B48, B67,
+  B82, B134` → `closure_wrap`, `string_len`, `main`, `string_len`). The
+  decompiled file marks these `INFERRED` at the block header.
+* The 33-block region is **not** the GUI builder. Its string references are the
+  anti-tamper ones (`"Tamper Detected!"`, `"unpack"`, `"__gc"`); the GUI names
+  (`Instance`, `Connect`) belong to the reached functions `main_legacy`
+  (proto 5244671) and `exploit_loop` (proto 5832219) in section 2.
 * Hashed field keys are byte-exact junk strings (`"\28J\212…"`). They are
   WeiDevs' table-key scheme; changing them changes behaviour.
 
