@@ -348,3 +348,81 @@ Luau and Lua 5.1, and runs until it reaches state that only the Roblox host (and
 the obfuscator's own wrapper) can supply.** That is the honest ceiling for a
 faithful transcription of an obfuscated register program. Rewriting the
 dispatcher into idiomatic Lua would no longer be a decompilation of this file.
+
+## 12. Where the earlier approach went wrong, and the fix
+
+Sections 1–11 describe a *listing* of the payload's register machine: 3,539
+statements in 174 labelled blocks. It is complete and it compiles, but it is
+**not** what a decompilation of this file should look like — it is harder to
+read than the original, because the obfuscator's actual compression was never
+undone. That was a wrong turn and it cost the user time.
+
+The real obfuscation is much simpler than the machine it hides:
+
+    local function d(d) return l[d + 23382] end
+
+`l` is a 358-entry array. Every element is a string encoded with a **base-69
+character cipher** (four characters -> three bytes) and the array is shuffled by
+three reversal passes. Every one of the **510** lookups is written as arithmetic
+that folds to a constant.
+
+### Undoing it
+
+`work/deob.py` implements it by reading the payload's own material rather than
+guessing:
+
+1. parse the 358-element array out of the source (some separators are `;`)
+2. apply the payload's own three unshuffle passes, `{1,358} {1,337} {338,358}`
+3. build the 64-entry character map from the payload's own `local d={...}`
+4. decode: `J += factor * 64^(3-X)`, and every fourth character emit three
+   bytes `floor(J/65536)`, `floor((J%65536)/256)`, `J%256`
+5. the terminator is `=`; it emits the high byte, and the middle byte only when
+   it is the last character or the next character is not `=`
+
+Two bugs had to be fixed to get this right, and both are worth recording because
+the first produced plausible-looking output that was subtly wrong:
+
+* the array uses **`;` as well as `,`** as a separator — parsing only commas
+  found 174 of 358 entries
+* the `=` terminator emits **two** bytes, not one, when it is the final
+  character. Getting this wrong dropped the last letter of 39 strings:
+  `tostrin`, `Instanc`, `pcal`, `floo`, `UDim`
+
+### Verification (the part that matters)
+
+| check | result |
+|---|---|
+| strings recovered | **358 / 358** decoded |
+| printable strings | 83, all legible (`Instance`, `fireproximityprompt`, `Tamper Detected!`, `GetService`, `FindFirstChildWhichIsA`) |
+| accessor calls replaced | **510 → 1** (the only one left is the now-unused definition) |
+| byte-diff vs original | **identical except the substituted strings** |
+| Lua 5.1 parse | OK |
+| Luau compile | exit 0, no stderr |
+| runtime behaviour | **same error, same location as the original**, under both interpreters |
+
+That last row is the one that proves the substitution is faithful. Both the
+original and `Aonni.readable.lua` stop at
+`attempt to index local 'M' (a nil value)` inside the wrapper.
+
+### What this does and does not give you
+
+It gives you the **real program with its real identifiers**: every API name,
+every obfuscator-internal string, every lookup resolved in place. You can read
+the dispatch loop and follow what it does.
+
+It does not turn the register machine back into ordinary Lua. That machine is
+the obfuscator's *compression*, not its *encryption* — the payload runs its real
+logic through it, and re-creating the original `if`/`for`/`while` source from a
+recovered VM program is a different and much larger job than deobfuscation.
+
+A re-indenter was written (`work/fmt.py`) and **abandoned**: it produced output
+that parsed but behaved differently, because blank-line and operator spacing
+inside table constructors changed how values were read. It is not shipped.
+
+### Deliverables
+
+| file | status |
+|---|---|
+| `decompiled/Aonni.readable.lua` | **primary.** Original program, 510 lookups resolved, behaves identically |
+| `decompiled/Aonni.decompiled.lua` | secondary listing, 174 blocks / 3,539 statements |
+| `work/deob.py`, `work/readable.py` | the decoder and the substitution pass, reproducible |
