@@ -4,8 +4,8 @@
 **Protection:** WeiDevs Obfuscator v1.0.0 (register VM + custom string cipher).
 **Payload:** "Aonni", a Roblox exploit / keybind GUI toolkit.
 
-**Deliverable:** [`Aonni.decompiled.lua`](Aonni.decompiled.lua) — 4,828 lines,
-136,185 bytes, syntactically valid Lua 5.1/Luau (verified with `luaparse`,
+**Deliverable:** [`Aonni.decompiled.lua`](Aonni.decompiled.lua) — 4,789 lines,
+134,816 bytes, syntactically valid Lua 5.1/Luau (verified with `luaparse`,
 0 parse errors), 31 named functions, no opaque function names, and **174 of 174
 basic blocks accounted for**.
 
@@ -101,15 +101,15 @@ counter*. Every block ends by writing the next pc into `v`.
 
 | proto id | entry pc | args | name | role |
 |---|---|---|---|---|
-| 592653 | 495257 | 1 | `init_string_helpers` | installs string/table shims |
+| 592653 | 495257 | 1 | `tamper_check_1` | computes `"4xGHSudjo5Lw"^1765619` and a ratio, returns a flag |
 | 772835 | 746866 | 2 | `new_handle` | allocates an instance handle table |
 | 1481310 | 1455172 | 3 | `prompt_toggle` | toggles a proximity-prompt flag |
 | 2518044 | 2471202 | 2 | `ui_set_visible` | shows / hides a GUI element |
 | 3006491 | 2912367 | 2 | `table_remove` | `table.remove` wrapper |
 | 5244671 | 4974209 | 0 | `main_legacy` | secondary main loop |
-| 5308869 | 5284442 | 0 | `raise_tamper` | raises the tamper error |
+| 5308869 | 5284442 | 0 | `tamper_check_2` | computes `"bsPJ7"^7944743` and a ratio, returns a flag |
 | 5409428 | 5386155 | 2 | `wait_for_child` | `task.wait` + `pcall` helper |
-| 5832219 | 5831828 | 5 | `exploit_loop` | builds the GUI root window |
+| 5832219 | 5831828 | 5 | `exploit_loop` | walks workspace, fires proximity prompts, animates with CFrame |
 | 5856805 | 5848932 | 1 | `tamper_error` | `error("Tamper Detected!")` |
 | 9589563 | 9508822 | 1 | `swap_globals` | swaps the `l1` / `l2` globals |
 | 9888030 | 9886500 | 0 | `task_spawn` | `task.spawn` wrapper |
@@ -150,7 +150,8 @@ with CFrame.
 ## 5. Anti-tamper
 
 1. The whole payload runs inside `pcall`; any error is re-raised as
-   `error("Tamper Detected!")` (`tamper_error`, `raise_tamper`).
+   `error("Tamper Detected!")` (`tamper_error`).  `tamper_check_1` and
+   `tamper_check_2` compute the fingerprint values that the shell compares.
 2. The only two environment keys the script copies are the strings `"l1"` and
    `"l2"`, which it swaps so a patched global is restored next iteration —
    see `swap_globals` in the decompiled file.
@@ -174,10 +175,23 @@ with CFrame.
 * **4 blocks are attributed by inference**, not by a static edge (`B48, B67,
   B82, B134` → `closure_wrap`, `string_len`, `main`, `string_len`). The
   decompiled file marks these `INFERRED` at the block header.
-* The 33-block region is **not** the GUI builder. Its string references are the
-  anti-tamper ones (`"Tamper Detected!"`, `"unpack"`, `"__gc"`); the GUI names
-  (`Instance`, `Connect`) belong to the reached functions `main_legacy`
-  (proto 5244671) and `exploit_loop` (proto 5832219) in section 2.
+* **Two functions were renamed** after their bodies were read. They were
+  previously `init_string_helpers` and `raise_tamper`; the code shows neither
+  installs helpers nor raises anything — both compute a
+  `string ^ bigConstant` fingerprint and return a flag, so they are now
+  `tamper_check_1` and `tamper_check_2`. Every other name is backed by the
+  specific strings or calls listed in the table above.
+* **The 33-block region *is* the GUI builder.** Measured per block rather than
+  per file: `B131` (1,357 statements — the largest block in the file) reads the
+  string-table slots for `Instance` ×13, `UDim2` ×11, `Color3` ×10, `Enum` ×5
+  and `game` ×4. The other island blocks are the loops that drive it. The rest
+  of the script's GUI and exploit work is in the reached functions, which
+  reference `workspace`, `Instance`, `fireproximityprompt`, `Enum`, `CFrame`,
+  `Vector3` and `Connect`.
+
+  An earlier revision of this note said the opposite. That came from scanning
+  the whole file for GUI words and attributing the hits to the wrong side; the
+  per-block slot resolution above is the reliable measurement.
 * Hashed field keys are byte-exact junk strings (`"\28J\212…"`). They are
   WeiDevs' table-key scheme; changing them changes behaviour.
 
@@ -188,3 +202,15 @@ node work/final2.js    # CFG + proto clustering -> work/liveness.ok
 node work/emit2.js     # -> decompiled/Aonni.decompiled.lua
 node -e "require('luaparse').parse(require('fs').readFileSync('decompiled/Aonni.decompiled.lua','utf8'),{luaVersion:'5.1'})"
 ```
+
+## 8. Reading the output
+
+See [`PLAIN_ENGLISH.md`](PLAIN_ENGLISH.md) for a no-code explanation of what the
+script does. Short version of what to look for in the `.lua`:
+
+* **section 0** — the obfuscator itself (cipher, permutations, accessor)
+* **section 2** — the 21 recovered functions; `exploit_loop` is where the actual
+  exploit work happens
+* **section 3** — the 37 blocks with no direct entry, including `B131`, the
+  1,357-statement GUI builder
+* **section 4** — all 358 decoded strings

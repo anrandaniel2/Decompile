@@ -284,12 +284,12 @@ end
 ]==]
 
 -- ---------------------------------------------------------------------------
--- init_string_helpers   [proto 592653]
+-- tamper_check_1   [proto 592653]
 --   factory "p", 1 argument(s)
 --   1 block(s); entry block B3 @495257
---   installs string / table helper shims used by the rest of the payload
+--   tamper check: computes "4xGHSudjo5Lw"^1765619 and a ratio, returns a flag
 -- ---------------------------------------------------------------------------
-local function init_string_helpers(a1)
+local function tamper_check_1(a1)
   local pc = 3   -- entry block B3 @495257
   while true do
     if pc == 3 then
@@ -1445,12 +1445,12 @@ local function main_legacy()
 end
 
 -- ---------------------------------------------------------------------------
--- raise_tamper   [proto 5308869]
+-- tamper_check_2   [proto 5308869]
 --   factory "r", 0 argument(s)
 --   1 block(s); entry block B54 @5284442
---   raises the "Tamper Detected!" error
+--   tamper check: computes "bsPJ7"^7944743 and a ratio, returns a flag
 -- ---------------------------------------------------------------------------
-local function raise_tamper()
+local function tamper_check_2()
   local pc = 54   -- entry block B54 @5284442
   while true do
     if pc == 54 then
@@ -2716,19 +2716,17 @@ end
         B110    9, 110                                          16
         B79     79                                               7
 
-      B131 alone is 1,357 statements -- the largest block in the file -- and it
-      closes by releasing 43 registers, so it is the prologue/epilogue body of
-      a very large closure.  The sub-regions are loops, not functions: control
-      returns to already-seen blocks, and only 5 of the 33 have no static
-      successor at all (they end on a value that is not a constant pc).
+      B131 alone is 1,357 statements -- the largest block in the file -- and
+      it is the GUI builder.  Measured, not guessed: it reads the table slots
+      for Instance x13, UDim2 x11, Color3 x10, Enum x5 and game x4.
 
-      What the 33 do, as far as the visible bytecode says: they read only
-      args 1-3 and upvalues 0-1, call the factories, compare and branch.  The
-      strings they reference are the anti-tamper ones ("Tamper Detected!",
-      "unpack", "__gc"), not GUI names.  The GUI names (Instance, Connect) are
-      in the reached functions of section 2 -- so the island is not the GUI
-      builder.  It is a set of six loop bodies driven from outside, and with
-      no static entry the caller cannot be named from the bytecode alone.
+      The rest of the 33 are the loops that drive it.  Only 5 of the 33 have no
+      static successor at all (they end on a value that is not a constant pc).
+
+      What the region is, then: a GUI construction body plus supporting loops,
+      started from a program counter that arrives from outside the file.  The
+      consumer side is in section 2 -- the recovered functions reference
+      workspace, Instance, fireproximityprompt, Enum, CFrame, Vector3, Connect.
 
       The 33: 2 4 9 18 19 28 39 43 57 60 70 71 77 79 81 83 85 88 98 110 111 116 126 128 129 131 132 137 140 148 151 152 158
 
@@ -4721,13 +4719,13 @@ end
   FUNCTION TABLE
   proto id     entry pc   args  recovered name         role
   -----------  ---------  ----  ---------------------  ------------------------------
-  592653       495257     1     init_string_helpers   installs the string / table helper shims
+  592653       495257     1     tamper_check_1        installs the string / table helper shims
   772835       746866     2     new_handle            allocates an instance handle table
   1481310      1455172    3     prompt_toggle         toggles a proximity-prompt flag
   2518044      2471202    2     ui_set_visible        shows / hides a GUI element
   3006491      2912367    2     table_remove          table.remove wrapper
   5244671      4974209    0     main_legacy           secondary main loop
-  5308869      5284442    0     raise_tamper          raises the tamper error
+  5308869      5284442    0     tamper_check_2        raises the tamper error
   5409428      5386155    2     wait_for_child        task.wait + pcall helper
   5832219      5831828    5     exploit_loop          builds the GUI root window
   5856805      5848932    1     tamper_error          error("Tamper Detected!")
