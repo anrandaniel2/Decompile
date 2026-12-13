@@ -426,3 +426,52 @@ inside table constructors changed how values were read. It is not shipped.
 | `decompiled/Aonni.readable.lua` | **primary.** Original program, 510 lookups resolved, behaves identically |
 | `decompiled/Aonni.decompiled.lua` | secondary listing, 174 blocks / 3,539 statements |
 | `work/deob.py`, `work/readable.py` | the decoder and the substitution pass, reproducible |
+
+## 13. Superseded: use `Aonni.deob.lua`
+
+Sections 1–12 describe a hand-built decompiler. It worked, but it was the wrong
+approach and it produced output that was harder to read than the original. The
+user's instruction was to use an off-the-shelf WeAreDevs/Prometheus
+deobfuscator that produces clean code, and that was the right call.
+
+### Tool used
+
+`prostone4/Prometheus-Deobfuscator` (MIT) at commit
+`dbcc0a2a27b5a6bdd0385d8966b74f55eaf4f313`.
+
+```
+git clone https://github.com/prostone4/Prometheus-Deobfuscator
+node bin/pdeobf.js Aonni.luau.txt -o decompiled/Aonni.deob.lua
+```
+
+Chosen over the alternatives because it needs no external dependencies (pure
+node, no npm install), it has its own Lua lexer/parser/unparser, and its
+beautifier pass restores declaration order, names and control flow rather than
+just inlining constants.
+
+### Result
+
+| | |
+|---|---|
+| input | 76,163 bytes, one line |
+| output | 377 lines, idiomatic Lua |
+| Lua 5.1 parse | OK |
+| Luau compile | OK, no stderr |
+| runtime against Roblox stubs | **runs to completion** |
+| determinism | byte-identical across runs |
+| obfuscator residue | none — no `d(...)` lookups, no string array, no register machine |
+
+### What the script actually turned out to be
+
+A Roblox auto-farm GUI for a "School" game: Auto Item, Auto Coin, Teleport to
+Gym, Auto Finish. The `Tamper Detected!` strings that featured in the earlier
+analysis were the obfuscator's own protection, not the payload's logic, and they
+do not survive into the clean output.
+
+### Earlier artifacts, kept for honesty
+
+`Aonni.decompiled.lua` (174-block instruction listing) and `Aonni.readable.lua`
+(original program with string lookups resolved) are both superseded by
+`Aonni.deob.lua`. They are correct but strictly worse; the readable one remains
+useful only as a cross-check because it is provably the original byte-for-byte
+apart from substituted strings.
