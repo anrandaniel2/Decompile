@@ -7,3 +7,5 @@ work/blocks_flat.lua
 work/structured.lua
 work/emit2t.js
 work/t2.js
+# local Lua build used by tools/compile-test.sh
+/tmp-lua/

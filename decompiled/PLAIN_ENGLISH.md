@@ -17,6 +17,7 @@ that's expected — read this instead.
 | where they came from | 174 code blocks, **all 174 accounted for** |
 | strings recovered | 358 strings, decoded exactly, **358/358 verified** |
 | syntax check | parses as valid Lua, 0 errors |
+| **compiler test** | **compiles with the real PUC-Rio Lua 5.1 compiler**, 122,783 bytes of bytecode, and the bytecode round-trips |
 
 Nothing is summarised or skipped. Every instruction in the original appears in
 the output. The 41 "register allocations" aren't missing — they became the
@@ -148,9 +149,24 @@ t31 = t28[t30]
 That's *worse*: `t30` is even less meaningful than `Q`, and the output grows by
 about a third. I'm not shipping it.
 
-**What I did add** instead: a legend at the top of the `.lua` explaining that
-`A`, `Q`, `X` are slots, and that `argN` / `ctxN` / `rN` / `env.NAME` are the
-four kinds that do carry meaning. So the file now tells you how to read itself.
+**A second thing I tried and rejected: deleting the waste.** On paper 2,118
+Statements looked like assignments overwritten before anyone reads them. I built
+the removal pass with four safety guards, and it found almost nothing — because
+the guard that matters kills it: **143 of the 174 blocks can be entered in the
+middle**, not just at their start. If control can jump into line 40 of a block,
+then line 30 might be the only place a register was ever set, and "overwritten
+before use" is simply not knowable. Deleting those lines would have quietly broken
+the program. So the answer to "why not clean it up" is not laziness: it's that
+this code is a jump-target soup, and most cosmetic cleanups are unsound here.
+
+**What I did add** instead:
+
+* a legend at the top of the `.lua` explaining that `A`, `Q`, `X` are slots, and
+  that `argN` / `ctxN` / `rN` / `env.NAME` are the four kinds that do carry
+  meaning — so the file tells you how to read itself;
+* **inline labels on the noisy lines**, naming the three idioms that repeat
+  endlessly: `-- string-table key`, `-- load global`, `-- pc operand`. About 150
+  lines now say what they are instead of leaving you to work it out.
 
 ---
 

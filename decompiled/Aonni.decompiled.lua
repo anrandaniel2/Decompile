@@ -318,12 +318,12 @@ local function tamper_check_1(a1)
       J = 1765619
       Q = 5159525
       C = "4xGHSudjo5Lw"^1765619
-      v = 5159525-C   -- temporary (not a branch)
+      v = 5159525-C   -- temp
       C = v
       Q = "PpeNO4Mge4"
-      v = "PpeNO4Mge4"/C   -- temporary (not a branch)
+      v = "PpeNO4Mge4"/C   -- temp
       Q = {v}
-      v = env["SldZnU4b8lZO"]   -- temporary (not a branch)
+      v = env["SldZnU4b8lZO"]   -- temp
       pc = nil   -- return from this function
     else
       return
@@ -350,7 +350,7 @@ local function new_handle(a1, a2)
       X = arg2
       M = arg2("\159Q\185", 13372940310611)
       B = arg1[M]
-      v = env.Instance[B]   -- temporary (not a branch)
+      v = env.Instance[B]   -- temp
       S = 33281475493001
       J = arg1
       F = "\131/\175K*tk\173"
@@ -365,14 +365,14 @@ local function new_handle(a1, a2)
       J = arg2
       X = arg2("\227\30_\244\28\24", 8499655331701)
       F = 29400372196730
-      v = arg1[X]   -- temporary (not a branch)
+      v = arg1[X]   -- temp
       Q = ctx1
       M = "%R\178\195\137"
       B[v] = ctx1
       Q = arg1
       J = arg2
       X = arg2("%R\178\195\137", 29400372196730)
-      v = arg1[X]   -- temporary (not a branch)
+      v = arg1[X]   -- temp
       Q = arg3
       C = nil
       B[v] = arg3
@@ -383,18 +383,18 @@ local function new_handle(a1, a2)
       X = arg2("\192\201\31- \190\176\219\233", 18887486202459)
       F = 5504103909891
       M = "^\172\214i\148\30/\184\20\255\191\185"
-      v = arg1[X]   -- temporary (not a branch)
+      v = arg1[X]   -- temp
       Q = 1
       B[v] = 1
       Q = arg1
       J = arg2
       X = arg2("^\172\214i\148\30/\184\20\255\191\185", 5504103909891)
-      v = arg1[X]   -- temporary (not a branch)
+      v = arg1[X]   -- temp
       Q = 0.5
       B[v] = 0.5
       B = nil
       Q = {}
-      v = env["1sCNHQcNV6Spn"]   -- temporary (not a branch)
+      v = env["1sCNHQcNV6Spn"]   -- temp
       pc = nil   -- return from this function
     else
       return
@@ -413,12 +413,12 @@ local function prompt_toggle(a1, a2, a3)
   while true do
     if pc == 14 then
       Q = arg1
-      v = not arg1   -- temporary (not a branch)
+      v = not arg1   -- temp
       L[arg1] = v
       Q = arg1
       pc = (arg1) and 114 or 155
     elseif pc == 59 then
-      v = env["ZwkHIAjNuSF1"]   -- temporary (not a branch)
+      v = env["ZwkHIAjNuSF1"]   -- temp
       Q = {}
       pc = nil   -- return from this function
     elseif pc == 114 then
@@ -503,11 +503,11 @@ local function ui_set_visible(a1, a2)
   while true do
     if pc == 11 then
       Q = {}
-      v = env["dymzJeax4K5bJ"]   -- temporary (not a branch)
+      v = env["dymzJeax4K5bJ"]   -- temp
       pc = nil   -- return from this function
     elseif pc == 27 then
       Q = arg1
-      v = not arg1   -- temporary (not a branch)
+      v = not arg1   -- temp
       L[arg1] = v
       Q = arg1
       pc = (arg1) and 139 or 109
@@ -595,7 +595,7 @@ local function table_remove(a1, a2)
       C = arg1
       Q = #arg1
       C = 0
-      v = Q==0   -- temporary (not a branch)
+      v = Q==0   -- temp
       pc = (v) and 51 or 106
     elseif pc == 45 then
       J = 1
@@ -610,7 +610,7 @@ local function table_remove(a1, a2)
       Q = C+27673239499349
       C = 35184372088832
       B = 1
-      v = Q%35184372088832   -- temporary (not a branch)
+      v = Q%35184372088832   -- temp
       L[arg2] = v
       C = arg3
       Q = arg3~=1
@@ -628,7 +628,7 @@ local function table_remove(a1, a2)
     elseif pc == 106 then
       J = "table"
       B = env.table
-      v = env["HaWz0KzOBQod9"]   -- temporary (not a branch)
+      v = env["HaWz0KzOBQod9"]   -- temp
       J = "remove"
       C = env.table.remove
       J = arg1
@@ -765,7 +765,7 @@ local function main_legacy()
       U = W.GetChildren
       U = U(W)
       W = 3
-      v = U[3]   -- temporary (not a branch)
+      v = U[3]   -- temp
       W = "FindFirstChild"
       n = arg2
       W = v.FindFirstChild
@@ -828,7 +828,7 @@ local function main_legacy()
       n = arg2[H]
       x = "\170\146\193$\r\190i\130\203\233\250X\134\246"
       e = 7205868260635
-      v = U[n]   -- temporary (not a branch)
+      v = U[n]   -- temp
       A = arg2
       T = arg3
       U = "FindFirstChild"
@@ -884,7 +884,7 @@ local function main_legacy()
       X = arg3
       M = arg3("}\213\211Q\194\11", 31321811073273)
       B = arg2[M]
-      v = env.workspace[B]   -- temporary (not a branch)
+      v = env.workspace[B]   -- temp
       J = arg2
       S = 4420267755530
       X = arg3
@@ -897,10 +897,10 @@ local function main_legacy()
       B = Q
       pc = ("FindFirstChild") and 108 or 124
     elseif pc == 52 then
-      v = arg1   -- temporary (not a branch)
+      v = arg1   -- temp
       Q = v()
       C = Q
-      v = not C   -- temporary (not a branch)
+      v = not C   -- temp
       pc = (arg1) and 115 or 49
     elseif pc == 53 then
       X, S=M(J, X)
@@ -1043,7 +1043,7 @@ local function main_legacy()
       x = arg3("Ja\11\154I\178W\148\200\26)\203\179\227\6\241\178\213\1558", 28940954334372)
       A = arg2[x]
       e = "8\221JQ2v\1489A\132, h\152\228"
-      v = n[A]   -- temporary (not a branch)
+      v = n[A]   -- temp
       q = 3604569163406
       T = arg2
       H = arg3
@@ -1064,12 +1064,12 @@ local function main_legacy()
       A = arg3("O\238Pu\145_\165-\255H\137T\217\202\235", 18133943394556)
       W = arg2[A]
       A = "IsA"
-      v = "FindFirstChildWhichIsA"   -- temporary (not a branch)
+      v = "FindFirstChildWhichIsA"   -- temp
       q = "o\3\158\171\209\189\r^"
-      v = S[v]   -- temporary (not a branch)
+      v = S[v]   -- temp
       U = true
       o = 32189117217421
-      v = v(S, W, U)   -- temporary (not a branch)
+      v = v(S, W, U)   -- temp
       s = v
       n = v
       A = S.IsA
@@ -1086,7 +1086,7 @@ local function main_legacy()
       H = R
       pc = 92
     elseif pc == 80 then
-      v = n   -- temporary (not a branch)
+      v = n   -- temp
       pc = (U) and 136 or 96
       -- .......................................
       -- entered directly from pc <inner> (mid-block jump)
@@ -1107,11 +1107,11 @@ local function main_legacy()
       T = arg3
       H = arg3("\155\149gMp", 8773379674101)
       n = arg2[H]
-      v = U==n   -- temporary (not a branch)
+      v = U==n   -- temp
       pc = (v) and 33 or 37
     elseif pc == 92 then
       A = H
-      v = x   -- temporary (not a branch)
+      v = x   -- temp
       pc = 173
     elseif pc == 96 then
       A = arg2
@@ -1148,12 +1148,12 @@ local function main_legacy()
       x = arg3
       e = arg3("$\23\234`", 11890525623712)
       T = arg2[e]
-      v = A==T   -- temporary (not a branch)
+      v = A==T   -- temp
       pc = (v) and 147 or 157
     elseif pc == 108 then
       F = "GetChildren"
       Q = "pairs"
-      v = env.pairs   -- temporary (not a branch)
+      v = env.pairs   -- load global
       F = B.GetChildren
       M = {F(B)}
       F = {v(z(M))}
@@ -1166,7 +1166,7 @@ local function main_legacy()
       M = Q
     elseif pc == 115 then
       Q = {}
-      v = env["FpHwsmS992s36a"]   -- temporary (not a branch)
+      v = env["FpHwsmS992s36a"]   -- temp
       pc = nil   -- return from this function
     elseif pc == 122 then
       A = arg7
@@ -1356,7 +1356,7 @@ local function main_legacy()
       B = nil
       C = nil
       Q = {}
-      v = env["2dYvAXhtlr9Ms"]   -- temporary (not a branch)
+      v = env["2dYvAXhtlr9Ms"]   -- temp
       pc = nil   -- return from this function
     elseif pc == 136 then
       x = 34791521632073
@@ -1375,7 +1375,7 @@ local function main_legacy()
       A = arg3
       T = arg3("\143\8\244\240", 27726981935727)
       U = arg2[T]
-      v = W==U   -- temporary (not a branch)
+      v = W==U   -- temp
       pc = (nil) and 20 or 91
     elseif pc == 138 then
       pc = (n) and 68 or 102
@@ -1398,7 +1398,7 @@ local function main_legacy()
       q = "\193\227\222, \12\172"
       k = 28336296227723
       A = arg2[x]
-      v = C[A]   -- temporary (not a branch)
+      v = C[A]   -- temp
       G = 11497675150570
       A = v
       H = arg2
@@ -1416,7 +1416,7 @@ local function main_legacy()
       G = arg3("t\214/\159\151\200\247!", 28336296227723)
       e = arg2[G]
       x = A[e]
-      v = {[T]=A, [H]=x}   -- temporary (not a branch)
+      v = {[T]=A, [H]=x}   -- temp
       A = nil
       R = v
       pc = 157
@@ -1442,7 +1442,7 @@ local function main_legacy()
       n = A
     elseif pc == 166 then
       s = arg4
-      v = not arg4   -- temporary (not a branch)
+      v = not arg4   -- temp
       pc = (v) and 38 or 69
       -- .......................................
       -- entered directly from pc <inner> (mid-block jump)
@@ -1457,7 +1457,7 @@ local function main_legacy()
       -- entered directly from pc <inner> (mid-block jump)
       s = nil
     elseif pc == 173 then
-      v = T   -- temporary (not a branch)
+      v = T   -- temp
       pc = (A) and 55 or 169
     else
       return
@@ -1479,12 +1479,12 @@ local function tamper_check_2()
       Q = 1658823
       B = "bsPJ7"
       C = "bsPJ7"^7944743
-      v = 1658823-C   -- temporary (not a branch)
+      v = 1658823-C   -- temp
       Q = "Sp"
       C = v
-      v = "Sp"/C   -- temporary (not a branch)
+      v = "Sp"/C   -- temp
       Q = {v}
-      v = env["1IhWiSRgfVQ7"]   -- temporary (not a branch)
+      v = env["1IhWiSRgfVQ7"]   -- temp
       pc = nil   -- return from this function
     else
       return
@@ -1510,12 +1510,12 @@ local function wait_for_child(a1, a2)
       J = arg2
       X = arg2("\138\212\28\217\1640\148\238\170\166\251\166\181", 23389888653963)
       C = arg1[X]
-      v = env.workspace[C]   -- temporary (not a branch)
+      v = env.workspace[C]   -- temp
       L[r1] = v
       pc = 171
     elseif pc == 72 then
       Q = {}
-      v = env["u9WJMqJkIFSh"]   -- temporary (not a branch)
+      v = env["u9WJMqJkIFSh"]   -- temp
       C = b(C)
       pc = nil   -- return from this function
     elseif pc == 164 then
@@ -1523,7 +1523,7 @@ local function wait_for_child(a1, a2)
       B = r(5244671, {arg4;arg1, arg2;arg3, arg5, C, arg6})
       S = 14008911812987
       F = "\167\206`\130"
-      v = env.pcall   -- temporary (not a branch)
+      v = env.pcall   -- load global
       Q = v(B)
       B = "task"
       Q = env.task
@@ -1531,12 +1531,12 @@ local function wait_for_child(a1, a2)
       X = arg2
       M = arg2("\167\206`\130", 14008911812987)
       B = arg1[M]
-      v = env.task[B]   -- temporary (not a branch)
+      v = env.task[B]   -- temp
       B = .1
       Q = v(B)
       pc = 171
     elseif pc == 171 then
-      v = arg3   -- temporary (not a branch)
+      v = arg3   -- temp
       pc = (arg3) and 164 or 72
     else
       return
@@ -1558,13 +1558,13 @@ local function exploit_loop(a1, a2, a3, a4, a5)
       pc = (X) and 42 or 74
     elseif pc == 17 then
       Q = {}
-      v = env["lxqAn9QAoRKi5b"]   -- temporary (not a branch)
+      v = env["lxqAn9QAoRKi5b"]   -- temp
       pc = nil   -- return from this function
     elseif pc == 24 then
       W = 1
       U = true
       R = "fireproximityprompt"
-      v = env.fireproximityprompt   -- temporary (not a branch)
+      v = env.fireproximityprompt   -- load global
       R = v(s, 1, U)
       pc = 90
     elseif pc == 34 then
@@ -1577,23 +1577,23 @@ local function exploit_loop(a1, a2, a3, a4, a5)
       S = nil
     elseif pc == 35 then
       R = W
-      v = U   -- temporary (not a branch)
+      v = U   -- temp
       pc = (W) and 144 or 121
     elseif pc == 41 then
       R = g
       pc = 73
     elseif pc == 42 then
       s = arg4
-      v = not arg4   -- temporary (not a branch)
+      v = not arg4   -- temp
       pc = (v) and 146 or 119
       -- .......................................
       -- entered directly from pc <inner> (mid-block jump)
       F = X
     elseif pc == 61 then
-      v = arg1   -- temporary (not a branch)
+      v = arg1   -- temp
       Q = v()
       C = Q
-      v = not C   -- temporary (not a branch)
+      v = not C   -- temp
       pc = (arg1) and 17 or 97
     elseif pc == 73 then
       pc = (R) and 135 or 34
@@ -1602,7 +1602,7 @@ local function exploit_loop(a1, a2, a3, a4, a5)
     elseif pc == 90 then
       W = true
       T = "Enum"
-      v = arg6   -- temporary (not a branch)
+      v = arg6   -- temp
       A = env.Enum
       H = arg2
       x = arg3
@@ -1634,12 +1634,12 @@ local function exploit_loop(a1, a2, a3, a4, a5)
       n = arg3
       A = arg3("[\234Z\229", 24629146135756)
       W = arg2[A]
-      v = env.task[W]   -- temporary (not a branch)
+      v = env.task[W]   -- temp
       W = .05
       R = v(W)
       R = "SendKeyEvent"
       W = false
-      v = arg6   -- temporary (not a branch)
+      v = arg6   -- temp
       T = "Enum"
       A = env.Enum
       H = arg2
@@ -1669,7 +1669,7 @@ local function exploit_loop(a1, a2, a3, a4, a5)
       X = arg3
       M = arg3("\145\170\161s\171\148", 14548064410230)
       B = arg2[M]
-      v = env.workspace[B]   -- temporary (not a branch)
+      v = env.workspace[B]   -- temp
       J = arg2
       S = 7160835935494
       X = arg3
@@ -1692,14 +1692,14 @@ local function exploit_loop(a1, a2, a3, a4, a5)
       U = arg3
       T = 6934703000733
       n = arg3("\164^\166\2213\159N\177\210\168f_\199lL", 6934703000733)
-      v = "FindFirstChildWhichIsA"   -- temporary (not a branch)
+      v = "FindFirstChildWhichIsA"   -- temp
       R = arg2[n]
       q = 8046076595874
       e = "\218\\\154v\185\24:\3"
       W = true
-      v = S[v]   -- temporary (not a branch)
+      v = S[v]   -- temp
       n = "IsA"
-      v = v(S, R, W)   -- temporary (not a branch)
+      v = v(S, R, W)   -- temp
       U = v
       T = arg2
       n = S.IsA
@@ -1736,7 +1736,7 @@ local function exploit_loop(a1, a2, a3, a4, a5)
       o = "\184$\2220\226w"
       n = "\156\214\231E\1861"
       U = arg3("\156\214\231E\1861", 20042868122741)
-      v = arg2[U]   -- temporary (not a branch)
+      v = arg2[U]   -- temp
       U = arg2
       x = "\6|\136Z\136\167"
       n = arg3
@@ -1754,11 +1754,11 @@ local function exploit_loop(a1, a2, a3, a4, a5)
       A = arg3("\8\227\231w", 13870986582331)
       T = 20510796883279
       W = arg2[A]
-      v = env.task[W]   -- temporary (not a branch)
+      v = env.task[W]   -- temp
       W = .1
       A = "\241L\180W\131\7"
       R = v(W)
-      v = arg5   -- temporary (not a branch)
+      v = arg5   -- temp
       W = arg2
       U = arg3
       G = 28031428571901
@@ -1802,18 +1802,18 @@ local function exploit_loop(a1, a2, a3, a4, a5)
       A = arg3("rn\200\185", 13983404120431)
       W = arg2[A]
       A = 23530800868045
-      v = env.task[W]   -- temporary (not a branch)
+      v = env.task[W]   -- temp
       W = .05
       R = v(W)
       R = arg2
       W = arg3
       n = "\0\250\30\245bsdm\212;G\0"
       U = arg3("\0\250\30\245bsdm\212;G\0", 23530800868045)
-      v = arg2[U]   -- temporary (not a branch)
+      v = arg2[U]   -- temp
       R = 0
       s[v] = 0
       R = "fireproximityprompt"
-      v = env.fireproximityprompt   -- temporary (not a branch)
+      v = env.fireproximityprompt   -- load global
       pc = (arg5) and 24 or 90
     elseif pc == 144 then
       pc = (s) and 41 or 73
@@ -1833,7 +1833,7 @@ local function exploit_loop(a1, a2, a3, a4, a5)
       F = "GetChildren"
       F = B.GetChildren
       Q = "pairs"
-      v = env.pairs   -- temporary (not a branch)
+      v = env.pairs   -- load global
       M = {F(B)}
       F = {v(z(M))}
       pc = 12
@@ -1847,7 +1847,7 @@ local function exploit_loop(a1, a2, a3, a4, a5)
       Q = {}
       B = nil
       C = nil
-      v = env["2oJjiu1jAIbY"]   -- temporary (not a branch)
+      v = env["2oJjiu1jAIbY"]   -- temp
       pc = nil   -- return from this function
     else
       return
@@ -1866,11 +1866,11 @@ local function tamper_error(a1)
   while true do
     if pc == 63 then
       Q = "error"
-      v = env.error   -- temporary (not a branch)
+      v = env.error   -- load global
       C = "Tamper Detected!"
       Q = v("Tamper Detected!")
       Q = {}
-      v = env["1jS3vsWUgjyiyx"]   -- temporary (not a branch)
+      v = env["1jS3vsWUgjyiyx"]   -- temp
       pc = nil   -- return from this function
     else
       return
@@ -1889,11 +1889,11 @@ local function swap_globals(a1)
   while true do
     if pc == 10 then
       Q = {}
-      v = env["A35WvXNuwzWCrq"]   -- temporary (not a branch)
+      v = env["A35WvXNuwzWCrq"]   -- temp
       pc = nil   -- return from this function
     elseif pc == 13 then
       Q = "l2"
-      v = env.l2   -- temporary (not a branch)
+      v = env.l2   -- load global
       C = "l1"
       Q = env.l1
       C = "l1"
@@ -1926,7 +1926,7 @@ local function task_spawn()
   local pc = 105   -- entry block B105 @9886500
   while true do
     if pc == 50 then
-      v = env["XefJ8FW7xSIJJH"]   -- temporary (not a branch)
+      v = env["XefJ8FW7xSIJJH"]   -- temp
       Q = {}
       pc = nil   -- return from this function
     elseif pc == 58 then
@@ -1996,7 +1996,7 @@ local function task_spawn()
       arg2[C] = arg7
     elseif pc == 105 then
       Q = arg1
-      v = not arg1   -- temporary (not a branch)
+      v = not arg1   -- temp
       L[arg1] = v
       Q = arg1
       pc = (arg1) and 58 or 87
@@ -2016,7 +2016,7 @@ local function string_len(a1, a2, a3, a4)
   local pc = 113   -- entry block B113 @11183805
   while true do
     if pc == 26 then
-      v = {}   -- temporary (not a branch)
+      v = {}   -- temp
       L[arg2] = v
       M = 35184372088832
       Q = arg3
@@ -2050,7 +2050,7 @@ local function string_len(a1, a2, a3, a4)
       pc = 89
     elseif pc == 89 then
       Q = {B}
-      v = env["FVFftqicSVYru"]   -- temporary (not a branch)
+      v = env["FVFftqicSVYru"]   -- temp
       pc = nil   -- return from this function
     elseif pc == 101 then
       n = not U
@@ -2065,12 +2065,12 @@ local function string_len(a1, a2, a3, a4)
       -- .......................................
       -- entered directly from pc <inner> (mid-block jump)
       s = 6283086
-      v = v or 6283086   -- temporary (not a branch)
+      v = v or 6283086   -- temp
     elseif pc == 113 then
-      v = arg1   -- temporary (not a branch)
+      v = arg1   -- temp
       J = v
       B = ctx2
-      v = J[ctx2]   -- temporary (not a branch)
+      v = J[ctx2]   -- temp
       C = ctx1
       pc = (arg1) and 62 or 26
     else
@@ -2102,12 +2102,12 @@ local function main()
       F = Q
       Q = env.math
       S = "random"
-      v = env.math.random   -- temporary (not a branch)
+      v = env.math.random   -- temp
       s = "table"
       L[r1] = v
       Q = env.table
       s = "concat"
-      v = env.table.concat   -- temporary (not a branch)
+      v = env.table.concat   -- temp
       s = v
       R = v
       U = "table"
@@ -2122,23 +2122,23 @@ local function main()
       L[r1] = Q
       A = p(592653, {})
       n = "pcall"
-      v = L[S]   -- temporary (not a branch)
+      v = L[S]   -- temp
       Q = v(3, 65)
-      v = 0   -- temporary (not a branch)
+      v = 0   -- pc operand
       W = v
-      v = 0   -- temporary (not a branch)
+      v = 0   -- pc operand
       U = v
       L[r2] = Q
       Q = env.pcall
       n = {env.pcall(A)}
-      v = {z(n)}   -- temporary (not a branch)
+      v = {z(n)}   -- temp
       e = "tostring"
       Q = 2
       n = v
-      v = n[2]   -- temporary (not a branch)
+      v = n[2]   -- temp
       A = v
       Q = "tonumber"
-      v = env.tonumber   -- temporary (not a branch)
+      v = env.tonumber   -- load global
       T = L[J]
       x = env.tostring
       e = env.tostring(A)
@@ -2166,7 +2166,7 @@ local function main()
       -- entered directly from pc <inner> (mid-block jump)
       Q = env.unpack
     elseif pc == 107 then
-      v = R   -- temporary (not a branch)
+      v = R   -- temp
       pc = (g) and 65 or 103
       -- .......................................
       -- entered directly from pc <inner> (mid-block jump)
@@ -2179,9 +2179,9 @@ local function main()
       L[r2] = v
       Q = env.string
       J = "gmatch"
-      v = env.string.gmatch   -- temporary (not a branch)
+      v = env.string.gmatch   -- temp
       L[r3] = v
-      v = p(5856805, {})   -- temporary (not a branch)
+      v = p(5856805, {})   -- temp
       L[r4] = v
       v = false
       L[r1] = v
@@ -2209,7 +2209,7 @@ local function main()
       -- .......................................
       -- entered directly from pc <inner> (mid-block jump)
       Q = 12565986
-      v = v or 12565986   -- temporary (not a branch)
+      v = v or 12565986   -- temp
     else
       return
     end
@@ -2227,7 +2227,7 @@ local function closure_wrap(a1)
   while true do
     if pc == 21 then
       Q = "tonumber"
-      v = env.tonumber   -- temporary (not a branch)
+      v = env.tonumber   -- load global
       C = arg4
       X = "tostring"
       J = env.tostring
@@ -2260,7 +2260,7 @@ local function closure_wrap(a1)
       -- .......................................
       -- entered directly from pc <inner> (mid-block jump)
       B = 7856824
-      v = v or 7856824   -- temporary (not a branch)
+      v = v or 7856824   -- temp
     elseif pc == 46 then
       B = arg2
       J = arg3
@@ -2272,10 +2272,10 @@ local function closure_wrap(a1)
     elseif pc == 64 then
       pc = (Q) and 21 or 86
     elseif pc == 86 then
-      v = arg7   -- temporary (not a branch)
+      v = arg7   -- temp
       pc = (arg7) and 159 or 94
     elseif pc == 94 then
-      v = {}   -- temporary (not a branch)
+      v = {}   -- temp
       B = 1
       J = arg9
       X = arg9
@@ -2307,7 +2307,7 @@ local function closure_wrap(a1)
       Q = C
     elseif pc == 159 then
       C = "error"
-      v = env.error   -- temporary (not a branch)
+      v = env.error   -- load global
       B = arg8
       J = 0
       C = v(arg8, 0)
@@ -2335,7 +2335,7 @@ local function cframe_step(a1)
   local pc = 145   -- entry block B145 @14209740
   while true do
     if pc == 93 then
-      v = env["9UNAtYkZYvtme"]   -- temporary (not a branch)
+      v = env["9UNAtYkZYvtme"]   -- temp
       C = nil
       Q = {}
       pc = nil   -- return from this function
@@ -2345,7 +2345,7 @@ local function cframe_step(a1)
       B = arg3
       X = "\140\132m\"oZ"
       J = arg3("\140\132m\"oZ", 14122128366000)
-      v = arg2[J]   -- temporary (not a branch)
+      v = arg2[J]   -- temp
       J = "CFrame"
       s = 29692967646722
       B = env.CFrame
@@ -2362,7 +2362,7 @@ local function cframe_step(a1)
       C[v] = B
       pc = 93
     elseif pc == 145 then
-      v = arg1   -- temporary (not a branch)
+      v = arg1   -- temp
       Q = v()
       C = Q
       pc = (C) and 104 or 93
@@ -2383,13 +2383,13 @@ local function pcall_wrapper(a1, a2, a3)
   while true do
     if pc == 6 then
       Q = {}
-      v = env["m0P2KmP4imoO"]   -- temporary (not a branch)
+      v = env["m0P2KmP4imoO"]   -- temp
       C = b(C)
       pc = nil   -- return from this function
     elseif pc == 25 then
       B = Z(5832219, {arg4, arg1, arg2;arg3;C;arg5})
       Q = "pcall"
-      v = env.pcall   -- temporary (not a branch)
+      v = env.pcall   -- load global
       Q = v(B)
       F = "\2\131\25\17"
       B = "task"
@@ -2399,12 +2399,12 @@ local function pcall_wrapper(a1, a2, a3)
       X = arg2
       M = arg2("\2\131\25\17", 26957044281608)
       B = arg1[M]
-      v = env.task[B]   -- temporary (not a branch)
+      v = env.task[B]   -- temp
       B = .1
       Q = v(B)
       pc = 125
     elseif pc == 125 then
-      v = arg3   -- temporary (not a branch)
+      v = arg3   -- temp
       pc = (arg3) and 25 or 6
     elseif pc == 149 then
       M = "G:F\213\135}\139\30\129'}:*"
@@ -2415,7 +2415,7 @@ local function pcall_wrapper(a1, a2, a3)
       J = arg2
       X = arg2("G:F\213\135}\139\30\129'}:*", 16458118077935)
       C = arg1[X]
-      v = env.workspace[C]   -- temporary (not a branch)
+      v = env.workspace[C]   -- temp
       L[r1] = v
       pc = 125
     else
@@ -2434,12 +2434,12 @@ local function task_defer(a1)
   local pc = 162   -- entry block B162 @15609285
   while true do
     if pc == 1 then
-      v = arg1   -- temporary (not a branch)
+      v = arg1   -- temp
       pc = (arg1) and 16 or 127
     elseif pc == 16 then
       Q = "pcall"
       C = h(16033042, {arg2, arg3;arg4})
-      v = env.pcall   -- temporary (not a branch)
+      v = env.pcall   -- load global
       F = 19457353900900
       Q = v(C)
       C = "task"
@@ -2449,12 +2449,12 @@ local function task_defer(a1)
       J = arg4
       X = arg4("H\194J9", 19457353900900)
       C = arg3[X]
-      v = env.task[C]   -- temporary (not a branch)
+      v = env.task[C]   -- temp
       C = .05
       Q = v(C)
       pc = 1
     elseif pc == 127 then
-      v = env["oxnH3A51ce6Y"]   -- temporary (not a branch)
+      v = env["oxnH3A51ce6Y"]   -- temp
       Q = {}
       pc = nil   -- return from this function
     elseif pc == 162 then
@@ -2478,7 +2478,7 @@ local function find_first_child()
       -- also entered mid-block at pc 0, 1, 4, 5, 6, 8, 9, 10, 11, 12, 13, 15, 16, 17, 19, 20, 22, 24, 25, 26, 28, 29, 30, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 43, 44, 45, 46, 47, 49, 50, 51, 53, 55, 57, 58, 59, 60, 62, 64, 65, 66, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 101, 102, 103, 104, 106, 107, 108, 109, 111, 112, 114, 115, 116, 117, 119, 120, 121, 122, 123, 124, 125, 126, 127, 129, 130, 131, 132, 133, 135, 136, 137, 138, 139, 140, 141, 143, 144, 146, 147, 148, 150, 151, 153, 154, 155, 156, 157, 158, 159, 160, 161, 164, 165, 168, 169, 170, 171, 173
       v = nil
       Q = {v}
-      v = env["Ohf5t01Hog5tkv"]   -- temporary (not a branch)
+      v = env["Ohf5t01Hog5tkv"]   -- temp
       pc = nil   -- return from this function
     elseif pc == 5 then
       S = "9_\249D\230z\252\2417\204\19\154\216YT4"
@@ -2499,12 +2499,12 @@ local function find_first_child()
       J = arg3
       X = arg3("i=\184R\236l\2549P4\173\174\167\139\30\207", 19184637354725)
       Q = arg2[X]
-      v = C[Q]   -- temporary (not a branch)
+      v = C[Q]   -- temp
       Q = {v}
-      v = env["cGv1KRcR4nwZP"]   -- temporary (not a branch)
+      v = env["cGv1KRcR4nwZP"]   -- temp
       pc = nil   -- return from this function
     elseif pc == 76 then
-      v = Q and 778400 or 135039   -- temporary (not a branch)
+      v = Q and 778400 or 135039   -- temp
       pc = (Q) and 8 or 0
     elseif pc == 163 then
       F = 21158985229948
@@ -2514,7 +2514,7 @@ local function find_first_child()
       J = arg3
       X = arg3("#G0+\175a\231\164\172", 21158985229948)
       C = arg2[X]
-      v = arg1[C]   -- temporary (not a branch)
+      v = arg1[C]   -- temp
       C = v
       pc = (C) and 5 or 76
       -- .......................................
@@ -2543,7 +2543,7 @@ local function send_input(a1, a2)
       Q = "GetChildren"
       Q = B.GetChildren
       Q = Q(B)
-      v = Q[31]   -- temporary (not a branch)
+      v = Q[31]   -- temp
       J = v
       pc = (31) and 29 or 15
     elseif pc == 29 then
@@ -2552,10 +2552,10 @@ local function send_input(a1, a2)
       M = arg3
       s = 7713530301959
       F = arg3("\168{D[\240S\213\252Y\150\147\n\156`v\195\228\187\15\179C!\255K\149\144Z\161\240\232\139\3\21c\21", 7713530301959)
-      v = "FindFirstChild"   -- temporary (not a branch)
+      v = "FindFirstChild"   -- temp
       Q = arg2[F]
-      v = J[v]   -- temporary (not a branch)
-      v = v(J, Q)   -- temporary (not a branch)
+      v = J[v]   -- temp
+      v = v(J, Q)   -- temp
       X = v
       pc = ("FindFirstChild") and 112 or 47
     elseif pc == 32 then
@@ -2624,7 +2624,7 @@ local function send_input(a1, a2)
       s = 4909289490670
       M = arg3
       F = arg3("\2207\198\155\248p", 4909289490670)
-      v = arg2[F]   -- temporary (not a branch)
+      v = arg2[F]   -- temp
       S = arg2
       n = 24171648379895
       W = 28976209884341
@@ -2650,12 +2650,12 @@ local function send_input(a1, a2)
       pc = 47
     elseif pc == 120 then
       Q = {}
-      v = env["qNtkmSG5I9xI"]   -- temporary (not a branch)
+      v = env["qNtkmSG5I9xI"]   -- temp
       pc = nil   -- return from this function
     elseif pc == 130 then
       B = nil
       Q = {}
-      v = env["dXUgKm75QC0KaS"]   -- temporary (not a branch)
+      v = env["dXUgKm75QC0KaS"]   -- temp
       C = nil
       pc = nil   -- return from this function
     elseif pc == 153 then
@@ -2673,13 +2673,13 @@ local function send_input(a1, a2)
       Q = J
       pc = ("FindFirstChild") and 95 or 32
     elseif pc == 167 then
-      v = arg1   -- temporary (not a branch)
+      v = arg1   -- temp
       Q = v()
       C = Q
-      v = not C   -- temporary (not a branch)
+      v = not C   -- temp
       pc = (arg1) and 120 or 153
     elseif pc == 170 then
-      v = J   -- temporary (not a branch)
+      v = J   -- temp
       Q = B
       pc = 32
     else
@@ -2701,7 +2701,7 @@ local function store_field(a1, a2, a3)
       v = true
       Q = {}
       L[arg1] = v
-      v = env["mvS0eOErpSJ28"]   -- temporary (not a branch)
+      v = env["mvS0eOErpSJ28"]   -- temp
       pc = nil   -- return from this function
     else
       return
@@ -2758,7 +2758,7 @@ end
 -- 3a.  INFERRED JOIN BLOCKS
 -- ---------------------------------------------------------------------------
 -- == block B48 @4631643  -- INFERRED owner: closure_wrap
-  v = arg1   -- temporary (not a branch)
+  v = arg1   -- temp
   s = 0
   g = 255
   S = v(0, 255)
@@ -2846,7 +2846,7 @@ end
   -- .......................................
   -- entered directly from pc <inner> (mid-block jump)
   A = 436070
-  v = v or 436070   -- temporary (not a branch)
+  v = v or 436070   -- temp
 
 -- == island block B18 @1806303  (56 statement(s))
   G = "math"
@@ -2854,20 +2854,20 @@ end
   Q = env.math
   i = 100
   G = "random"
-  v = env.math.random   -- temporary (not a branch)
+  v = env.math.random   -- temp
   k = 255
   V = 2
   G = 1
   Q = v(1, 100)
   L[r2] = Q
   i = 0
-  v = L[S]   -- temporary (not a branch)
+  v = L[S]   -- temp
   I = "tostring"
   Y = 1
   Q = v(0, 255)
   L[r3] = Q
   y = 10000
-  v = L[S]   -- temporary (not a branch)
+  v = L[S]   -- temp
   f = L[Q]
   k = 1
   Q = v(1, f)
@@ -2877,27 +2877,27 @@ end
   f = Q(1, 2)
   V = ":"
   Q = 1
-  v = f==1   -- temporary (not a branch)
+  v = f==1   -- temp
   Q = ":(%d*):"
   L[r5] = v
   j = env.tostring
   K = L[S]
   a = {K(0, 10000)}
-  v = "gsub"   -- temporary (not a branch)
+  v = "gsub"   -- temp
   I = env.tostring(z(a))
-  v = A[v]   -- temporary (not a branch)
+  v = A[v]   -- temp
   j = ":"
   c = I..":"
   Y = ":"..c
-  v = v(A, ":(%d*):", Y)   -- temporary (not a branch)
+  v = v(A, ":(%d*):", Y)   -- temp
   c = p(14035702, {S, H, R;J, B, T, v, r6;":(%d*):", ":(%d*):";":(%d*):", g})
   V = "pcall"
   L[r6] = v
   Q = env.pcall
   V = {env.pcall(c)}
-  v = {z(V)}   -- temporary (not a branch)
+  v = {z(V)}   -- temp
   V = v
-  v = L[v]   -- temporary (not a branch)
+  v = L[v]   -- temp
   pc = ("gsub") and 129 or 60
 
 -- == island block B19 @2046641  (3 statement(s))
@@ -2906,7 +2906,7 @@ end
   pc = 57
 
 -- == island block B28 @2558347  (3 statement(s))
-  v = j   -- temporary (not a branch)
+  v = j   -- temp
   Q = c
   pc = 98
 
@@ -2968,21 +2968,21 @@ end
   T = 0
 
 -- == island block B43 @4055534  (11 statement(s))
-  v = L[S]   -- temporary (not a branch)
+  v = L[S]   -- temp
   q = 6
   e = 1
   x = v(1, 6)
   q = "l2"
-  v = "l2"   -- temporary (not a branch)
+  v = "l2"   -- temp
   env[v] = x
   e = env.l2
   q = 2
-  v = env.l2>2   -- temporary (not a branch)
+  v = env.l2>2   -- temp
   pc = ("l2") and 137 or 111
 
 -- == island block B57 @5463090  (3 statement(s))
   L[B] = H
-  v = L[H]   -- temporary (not a branch)
+  v = L[H]   -- temp
   pc = (v) and 77 or 4
 
 -- == island block B60 @5813805  (3 statement(s))
@@ -3019,12 +3019,12 @@ end
   pc = 39
 
 -- == island block B79 @7833143  (7 statement(s))
-  v = arg10   -- temporary (not a branch)
+  v = arg10   -- temp
   B = arg11
   C[v] = arg11
-  v = arg12   -- temporary (not a branch)
+  v = arg12   -- temp
   B = {v(C)}
-  v = env["rPa41Um91TMbZ"]   -- temporary (not a branch)
+  v = env["rPa41Um91TMbZ"]   -- temp
   Q = {z(B)}
   pc = nil   -- return from this function
 
@@ -3040,10 +3040,10 @@ end
   pc = 158
 
 -- == island block B85 @8613997  (4 statement(s))
-  v = p(9589563, {X})   -- temporary (not a branch)
+  v = p(9589563, {X})   -- temp
   x = {v()}
   Q = {z(x)}
-  v = env["Y0cMfblZ3sl9"]   -- temporary (not a branch)
+  v = env["Y0cMfblZ3sl9"]   -- temp
   pc = nil   -- return from this function
 
 -- == island block B88 @8677282  (6 statement(s))
@@ -3073,7 +3073,7 @@ end
 
 -- == island block B111 @10829059  (5 statement(s))
   q = "l2"
-  v = env.l2   -- temporary (not a branch)
+  v = env.l2   -- load global
   q = "l1"
   env["l1"] = v
   pc = 140
@@ -3086,7 +3086,7 @@ end
   I = V[K]
   j = W+I
   I = 256
-  v = j%256   -- temporary (not a branch)
+  v = j%256   -- temp
   W = v
   K = L[i]
   I = U+K
@@ -4450,7 +4450,7 @@ end
   Jk = Qk[Bk]
   uk = Nk[Jk]
   Jk = h(2518044, {r13;T, X;B, f;uk;r8})
-  v = env["jYKIhf5zD7FV"]   -- temporary (not a branch)
+  v = env["jYKIhf5zD7FV"]   -- temp
   Nk = "Connect"
   Nk = uk.Connect
   Nk = Nk(uk, Jk)
@@ -4468,16 +4468,16 @@ end
 
 -- == island block B132 @12849492  (2 statement(s))
   Q = {}
-  v = env["qPyuAmOvEOGJ"]   -- temporary (not a branch)
+  v = env["qPyuAmOvEOGJ"]   -- temp
   pc = nil   -- return from this function
 
 -- == island block B137 @13731584  (8 statement(s))
   e = "tostring"
-  v = env.tostring   -- temporary (not a branch)
+  v = env.tostring   -- load global
   o = "l1"
   q = env.l1
   e = v(env.l1)
-  v = "l2"   -- temporary (not a branch)
+  v = "l2"   -- temp
   env[v] = e
   pc = 140
 

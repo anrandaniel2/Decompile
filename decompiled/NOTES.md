@@ -209,7 +209,43 @@ with CFrame.
 node work/final2.js    # CFG + proto clustering -> work/liveness.ok
 node work/emit2.js     # -> decompiled/Aonni.decompiled.lua
 node -e "require('luaparse').parse(require('fs').readFileSync('decompiled/Aonni.decompiled.lua','utf8'),{luaVersion:'5.1'})"
+sh tools/compile-test.sh   # real Lua 5.1 compiler: builds bytecode + round-trips
 ```
+
+## 9. Compiler test
+
+`tools/compile-test.sh` runs the deliverable through the reference PUC-Rio Lua
+5.1 compiler. That is a stronger check than a parser: it allocates registers,
+binds upvalues and resolves every jump offset, so it fails on things `luaparse`
+accepts. Current result:
+
+```
+compile   : OK
+bytecode  : 122,783 bytes
+round-trip: OK
+```
+
+If no `lua` binary is present the script builds Lua 5.1 from source into `/tmp`;
+no root is needed.
+
+## 10. Why the code is not prettified further
+
+Two mechanical cleanups were built and measured rather than assumed:
+
+| cleanup | candidates found | safely applicable |
+|---|---|---|
+| dead-store removal | 2,118 | **11** |
+| copy propagation | 241 | **9** |
+
+Both collapse for the same reason: **143 of the 174 blocks have a mid-block entry
+point**, so a block can be entered at a statement that is not its first. Once
+control may jump into the middle of a block, "this assignment is overwritten
+before it is read" stops being provable from the text, and removing it would
+silently change behaviour. The passes are in `work/prune6.js` and
+`work/final_measure.js` with their guards, so the numbers can be reproduced.
+
+An SSA-style rewrite (one temporary per value) was also prototyped and rejected:
+it produces `t1 … t53`, which is less readable than the register names.
 
 ## 8. Reading the output
 
