@@ -32,6 +32,66 @@ from simplify import (split_statements, strip_empty_blocks,
 from symexec import simplify_conditions
 
 
+HEADER = """-- ===========================================================================
+-- DEOBFUSCATED CORE  --  shaman op drtive (pasteblox key system)
+--
+-- Regenerate with:  python3 tools/pipeline.py <input> -o out/core_readable.luau
+--
+-- The original payload was one 1.1 MB statement. It carried a hand-written,
+-- unnamed protection scheme: control-flow flattening over a `while entry`
+-- dispatcher, a 666-string encrypted pool, and a dead telemetry subsystem.
+-- It is not Prometheus or any published obfuscator.
+--
+-- What the pipeline proved and removed, in the order it runs:
+--
+--   * 964 dispatch branches whose path condition on `entry` was empty
+--     (interval arithmetic), leaving the 178 reachable cases;
+--   * the dispatcher's nesting: its terminals are a *disjoint* partition of
+--     `entry`, so the 10-deep decision tree is now a flat `if/elseif` chain
+--     with identical behaviour;
+--   * 1,045 `x,y=nil,nil` temporaries that are never read afterwards;
+--   * 183 constant index/argument expressions, e.g. credit[(1097393-530789)
+--     +-566340] -> credit[264];
+--   * the dead `profileTelemetry` subsystem, whose `enabled` flag starts
+--     false and whose `enable()` is never called.
+--
+-- What was NOT touched: the string pool (./string_pool_encoded.luau, 666
+-- entries), the two custom alphabets, and the decoder that uses them. Those
+-- decode to the same 666 strings the original produced, which is what
+-- tests/verify_pool.py checks.
+--
+-- Still obfuscated: the 70 temporaries in the dispatcher carry meaningless
+-- names (drainingRoot, packedCredit, ...), and the 178 cases are keyed by
+-- numeric `entry` ranges rather than by meaning. The control flow is flat and
+-- the data flow is readable, but the state numbering is not recovered.
+-- ===========================================================================
+
+"""
+
+
+def strip_old_header(text: str) -> str:
+    """Drop a previously generated banner so re-runs do not stack them.
+
+    The banner is everything up to and including the closing `-- ====` rule,
+    but only when it is a comment block at the very top of the file.
+    """
+    if not text.startswith("-- ="):
+        return text
+    lines = text.split("\n")
+    end = None
+    for i, line in enumerate(lines):
+        if i == 0:
+            continue
+        if line.startswith("-- =") and set(line[3:].strip()) == {"="}:
+            end = i
+            break
+        if not line.startswith("--") and line.strip():
+            return text
+    if end is None:
+        return text
+    return "\n".join(lines[end + 1:]).lstrip("\n")
+
+
 def run(text: str) -> str:
     print(f"input: {len(text)} bytes")
     text = prune(text)
@@ -75,7 +135,7 @@ def main(argv=None) -> int:
     args = ap.parse_args(argv)
 
     src = args.source.read_text(encoding="utf-8", errors="surrogateescape")
-    out = run(src)
+    out = HEADER + strip_old_header(run(src))
     args.out.write_text(out, encoding="utf-8", errors="surrogateescape")
     print(f"\ntotal: {len(src)} -> {len(out)} bytes "
           f"({100 * (len(src) - len(out)) / len(src):.1f}% smaller), "
