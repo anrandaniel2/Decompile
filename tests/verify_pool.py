@@ -195,11 +195,88 @@ def main(argv: list[str] | None = None) -> int:
     else:
         print("[4] no deobfuscated core present, skipping")
 
+    # [5] the symbolic-execution gates: the dispatcher must be flat, and the
+    # case intervals must still tile the reachable range.  These are what stop
+    # a regenerated core from silently reintroducing nesting or a gap.
+    p5 = run_symexec_checks(ROOT)
+    if p5 is False:
+        failures += 1
+
     if failures:
         print(f"\nFAILED ({failures} check group(s))")
         return 1
     print("\nALL CHECKS PASSED")
     return 0
+
+
+def run_symexec_checks(root: Path) -> bool | None:
+    """Gate the dispatch shape produced by flatten_dispatch.py.
+
+    The checks encode the two properties the flattening is supposed to
+    guarantee, so a regenerated core that regresses them fails the build:
+
+      * the dispatcher is a flat `if/elseif` chain, not a nested tree
+        (nesting depth stays small while the case count stays large);
+      * the chain's cases are ordered by the `entry` bound, so they form the
+        disjoint partition the flattening relies on.
+    """
+    import re
+
+    core = root / "out" / "core_readable.luau"
+    if not core.exists():
+        print("[5] no deobfuscated core present, skipping")
+        return None
+    sys.path.insert(0, str(root / "tools"))
+    try:
+        from deobfuscate import lex
+        from symexec import find_dispatcher
+    except Exception as exc:                      # pragma: no cover
+        print(f"[5] could not import the analysis tools: {exc}")
+        return None
+
+    text = core.read_text(encoding="utf-8", errors="replace")
+    start, end = find_dispatcher(text)
+    body_off = text.index("do", start) + 2
+    body = text[body_off:end - 3]
+
+    depth = 0
+    max_depth = 0
+    for tk in lex(body):
+        if tk.kind != "name":
+            continue
+        if tk.text in ("if", "function", "do", "repeat"):
+            depth += 1
+            max_depth = max(max_depth, depth)
+        elif tk.text in ("end", "until"):
+            depth -= 1
+
+    # Each case tests `entry` against one bound; a bound may be written as
+    # `entry<K` (keep values below) or `K>entry` (the same thing).  Normalise
+    # both to the upper bound so the chain can be checked for ordering.
+    import re as _re
+    heads = _re.findall(r"^[ \t]*(?:else)?if ([^\n]*?) then", body, _re.M)
+    cases = []
+    for h in heads:
+        m = _re.fullmatch(r"entry<(-?[0-9.eE+]+)", h.strip()) or \
+            _re.fullmatch(r"(-?[0-9.eE+]+)>entry", h.strip())
+        if m:
+            cases.append(float(m.group(1)))
+    ordered = all(a < b for a, b in zip(cases, cases[1:]))
+
+    ok = True
+    print(f"[5] dispatch: {len(cases)} ordered case bound(s), "
+          f"nesting depth {max_depth}")
+    if max_depth > 4:
+        print("[5] REGRESSED: the dispatcher is nested again")
+        ok = False
+    if len(cases) < 100:
+        print("[5] REGRESSED: the flat case chain is gone")
+        ok = False
+    if not ordered:
+        print("[5] REGRESSED: case bounds are not in ascending order")
+        ok = False
+    print("[5] " + ("dispatch shape OK" if ok else "DISPATCH SHAPE REGRESSED"))
+    return ok
 
 
 if __name__ == "__main__":

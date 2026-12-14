@@ -28,7 +28,7 @@ from flatten_dispatch import flatten
 from prune_dead import prune
 from simplify import (split_statements, strip_empty_blocks,
                       strip_dead_nil_clears, wrap_long_tables,
-                      fold_index_arithmetic, strip_dead_locals)
+                      fold_index_arithmetic, strip_dead_locals, split_elseif)
 from symexec import simplify_conditions
 
 
@@ -100,6 +100,10 @@ def run(text: str) -> str:
     text, n = simplify_conditions(text)
     print(f"after folding {n} arithmetic conditions: {len(text)} bytes")
 
+    # make every conditional binary (`else if` + extra `end`) so the tree
+    # walker never has to special-case chain keywords
+    text, n_chain = split_elseif(text)
+    print(f"rewrote {n_chain} elseif chain(s) as nested else-if")
     text, problems = flatten(text)
     if problems:
         print("flattening skipped:")

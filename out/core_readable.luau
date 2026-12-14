@@ -127,52 +127,62 @@ do
               local roster=migration%256 channel(window,budget(entry,schema,roster))
               migration=0
             end
-          elseif entry=="="then channel(window,budget(delta(migration/65536)))
-            if credit>=roster or offset(ledger,credit+1,credit+1)~="="then channel(window,budget(delta((migration%65536)/256)))
+          else
+            if entry=="="then channel(window,budget(delta(migration/65536)))
+              if credit>=roster or offset(ledger,credit+1,credit+1)~="="then channel(window,budget(delta((migration%65536)/256)))
+              end
+              break
             end
-            break
           end
           credit=credit+1
         end
         schema[witness]=entry(window)
-      elseif migration=="("then
-        ledger=offset(ledger,2)
-        local probe=frame(ledger)
-        local heartbeat={}
-        local shard=1
-        while shard<=probe do
-          local schema=(probe-shard)+1
-          local frame=schema>=5 and 5 or schema
-          local witness=0
-          local lease=frame>1
-          for budget=0,4,1 do
-            local schema
-            if budget<frame then
-              local channel=offset(ledger,shard+budget,shard+budget)
-              schema=profile[channel]
-              if not schema then
-                lease=false
-                break
+      else
+        if migration=="("then
+          ledger=offset(ledger,2)
+          local probe=frame(ledger)
+          local heartbeat={}
+          local shard=1
+          while shard<=probe do
+            local schema=(probe-shard)+1
+            local frame=schema>=5 and 5 or schema
+            local witness=0
+            local lease=frame>1
+            for budget=0,4,1 do
+              local schema
+              if budget<frame then
+                local channel=offset(ledger,shard+budget,shard+budget)
+                schema=profile[channel]
+                if not schema then
+                  lease=false
+                  break
+                end
+              else
+                schema=84
               end
-            else
-              schema=84
+              witness=witness*85+schema
             end
-            witness=witness*85+schema
-          end
-          if lease then
-            local entry=delta(witness/16777216)%256
-            local schema=delta(witness/65536)%256
-            local roster=delta(witness/256)%256
-            local window=witness%256
-            if frame==5 then channel(heartbeat,budget(entry,schema,roster,window))
-            elseif frame==4 then channel(heartbeat,budget(entry,schema,roster))
-            elseif frame==3 then channel(heartbeat,budget(entry,schema))
-            elseif frame==2 then channel(heartbeat,budget(entry))
+            if lease then
+              local entry=delta(witness/16777216)%256
+              local schema=delta(witness/65536)%256
+              local roster=delta(witness/256)%256
+              local window=witness%256
+              if frame==5 then channel(heartbeat,budget(entry,schema,roster,window))
+              else
+                if frame==4 then channel(heartbeat,budget(entry,schema,roster))
+                else
+                  if frame==3 then channel(heartbeat,budget(entry,schema))
+                  else
+                    if frame==2 then channel(heartbeat,budget(entry))
+                    end
+                  end
+                end
+              end
             end
+            shard=shard+frame
           end
-          shard=shard+frame
+          schema[witness]=entry(heartbeat)
         end
-        schema[witness]=entry(heartbeat)
       end
     end
   end
@@ -523,7 +533,7 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
   end,function(entry,schema,channel,root,offset)
     local witness={}
     local migration,probe,shard,lease,revision,claim,vault,dirtyRoot,dirtyOffset,dirtyProfile,dirtyWitness,dirtyLedger,dirtyMigration,dirtyProbe,dirtyHeartbeat,dirtyShard,dirtyLease,dirtyPartition,dirtyRevision,dirtyGuard,dirtyReplica,dirtyStamp,dirtyBacklog,dirtyStack,dirtySession,dirtyPayload,dirtyClaim,dirtyVault,drainingEntry,drainingBudget,drainingSchema,drainingChannel,drainingRoster,drainingWindow,drainingDelta,drainingFrame,drainingCredit,drainingRoot,drainingOffset,drainingProfile,drainingWitness,drainingLedger,drainingMigration,drainingProbe,drainingHeartbeat,drainingShard,drainingLease,drainingPartition,drainingRevision,drainingGuard,drainingReplica,drainingStamp,drainingBacklog,drainingStack,drainingSession,drainingPayload,drainingClaim,drainingVault,alignedEntry,alignedBudget,alignedSchema,alignedChannel,alignedRoster,alignedWindow,alignedDelta,alignedFrame,alignedCredit,alignedRoot,alignedOffset,alignedProfile,alignedWitness,alignedLedger,alignedMigration,alignedProbe,alignedHeartbeat,alignedShard,alignedLease,alignedPartition,alignedRevision,alignedGuard,alignedReplica,alignedStamp,alignedBacklog,alignedStack,alignedSession,alignedPayload,alignedClaim,alignedVault,packedEntry,packedBudget,packedSchema,packedChannel,packedRoster,packedWindow,packedDelta,packedFrame,packedCredit,packedRoot,packedOffset,packedProfile
-    while entry do-- flattened dispatch: 178 reachable case(s), 90 unreachable case(s) removed
+    while entry do-- flattened dispatch: 224 reachable case(s), 123 unreachable case(s) removed
       if entry<-2221890 then
         entry=packedCredit and 797328 or 13640541
       elseif entry<1888174 then
@@ -592,7 +602,7 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
       elseif entry<2406140 then
         vault,entry=.94,4835965
         dirtyStamp=vault
-      elseif 2444951>entry then
+      elseif entry<2444951 then
         drainingMigration=stamp[dirtyProfile]
         dirtyClaim=not drainingMigration
         entry=dirtyClaim and 8018501 or 2973596
@@ -677,7 +687,7 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         drainingBacklog=replica()
       elseif entry<2539480 then
         entry=-3393507
-      elseif entry<2545842.5 then
+      elseif entry<2545842 then
         drainingRoot=credit[177]
         drainingHeartbeat=offset[drainingRoot]
         drainingRoster=partition(3586416,{channel[4]},offset)
@@ -711,7 +721,7 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         entry=drainingRoot
         migration=not drainingRevision
         entry,drainingSchema=migration and 5596606 or 13342750,migration
-      elseif entry<2580811.5 then
+      elseif entry<2580811 then
         entry=drainingSchema and(569192+2975595246)%11945389 or-15912436
       elseif entry<2591250 then
         dirtyProfile=credit[-744325]
@@ -743,14 +753,11 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         alignedStamp=drainingHeartbeat[alignedStamp]
         alignedStamp=dirtyChannel(alignedStamp,offset,drainingHeartbeat,packedRoot)
         entry=(1697481069)%14821700
-      elseif entry<-3468351 then
-        packedProfile=nil
-        drainingBacklog=replica(packedProfile)
       elseif entry<2718251 then
         drainingBacklog=replica(drainingBudget)
       elseif entry<2741226 then
         entry=(467257)+15059020
-      elseif 2746151>entry then
+      elseif entry<2746151 then
         drainingSchema,entry=nil,(384898+9564213)-(-711426)
         drainingRoot=drainingSchema
       elseif entry<2756332 then
@@ -771,7 +778,7 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         drainingRoot=offset[drainingRoster]
         drainingSchema=drainingRoot
         entry=7525409
-      elseif entry<(2211054806)%9317492.5 then
+      elseif entry<2809202 then
         entry=drainingRoster and 6115969 or 7016734
       elseif entry<2812832 then
         migration=credit[72]
@@ -961,7 +968,7 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         migration=dirtyProfile
         drainingHeartbeat=drainingRoster
         entry=6859312
-      elseif(4360634.5-(-17941))-(-449963+(1648009-223852))>entry then
+      elseif entry<3404381 then
         drainingHeartbeat=schema[-1843315]
         drainingSchema=stamp[channel[1]]
         migration=dirtyChannel(drainingSchema,offset,drainingHeartbeat)
@@ -1207,7 +1214,7 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         entry,drainingRoster=migration and 9627497 or 14331425,migration
       elseif entry<3447479 then
         dirtyProfile,entry=drainingRevision,drainingRevision and 1791003 or(15843169-(-581372))-184869
-      elseif(80055307161%1906367362.5)%8292929.5>entry then
+      elseif entry<3457507 then
         drainingBacklog=replica()
       elseif entry<3483512 then
         drainingBudget=.055
@@ -1224,7 +1231,7 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         dirtyClaim,packedRoot,dirtyStamp=alignedPartition,credit[-736537],drainingBudget
         dirtyClaim[packedRoot]=dirtyStamp
         entry=6504534
-      elseif entry<3517972.5 then
+      elseif entry<3517972 then
         drainingBacklog=replica()
       elseif entry<3530377 then
         vault=credit[252]
@@ -1259,9 +1266,8 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         drainingHeartbeat=stamp[channel[1]]
         migration=credit[-276676]
         drainingSchema=replica(dirtyChannel(drainingHeartbeat,offset,migration))
-        drainingHeartbeat,migration=nil,nil
         drainingBacklog=replica(dirtyWindow(drainingSchema))
-      elseif 3610381>entry then
+      elseif entry<3610381 then
         revision=credit[223]
         drainingPayload=stamp[channel[11]]
         drainingCredit=stamp[channel[12]]
@@ -1363,7 +1369,7 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         entry=dirtyMigration
         alignedCredit=drainingPartition
         entry=14013878
-      elseif 3654419>entry then
+      elseif entry<3654419 then
         drainingRoster=credit[229]
         drainingRoot=drainingSchema==drainingRoster
         migration=drainingRoot
@@ -1401,16 +1407,6 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         packedCredit=credit[12]
         migration=dirtyChannel(drainingSchema,offset,drainingHeartbeat,drainingRevision,drainingRoot,drainingRoster,dirtyProfile,packedCredit)
         drainingBacklog=replica()
-      elseif entry<-5237455.5 then
-        drainingBudget=credit[184]
-        drainingRoster=offset[drainingBudget]
-        drainingBudget=credit[387]
-        dirtyProfile=drainingRoster[drainingBudget]
-        drainingBudget=credit[-229134]
-        drainingRoot=dirtyProfile[drainingBudget]
-        drainingRevision=drainingSchema==drainingRoot
-        migration=drainingRevision
-        entry=14877530
       elseif entry<3705802 then
         entry=dirtyStamp
         entry=drainingWitness and-12828491 or 7132710
@@ -1428,6 +1424,18 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         drainingSchema=drainingHeartbeat[drainingSchema]
         drainingSchema=dirtyChannel(drainingSchema,offset,drainingHeartbeat,migration)
         entry=drainingSchema and 13379331 or 14515672
+      elseif entry<3973368 then
+        entry=dirtyMigration
+        dirtyMigration=nil
+        drainingMigration=dirtyRoot or dirtyMigration
+        dirtyMigration=session()
+        stamp[dirtyMigration]=drainingMigration
+        drainingPartition=entry
+        drainingGuard=stamp[migration]
+        dirtyRoot,dirtyShard=entry,credit[-106892]
+        drainingPayload=offset[dirtyShard]
+        lease=dirtyChannel(drainingGuard,offset,drainingPayload)
+        alignedPartition,entry=lease,lease and 13433894 or(-817774+178899556)%27256550
       elseif entry<4008418 then
         drainingRoot=stamp[channel[3]]
         drainingBudget=stamp[channel[2]]
@@ -1440,7 +1448,7 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         drainingRevision=dirtyChannel(drainingRevision,offset,drainingHeartbeat,migration)
         drainingSchema=drainingRevision
         entry=8730686
-      elseif(710841+2765887.5)-(-553589)>entry then
+      elseif entry<4030317 then
         vault=stamp[packedCredit]
         drainingWitness=stamp[packedProfile]
         drainingRoster=vault[drainingWitness]
@@ -1479,7 +1487,7 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         migration=credit[1]
         drainingSchema=drainingRevision==migration
         drainingBacklog=replica(drainingSchema)
-      elseif 4058148>entry then
+      elseif entry<4058148 then
         entry=dirtyClaim
         dirtyClaim,packedBudget=credit[55],credit[184]
         drainingMigration=offset[packedBudget]
@@ -1506,7 +1514,7 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         dirtyShard=revision[drainingPayload]
         drainingPartition=dirtyShard
         entry=3646438
-      elseif 4108505.5>entry then
+      elseif entry<4108505 then
         packedRoot=0
         packedProfile=dirtyChannel(packedCredit,offset,drainingSchema,drainingWitness,drainingRoster,dirtyProfile,packedRoot)
         dirtyProfile=credit[290]
@@ -1527,7 +1535,7 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         drainingBudget={dirtyChannel(drainingHeartbeat,offset,drainingRoot)}
         drainingSchema,drainingRevision,migration=drainingBudget[1],drainingBudget[3],drainingBudget[-1819198]
         entry=(-28883+1433070348)%((12648206-715943)-(-233648))
-      elseif 4264706.5>entry then
+      elseif entry<4264706 then
         drainingHeartbeat,drainingRoster=schema[1],credit[-1049405]
         drainingSchema=stamp[channel[1]]
         drainingRoot=stamp[channel[2]]
@@ -1557,7 +1565,7 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         drainingBudget=packedRoot[drainingBudget]
         drainingBudget=dirtyChannel(drainingBudget,offset,packedRoot,drainingRoster)
         entry=9524204
-      elseif 4372993.5>entry then
+      elseif entry<4372993 then
         dirtyProfile,drainingSchema,drainingRoot,drainingHeartbeat,drainingRoster,migration=credit[249],schema[2],schema[5],schema[1],schema[6],schema[3]
         drainingBudget=migration~=dirtyProfile
         drainingRevision=schema[4]
@@ -1589,7 +1597,7 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         entry=15764573
       elseif entry<4527880 then
         entry=16005677
-      elseif 4543464.5>entry then
+      elseif entry<4543464 then
         dirtyProfile=credit[329]
         drainingBudget=offset[dirtyProfile]
         dirtyProfile=dirtyChannel(drainingBudget,offset,drainingSchema)
@@ -1630,9 +1638,8 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         alignedLease=stamp[channel[4]]
         drainingRoot=credit[96]
         dirtyProfile[drainingRoot]=alignedLease
-        dirtyProfile,drainingRoot,alignedLease=nil,nil,nil
         entry=(5330106063)%25074755
-      elseif 4690715>entry then
+      elseif entry<4690715 then
         drainingRoster=credit[292]
         drainingRoot=drainingBudget[drainingRoster]
         packedCredit=stamp[channel[5]]
@@ -1682,7 +1689,7 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         entry=(386562275)%15602606
       elseif entry<4731500 then
         entry=drainingRoot and 4438524 or-12986293
-      elseif entry<4735331.5 then
+      elseif entry<4735331 then
         drainingBudget=credit[-713540]
         migration=stamp[channel[2]]
         drainingSchema=offset[drainingBudget]
@@ -1714,7 +1721,7 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         entry=(-332818+-79934)+8025142
       elseif entry<6135841 then
         entry=12900990
-      elseif entry<(7178332)-1017057 then
+      elseif entry<6161275 then
         entry=drainingWitness
         entry=drainingBudget and 8381449 or(-1549422-(-824416))+4058647
       elseif entry<6200107 then
@@ -1821,7 +1828,7 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         migration=stamp[drainingHeartbeat]
         drainingSchema=migration[drainingRevision]
         entry=drainingSchema and 6759090 or-16222025
-      elseif 6357007>entry then
+      elseif entry<6357007 then
         drainingRevision=credit[30]
         drainingHeartbeat=offset[drainingRevision]
         drainingRevision=credit[-1759484]
@@ -1855,7 +1862,7 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         drainingPartition=offset[drainingGuard]
         dirtyRoot=drainingPartition
         entry=3971410
-      elseif 6497527.5>entry then
+      elseif entry<6497527 then
         migration,drainingSchema,packedCredit,drainingBudget=schema[3],schema[2],credit[221],credit[360]
         drainingRoot=stamp[channel[-452979]]
         drainingWitness,drainingRevision,drainingHeartbeat=delta[frame(window(-7165),28790007336059)],schema[-1758904],schema[-1122411]
@@ -1928,7 +1935,7 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         drainingBacklog=replica(drainingRoster)
       elseif entry<6530530 then
         entry=drainingRoster and(164619-662278)-(-531887)or 13253433
-      elseif 6541291>entry then
+      elseif entry<6541291 then
         entry,dirtyStamp=-5303471,credit[-984122]
         drainingWitness=dirtyStamp
       elseif entry<6750958 then
@@ -1937,11 +1944,6 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         drainingRevision=entry
         drainingRoot=stamp[channel[-447066]]
         migration,entry=drainingRoot,drainingRoot and 3975326 or 16512287
-      elseif-7779917>entry then
-        drainingSchema,drainingRevision,drainingHeartbeat=schema[2],credit[369],schema[1]
-        drainingRoot,migration=drainingSchema,drainingHeartbeat
-        migration[drainingRevision]=drainingRoot
-        drainingBacklog=replica()
       elseif entry<6797685 then
         alignedLease=credit[-2014694]
         dirtyClaim=offset[alignedLease]
@@ -1952,7 +1954,7 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         drainingRoot=stamp[channel[-1479429]]
         drainingRoster=dirtyChannel(drainingBudget,offset,drainingHeartbeat,drainingRoot,migration)
         entry=-10047450
-      elseif 6851644.5>entry then
+      elseif entry<6851644 then
         drainingBudget=stamp[channel[1]]
         entry=drainingRevision and 11998348 or 8360770
       elseif entry<6866940 then
@@ -1970,7 +1972,7 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         packedRoot=dirtyClaim or drainingMigration
         drainingRoster=packedRoot
         entry=(11030778)-119467
-      elseif entry<6906553.5 then
+      elseif entry<6906553 then
         dirtyStamp=migration[vault]
         packedProfile=dirtyStamp
         entry=10806136
@@ -2020,12 +2022,14 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         drainingRoot=drainingRoster..drainingBudget
         drainingHeartbeat=dirtyChannel(drainingRevision,offset,drainingRoot)
         entry=11145295
-      elseif(417763+2251165276)%17955668.5>entry then
+      elseif entry<7124539 then
         dirtyClaim={dirtyChannel(migration,offset,dirtyStamp)}
         drainingRoster,packedProfile,dirtyProfile=dirtyClaim[-1594779],dirtyClaim[2],dirtyClaim[1]
         entry=16536379
       elseif entry<8157657 then
         entry=13640541
+      elseif entry<8172153 then
+        entry=drainingBudget and-7596067 or-6074245
       elseif entry<8245660 then
         drainingWitness,alignedOffset=credit[290],credit[-201509]
         drainingPayload=stamp[channel[5]]
@@ -2079,7 +2083,7 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         drainingBudget,dirtyProfile,packedBudget=drainingHeartbeat,credit[351],drainingRoster
         drainingBudget[dirtyProfile]=packedBudget
         entry=-11113934
-      elseif 8404825.5>entry then
+      elseif entry<8404825 then
         drainingSchema,drainingRevision=credit[221],delta[frame(window(-6774),34122652903325)]
         drainingHeartbeat=stamp[channel[1]]
         migration=stamp[channel[2]]
@@ -2104,7 +2108,7 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         packedCredit=0
         drainingRevision=drainingRoot==packedCredit
         entry=drainingRevision and 12591803 or 7545354
-      elseif 8586409>entry then
+      elseif entry<8586409 then
         migration=credit[(600382+-1181216)-(-580879)]
         drainingRevision=offset[migration]
         migration=dirtyChannel(drainingRevision,offset,drainingHeartbeat)
@@ -2149,7 +2153,7 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         drainingWitness=replica(dirtyChannel(drainingRoot,offset,dirtyShard))
         dirtyClaim=dirtyChannel(dirtyProfile,offset,drainingRevision,alignedPartition,drainingPartition,shard,dirtyWindow(drainingWitness))
         drainingBacklog=replica(drainingRevision)
-      elseif entry<8677486.5 then
+      elseif entry<8677486 then
         drainingBacklog=replica()
       elseif entry<8707385 then
         dirtyStamp,alignedCredit,dirtyClaim=credit[274],drainingMigration,entry
@@ -2171,7 +2175,7 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         drainingRoster=offset[drainingBudget]
         drainingRoot=dirtyChannel(drainingRevision,offset,drainingRoster)
         drainingSchema,entry=drainingRoot,drainingRoot and 15915216 or 3957571
-      elseif entry<(4964084041)%24637328 then
+      elseif entry<9555677 then
         drainingRoster=credit[267]
         drainingHeartbeat=stamp[channel[1]]
         migration=stamp[channel[2]]
@@ -2181,8 +2185,6 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         drainingRoster={[drainingRoot]=drainingBudget}
         drainingSchema=dirtyChannel(drainingHeartbeat,offset,migration,drainingRevision,drainingRoster)
         drainingBacklog=replica()
-      elseif entry<9555677 then
-        entry,alignedClaim=9234640,vault
       elseif entry<9588141 then
         drainingSchema=stamp[channel[1]]
         drainingRevision=credit[164]
@@ -2194,7 +2196,7 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         migration=drainingSchema[drainingRoot]
         drainingRevision=dirtyChannel(drainingHeartbeat,offset,migration)
         entry=1280852
-      elseif entry<(9842738)-252022 then
+      elseif entry<9590716 then
         migration,drainingHeartbeat=credit[-474108],schema[1]
         drainingSchema=offset[migration]
         drainingRoster=stamp[channel[1]]
@@ -2233,11 +2235,6 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         drainingSchema=drainingRevision[migration]
         migration=dirtyChannel(drainingSchema,offset,drainingHeartbeat)
         entry=11694703
-      elseif entry<-10414147 then
-        lease=credit[170]
-        alignedCredit=offset[lease]
-        dirtyStack=alignedCredit
-        entry=11621481
       elseif entry<9772652 then
         alignedLease=stamp[channel[2]]
         packedRoot=credit[-1084803]
@@ -2298,7 +2295,7 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         dirtyRoot,dirtyClaim,alignedLease=drainingRevision,alignedCredit,packedBudget
         dirtyRoot[dirtyClaim]=alignedLease
         entry=13261180
-      elseif(601653+9535524.5)-45897>entry then
+      elseif entry<10091280 then
         alignedLease=stamp[drainingHeartbeat]
         packedBudget=credit[-1310626]
         dirtyRoot=stamp[drainingHeartbeat]
@@ -2421,7 +2418,7 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         drainingRoot=drainingRevision..drainingBudget
         drainingSchema=migration..drainingRoot
         drainingBacklog=replica(drainingSchema)
-      elseif entry<(-657886)+10880724.5 then
+      elseif entry<10222838 then
         migration=stamp[channel[2]]
         drainingRevision=credit[303]
         drainingSchema=migration[drainingRevision]
@@ -2458,7 +2455,7 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         packedCredit=credit[335]
         drainingRevision=drainingRoot..packedCredit
         drainingBacklog=replica(drainingRevision)
-      elseif entry<(716647)+9571983 then
+      elseif entry<10288630 then
         drainingGuard=stamp[channel[8]]
         alignedLease,lease=credit[-623531],credit[-2036085]
         drainingBudget=drainingGuard[lease]
@@ -2505,7 +2502,7 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         entry=2075954
       elseif entry<12799089 then
         entry=drainingRevision and 11981441 or 8913912
-      elseif 12828220>entry then
+      elseif entry<12828220 then
         drainingBacklog=replica(drainingHeartbeat)
       elseif entry<12892106 then
         migration=stamp[channel[1]]
@@ -2514,7 +2511,7 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         entry=drainingSchema and 1057862 or 5723083
       elseif entry<13039941 then
         drainingBacklog=replica()
-      elseif(14065771.5-748275)-274352>entry then
+      elseif entry<13043144 then
         dirtyMigration=credit[-1305777]
         drainingPartition=offset[dirtyMigration]
         alignedCredit=drainingPartition
@@ -2542,7 +2539,7 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         packedBudget=credit[271]
         dirtyClaim=packedProfile[packedBudget]
         drainingMigration,entry=dirtyClaim,7476595
-      elseif entry<(521138)+14233373 then
+      elseif entry<14754511 then
         drainingRevision=credit[-462764]
         drainingRoster=offset[drainingRevision]
         vault=stamp[channel[6]]
@@ -2685,7 +2682,7 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         packedBudget=credit[-464559]
         alignedPartition=packedProfile[packedBudget]
         entry=alignedPartition and-13316937 or-9096628
-      elseif entry<14821228.5 then
+      elseif entry<14821228 then
         drainingRoot,packedProfile=packedCredit,credit[143]
         drainingWitness=drainingRoot==packedProfile
         entry=drainingWitness and-2956526 or 4794660
@@ -2713,8 +2710,6 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         vault=packedCredit
         drainingWitness=dirtyChannel(drainingRoot,offset,drainingRoster)
         entry=-15106543
-      elseif-16585016>entry then
-        entry=migration and 9777399 or 496677
       elseif entry<14909894 then
         packedCredit=credit[30]
         dirtyProfile=offset[packedCredit]
@@ -2784,7 +2779,7 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         drainingHeartbeat=stamp[channel[2]]
         drainingSchema=dirtyChannel(drainingHeartbeat,offset)
         entry=5704547
-      elseif entry<(-4057)+15906949 then
+      elseif entry<15902892 then
         entry=(-878853)+5929132
       elseif entry<15974704 then
         drainingBudget=credit[163]
@@ -2796,7 +2791,7 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
       elseif entry<15998535 then
         alignedOffset,entry=.4,11368971
         alignedCredit=alignedOffset
-      elseif entry<15999784.5 then
+      elseif entry<15999784 then
         drainingBudget=credit[299]
         drainingRoster=offset[drainingBudget]
         drainingBudget=delta[frame(window(-6808),13182933630202)]
@@ -2854,7 +2849,7 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
       elseif entry<16293773 then
         entry,dirtyRoot=11368971,.86
         alignedCredit=dirtyRoot
-      elseif 16304703.5>entry then
+      elseif entry<16304703 then
         packedCredit=stamp[drainingHeartbeat]
         alignedLease=credit[164]
         dirtyClaim=packedCredit[alignedLease]
@@ -2871,7 +2866,7 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         drainingSchema=drainingHeartbeat[drainingSchema]
         drainingSchema=dirtyChannel(drainingSchema,offset,drainingHeartbeat)
         drainingBacklog=replica()
-      elseif 16610851>entry then
+      elseif entry<16610851 then
         entry=16198458
       elseif entry<16617854 then
         drainingHeartbeat=stamp[channel[-520769]]

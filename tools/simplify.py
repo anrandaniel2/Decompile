@@ -913,6 +913,60 @@ def strip_dead_locals(source: str) -> tuple[str, int, list[str]]:
     return source, removed, names_removed
 
 
+def split_elseif(source: str) -> tuple[str, int]:
+    """Rewrite every `elseif C then` as `else if C then` plus a closing `end`.
+
+    A chain `if a then A elseif b then B end` means
+    `if a then A else if b then B end end`.  Making that explicit gives every
+    conditional exactly one `then` and one matching `end`, which lets the
+    dispatcher analysis treat the tree as purely binary instead of having to
+    special-case chain keywords.  The rewrite is purely syntactic.
+    """
+    from deobfuscate import lex as _lex
+
+    tokens = _lex(source)
+    replace: dict[int, str] = {}
+    # an `end` can close several chained `elseif`s (e.g. `elseif a ... elseif b`
+    # nested inside another chain), so it may need more than one extra `end`
+    insert_end_before: dict[int, int] = {}
+    for i, tk in enumerate(tokens):
+        if tk.kind != "name" or tk.text != "elseif":
+            continue
+        replace[i] = "else if"
+        # Start inside the already-open `if` this `elseif` continues.  A
+        # *later* `elseif` in the same chain stays at the same level, so it
+        # neither opens nor closes; a nested `else if` opens normally.
+        depth = 1
+        for j in range(i + 1, len(tokens)):
+            u = tokens[j]
+            if u.kind != "name":
+                continue
+            if u.text in ("if", "do", "function", "repeat"):
+                depth += 1
+            elif u.text == "end":
+                depth -= 1
+                if depth == 0:
+                    insert_end_before[j] = insert_end_before.get(j, 0) + 1
+                    break
+
+    if not replace:
+        return source, 0
+
+    out: list[str] = []
+    last = 0
+    for i, tk in enumerate(tokens):
+        if i in insert_end_before:
+            out.append(source[last:tk.start])
+            out.append("end " * insert_end_before[i])
+            last = tk.start
+        if i in replace:
+            out.append(source[last:tk.start])
+            out.append(replace[i])
+            last = tk.end
+    out.append(source[last:])
+    return "".join(out), len(replace)
+
+
 def strip_empty_blocks(source: str) -> tuple[str, int]:
     """Delete `do ... end` blocks with nothing in them, and empty `then` arms.
 

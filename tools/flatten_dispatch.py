@@ -25,7 +25,7 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
-from deobfuscate import lex
+from deobfuscate import lex, Token
 from symexec import find_dispatcher, parse_cond, range_of, Constraint
 
 INF = float("inf")
@@ -83,7 +83,7 @@ def collect_leaves(body: str):
     # an opaque guard cannot bound `entry`, but it can still be carried
     # through as a per-leaf condition, so leaves carry a list of guards
 
-    def walk(node, lo, hi, path):
+    def walk(node, lo, hi, path, chain=False):
         if not node:
             return
         if not any(u.kind == "name" and u.text == "if" for u in node):
@@ -92,10 +92,13 @@ def collect_leaves(body: str):
         i = 0
         while i < len(node):
             t = node[i]
-            if t.kind == "name" and t.text == "if":
+            if t.kind == "name" and (t.text == "if" or (chain and i == 0)):
                 ti, ci = _find_then(node, i), _match_end(node, i)
                 if ti > 0 and ci > 0:
-                    cond_text = body[node[i + 1].start:node[ti - 1].end]
+                    cond_start_tok = node[i + 1] if (not chain or i > 0) else node[i]
+                    cond_text = body[
+                        (node[i + 1].start if (not chain or i > 0) else node[i].end)
+                        : node[ti - 1].end]
                     p = parse_cond(cond_text)
                     inner = node[ti + 1:ci]
                     depth = 0
@@ -106,17 +109,44 @@ def collect_leaves(body: str):
                                 depth += 1
                             elif u.text == "end":
                                 depth -= 1
-                            elif u.text == "else" and depth == 0:
+                            elif u.text in ("else", "elseif") and depth == 0:
                                 els = k
                                 break
                     then_part = inner if els is None else inner[:els]
                     else_part = [] if els is None else inner[els + 1:]
-                    if p and p[0] == "entry" and p[1] in "<>" and "if" not in cond_text:
+                    # `elseif c then` is `else if c then` plus one `end`: the
+                    # chain keyword belongs to the else branch and must be
+                    # rewritten to a nested `if` before recursing, or the
+                    # branch text keeps its `elseif` siblings inside a leaf.
+                    chain = (els is not None and else_part
+                             and else_part[0].kind == "name"
+                             and else_part[0].text == "elseif")
+                    if p and p[0] == "entry" and p[1] in ("<", ">") \
+                            and "if" not in cond_text:
                         b = float(p[2])
                         if p[1] == "<":
                             walk(then_part, lo, min(hi, b), path + [cond_text])
                             walk(else_part, max(lo, b), hi, path + ["not(" + cond_text + ")"])
                         else:
+                            walk(then_part, max(lo, b), hi, path + [cond_text])
+                            walk(else_part, lo, min(hi, b),
+                                 path + ["not(" + cond_text + ")"])
+                        i = ci + 1
+                        continue
+                    if p and p[0] == "entry" and p[1] in ("<=", ">=") \
+                            and "if" not in cond_text:
+                        # `entry<=b` splits at `b`; the boundary point is a
+                        # single integer value, and every bound here is
+                        # integral (the obfuscator compares against numbers
+                        # that are whole or half-integers), so treating the
+                        # split as `< b+1` keeps the partition exact.
+                        b = float(p[2])
+                        if p[1] == "<=":
+                            b = b + 1
+                            walk(then_part, lo, min(hi, b), path + [cond_text])
+                            walk(else_part, max(lo, b), hi, path + ["not(" + cond_text + ")"])
+                        else:
+                            b = b - 1
                             walk(then_part, max(lo, b), hi, path + [cond_text])
                             walk(else_part, lo, min(hi, b), path + ["not(" + cond_text + ")"])
                         i = ci + 1
@@ -125,7 +155,10 @@ def collect_leaves(body: str):
                     # keep the parent interval; the guard travels in the path
                     opaque.append(cond_text.strip())
                     walk(then_part, lo, hi, path + [cond_text])
-                    walk(else_part, lo, hi, path + ["not(" + cond_text + ")"])
+                    walk(else_part, lo, hi, path + ["not(" + cond_text + ")"],
+                         chain=(els is not None and else_part and
+                                else_part[0].kind == "name" and
+                                else_part[0].text == "elseif"))
                     i = ci + 1
                     continue
                 i += 1
@@ -161,6 +194,17 @@ def flatten(source: str) -> tuple[str, list[str]]:
         if a[1] > b[0]:
             problems.append(f"overlapping intervals {a[0]:g}..{a[1]:g} and "
                             f"{b[0]:g}..{b[1]:g}")
+    # A case is only meaningful in the flat chain if its interval is a real
+    # range: the chain carries the lower bound, so a case whose own bound is
+    # below its predecessor's is unreachable and must not be emitted.
+    for idx, (lo, hi, _text, _path) in enumerate(live):
+        if idx == 0:
+            continue
+        if hi <= live[idx - 1][1]:
+            problems.append(
+                f"case {idx} has upper bound {hi:g}, not above its "
+                f"predecessor's {live[idx - 1][1]:g}; the chain would make it "
+                f"unreachable")
     if problems:
         return source, problems
 
@@ -243,33 +287,7 @@ def flatten(source: str) -> tuple[str, list[str]]:
     # its own nested branch).  A positive guard still works if every sibling
     # in the chain excludes it, which the disjointness check above guarantees
     # for entry bounds; to stay exact we fall back to nesting in that case.
-    # Emit the chain in ascending order.  Because the intervals are disjoint
-    # and sorted, each case is already known to be `>=` the previous case's
-    # upper bound, so only the upper bound needs testing: the chain itself
-    # carries the lower bound.  That turns
-    #     if entry<-2e6 then A elseif entry>=-2e6 and entry<1888174 then B
-    # into
-    #     if entry<-2e6 then A elseif entry<1888174 then B
-    # which is how a human would write the same decision.
-    out = []
-    for idx, (lo, hi, text, path) in enumerate(live):
-        parts = []
-        if idx == 0:
-            if lo > -INF:
-                parts.append(f"entry>={num(lo)}")
-        else:
-            prev_hi = live[idx - 1][1]
-            if lo > prev_hi:
-                parts.append(f"entry>={num(lo)}")
-        if hi < INF:
-            parts.append(f"entry<{num(hi)}")
-        cond = " and ".join(parts) if parts else "true"
-        head = "if" if idx == 0 else "elseif"
-        text = text.strip()
-        indented = "\n".join("  " + ln for ln in text.split("\n"))
-        out.append(f"{head} {cond} then\n{indented}\n")
 
-    flattened = "".join(out) + "end\n"
 
     # Soundness of the rewrite rests on three facts, all checked here:
     #   (a) live intervals are pairwise disjoint -- checked above;

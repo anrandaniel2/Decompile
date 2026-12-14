@@ -95,6 +95,21 @@ def parse_cond(text: str) -> tuple[str, str, float] | None:
     import re
 
     text = text.strip()
+
+    # `not(entry>X)` is exactly `entry<=X`, and its negation is `entry>X`.
+    # Handle it here so a negated branch still constrains `entry` instead of
+    # falling through as opaque (which would let an empty interval produce a
+    # live-looking case).
+    neg_m = re.fullmatch(r"not\s*\((.*)\)", text)
+    if neg_m:
+        inner = parse_cond(neg_m.group(1))
+        if inner is None:
+            return None
+        subj, op, bound = inner
+        flipped = {"<": ">=", ">": "<=", "<=": ">", ">=": "<",
+                   "==": "~=", "~=": "=="}[op]
+        return (subj, flipped, bound)
+
     # only strip a *balanced* wrapping pair; strip("()") would corrupt
     # (a-b)-c into a-b)-c(
     while text.startswith("(") and text.endswith(")"):
@@ -389,8 +404,10 @@ def simplify_conditions(source: str) -> tuple[str, int]:
         if _re.fullmatch(r"-?\d+(?:\.\d+)?[<>]entry|entry[<>]-?\d+(?:\.\d+)?",
                          cond_text.strip()):
             continue
+        # Keep the `entry` on the left so the bound reads in the same
+        # direction as the chain around it.
         if p[1] == "<":
-            new = f"{p[2]:g}>entry"
+            new = f"entry<{p[2]:g}"
         elif p[1] == ">":
             new = f"entry>{p[2]:g}"
         else:
