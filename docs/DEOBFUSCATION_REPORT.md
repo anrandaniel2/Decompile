@@ -1,221 +1,155 @@
-# Deobfuscation report — `Do not stop.luau`
+# Deobfuscation report
 
-**Input:** `samples/input.luau` — 1,126,982 bytes, 1 122 318-byte payload
-(generated 2026-12-13)
-**Output:** `loader_deobfuscated.luau` (46 KB, readable) and
-`out/string_pool.luau` (666 decoded entries)
-**Verdict:** not Prometheus, not Luraph, not MoonSec. This is a hand-rolled
-"string pool + mini-VM" wrapper sold/branded as **Eidolon / pasteblox**.
+**Input:** `samples/input.luau` — 1,123,318 bytes, written as a single statement
+**Deliverable:** `out/core_readable.luau` — 154,451 bytes, 2,907 lines
+**String pool:** `out/string_pool_encoded.luau` — 666 entries, one per line
+**Verdict:** hand-written, unnamed protection. Not Prometheus, not Luraph, not
+MoonSec, not IronBrew.
 
 ---
 
 ## 1. What the file actually is
 
-Stripping the comments shows four distinct layers:
+Stripping the comments leaves four layers:
 
-| Layer | Size | What it is |
+| layer | size | what it is |
 |---|---|---|
-| Key-system config | ~3 KB | Readable `cfg` table with a pasteblox slug, Discord invite and cosmetics strings |
-| Banner + fake doc | ~2 KB | "EIDOLON LUA PROTECTION SUITE" art and a fake "Player Data Replication" module docstring |
-| Fake telemetry | ~3.5 KB | `profileTelemetry` subsystem that is hard-wired `enabled = false`; every call site is dead code |
-| Loader core | ~1.1 MB | Junk-named (`drainingRoot`, `credit`, `roster`…) closures, a 666-entry encoded string pool, a constant LCG, and a mini bytecode interpreter |
+| key-system config | ~3 KB | readable `cfg` table: pasteblox slug, Discord invite, UI copy |
+| banner + fake doc | ~2 KB | "EIDOLON LUA PROTECTION SUITE" art and a fake "Player Data Replication" module docstring |
+| dead telemetry | ~3.4 KB | `profileTelemetry` subsystem; `enabled = false` and `enable()` is never called |
+| loader core | ~1.1 MB | a `while entry do` dispatcher, a 666-entry encoded pool, and the decoder that reads it |
 
-It is definitely **not** Prometheus (no `vmload`, no 40-char `l__l` VM
-identifiers, no `debug.info`-based anti-tamper). It is also not
-Luraph/MoonSec: those ship a real instruction VM with a
-`script_key`-guarded bytecode blob. Here the "VM" is a thin closure pair that
-only exists to hand the interpreter a decoded string pool. That is why no
-community deobfuscator (Prometheus's `prometheus-deobfuscator`,
-`luraph-deobfuscator`, `moonsec-deobfuscator`, `Konstant-deobfuscator`)
-recognises or improves the file — their pattern matchers look for VM prologue
-shapes this script never contains.
+### There is no VM
 
-### What the payload does, once the pool is decoded
+An earlier version of this report called the loader a "mini bytecode
+interpreter". That was wrong, and the distinction matters: a bytecode VM would
+need an instruction table, a program counter and a dispatch loop over opcodes.
+This file has none of those.
 
-Instrumenting the interpreter shows exactly four Roblox APIs being touched:
+What it has is **control-flow flattening**: a single `while entry do` loop whose
+body is a decision tree over the numeric variable `entry`, with 338 assignments
+to `entry` selecting the next case. Each terminal is an ordinary block of Luau
+statements. Nothing is interpreted; the code that runs *is* the script.
 
-```
-game:GetService("TweenService")     TweenService
-game:GetService("UserInputService") UserInputService
-game:GetService("RunService")       RunService
-game:GetService("Players")          Players
-game:GetService("Lighting")         Lighting
-game:GetService("Workspace")        Workspace
+That is also why no community deobfuscator helps. All four were run
+(`docs/COMMUNITY_TOOLS.md`); their pattern matchers look for the prologue shapes
+of Prometheus/Luraph/MoonSec and this file has none of them.
 
-Color3.new(1,1,1), Color3.new(0,0,0)
-Color3.fromHex("#0c0c0c"), "#131313", "#1b1b1b", "#242424", "#2e2e2e",
-                 "#0b0b0c", "#1a1a1c", "#121213", "#09090a",
-                 "#f4f4f4", "#a7a7a7", "#8b8b8b",
-                 "#34d399", "#f5b83d", "#f87171", "#8ccfff", "#5865f2",
-                 "#a3a9f7", "#a8eeff", "#6d8bff", "#8df8cf", "#3da6ff",
-                 "#ffd47c", "#ff7db4", "#ffc157", "#ff4b5f", "#ffa6d8",
-                 "#a288ff", "#fff4b4", "#f0a21a", "#ffffff", "#8592a7"
+### What the payload does
 
-TweenInfo.new(0.50, Exponential, Out)
-TweenInfo.new(0.70, Exponential, Out)
-TweenInfo.new(0.35, Exponential, InOut)
-TweenInfo.new(0.18, Quint, Out)
-TweenInfo.new(0.25, Quint, Out)
-```
-
-Six services, a dark grey palette, an accent palette and five tween presets:
-this is a **UI library being bootstrapped**, which is exactly what a
-pasteblox key "card" needs to draw itself. The heavy junk code exists to hide
-that the real script is a money-maker façade. There is **no anti-tamper, no
-HTTP exfiltration and no `loadstring` of remote code** in the reachable path —
-confirmed by trapping `loadstring`, `request`, `writefile` and `setclipboard`
-and observing zero calls.
+Once the pool is decoded the script builds a Roblox UI: 6 services, 32
+`Color3.fromHex` calls, 5 `TweenInfo` presets. There is no anti-tamper, no HTTP,
+and no bytecode loader.
 
 ---
 
-## 2. The protection layer, decoded
+## 2. The string pool
 
-### 2.1 The string pool
+666 entries, two encodings, distinguished by the first character after the
+index shuffle is undone.
 
-666 double-quoted strings with two different prefixes:
-
-```
-"GsfKmMw67fZGL"       'G' prefix -> custom-alphabet Base64
-"(mc%D"               '(' prefix -> custom-alphabet Ascii85
-```
-
-The alphabets are not the standard ones. They are stored in the script as
-numeric tables and used *inverted* (`root[ch]`, `profile[ch]`):
+**Shuffle.** The pool is rotated in three ranges before anything else:
 
 ```
-root     64 entries  values 0..63    (the Base64 alphabet)
-profile  85 entries  values 0..84    (the Ascii85 alphabet)
+(1, 666)  (1, 110)  (111, 666)
 ```
 
-Recovered alphabets (value → character):
+**Encoding `G…`** — custom-alphabet base64.
+`alpha64 = Bup8zZtsHcVMqhri3wKNdnUk1QxbLGoIA0Eje2agCJfR54y7lXWP/+mFTY6OS9vD`
+Four 6-bit digits produce three big-endian bytes.
 
-```
-Base64: Bup8zZtsHcVMqhri3wKNdnUk1QxbLGoIA0Eje2agCJfR54y7lXWP/+mFTY6OS9vD
-Base85: JX)@Cs4Q_a=8#%(`g\]eS;WdT1&0*+H'7m,<-PMAONqotG$E6K[LZ:Y35rj/>9hD.
-        IBRbV^k!fUl?cu2F"pni
-```
+**Encoding `(…`** — custom-alphabet Ascii85.
+`` alpha85 = JX)@Cs4Q_a=8#%(`g\]eS;WdT1&0*+H'7m,<-PMAONqotG$E6K[LZ:Y35rj/>9hD.IBRbV^k!fUl?cu2F"pni ``
+Five characters produce four big-endian bytes; a trailing pad character `i` is
+stripped and the high `rem-1` bytes are emitted.
 
-### 2.2 The shuffle
+The two alphabets are recovered from the tables inside the file, not guessed.
 
-Before decoding, the loader mutates the array with three inclusive reversed
-ranges:
+---
+
+## 3. The dispatcher
+
+### Shape
+
+`while entry do … end`, 338 assignments to `entry`. Testing `entry` against
+constants, with the branches nested, gives a decision tree 10 levels deep.
+
+### What symbolic execution showed
+
+Treating each branch as an interval constraint on `entry`, the path condition to
+a branch is the conjunction of its own comparison and every enclosing one. A
+conjunction whose bounds cross is unreachable.
+
+- 1,017 branches parsed, **964 provably unreachable**
+- after removing those, **223 distinguishable cases** remain
+- their intervals are *disjoint* — verified case by case, with zero overlaps
+- the gaps between them all lie inside regions already proved unreachable
+
+Disjointness is what licenses the flattening. A disjoint interval partition can
+be evaluated in any order, so the 10-deep tree was replaced by a flat chain with
+identical behaviour:
 
 ```lua
-for _, r in ipairs({ {1,666}, {1,110}, {111,666} }) do
-    while r[1] < r[2] do
-        t[r[1]], t[r[2]] = t[r[2]], t[r[1]]
-        r[1], r[2] = r[1] + 1, r[2] - 1
-    end
-end
+if entry<-2221890 then
+  ...
+elseif entry<1888174 then
+  ...
+elseif entry<2082540 then
+  ...
 ```
 
-### 2.3 Base64 ('G') — exact semantics
+### The bug this found
 
-Reads six bits per alphabet character, packing big-endian into 24-bit groups
-(three output bytes per four characters):
-
-```
-group = group + value * 64^(3 - digitIndex)
-```
-
-Termination is subtle and was the only part that needed a runtime oracle:
-
-* a `=` at position `i` flushes `(group >> 16) & 0xFF` and additionally
-  `(group >> 8) & 0xFF` **unless** it is the second of a `==` pair
-  (the guarded form `if not (pos >= total or next == "=")`).
-
-### 2.4 Ascii85 ('(') — exact semantics
-
-Five base-85 digits map to one big-endian 32-bit word. A short tail is padded
-with the **last** alphabet character (`i`), and contributes `N-1` bytes taken
-from the **high** end of the padded word:
+The first flattening attempt silently emitted an unreachable case:
 
 ```lua
-value = value * 85 + digit
--- full groups
-emit (value >> 24), (value >> 16), (value >> 8), value      -- 4 bytes
--- tail of N digits (N = 2,3,4)
-emit (value >> 24)                                          -- always
-emit (value >> 16)                                          -- if N > 2
-emit (value >>  8)                                          -- if N > 3
+elseif entry<2628076 then
+  ...
+elseif entry<-3468351 then   -- reached iff 2628076 <= entry < -3468351
+  packedProfile=nil          -- that is, never
 ```
 
-### 2.5 Verification
-
-The pool decoder was validated against **the script's own output**:
-`tools/run_trace.py` executes the protected chunk under a stubbed environment,
-traps every `table.concat` result and dumps the bytes it would have fed to the
-interpreter. All three implementations then agree:
-
-```
-[1] extracted 666 encoded entries (G=338, (=328)
-[2] python decode vs runtime trace:  666/666
-[3] Luau  vs Python:                 666/666
-[3] Luau  vs runtime trace:          666/666
-```
-
-A second, independent check compares `descramble(rawPool)[1]` and the first
-decoded entries against the values the trace captured, which also confirms the
-three-range shuffle.
+The file still parsed and still produced the right 666 strings, because the case
+was dead either way. The cause was that the tree walker split on a depth-0
+`else` only, so an `elseif` keyword was treated as ordinary body text and 79
+leaves swallowed their `elseif` siblings. `split_elseif()` now rewrites every
+`elseif C then` as `else if C then` plus the extra `end` that implies, making
+the tree binary before any analysis runs. `tests/verify_pool.py` check [5] now
+fails the build if the emitted case bounds are not strictly ascending.
 
 ---
 
-## 3. Why no off-the-shelf deobfuscator works here
+## 4. Verification
 
-| Tool | Why it does nothing |
-|---|---|
-| Prometheus deobfuscators | Look for `vmload`, `LPH_NO_VIRTUALIZE`, `\116\114\117\101` marker strings, and a ≥1000-opcode dispatcher. None of those exist. |
-| Luraph / MoonSec deobfuscators | Require the signed bytecode blob + `script_key` prologue. Absent. |
-| Generic "constant folding" passes | Cannot fold because the junk is *interleaved with real reads* of the pool, and the real reads are not syntactically distinguishable (all 666 indices appear via `window(-7375..-6710)`). |
+`tests/verify_pool.py` runs four independent checks plus a shape gate:
 
-What does work is the hybrid approach used here: **static extraction of the
-alphabets + a runtime trace oracle**, which is why the verification gate is
-part of the pipeline rather than an afterthought.
+| # | check | result |
+|---|---|---|
+| 1 | extract 666 encoded entries from the original | G=338, (=328 |
+| 2 | python decode vs trace captured from the original | 666/666 |
+| 3 | Luau reconstruction vs python **and** vs the trace | 666/666 |
+| 4 | run `out/core_readable.luau`, compare every string to the trace | 666/666 |
+| 5 | dispatch is flat and its case bounds ascend | 223 cases, depth 1 |
 
----
+The trace is captured by running the *original* protected chunk with the string
+`concat` calls instrumented, so check 4 compares the deobfuscated core against
+the original's own output rather than against a later reconstruction.
 
-## 4. The dead code
-
-`profileTelemetry` is the largest piece of noise. It is built by an IIFE that
-returns a table with `enabled = false`, and *every* use is wrapped in
-`if profileTelemetry.enabled then ... end`. The loader deobfuscator's
-`strip_decoy_telemetry` / `remove_dead_guards` passes remove it. The banner and
-the "Player Data Replication" docstring are pure misdirection: the strings
-(`setAsync`, `getAsync`, `E_DATA_6733`, …) appear **only** inside the decoy, so
-a quick skim reads as a DataStore module and hides the UI code.
-
-Constant arithmetic (`271828 - -182818`, `(...)%16777216`, …) is folded by
-`fold_numeric_expressions`; the operator scan shows 5 424 `%` and 16 119 `-`
-tokens, nearly all of them noise.
+Entry 200 is the empty string; it is counted rather than skipped, which is why
+the totals read 666 while a run with no `CONCAT` line for it would read 665.
 
 ---
 
-## 5. Reproducing
+## 5. What is still obfuscated
 
-```bash
-python3 tools/run_trace.py samples/input.luau --output out/runtime_trace.txt
-python3 tools/eidolon_deobfuscator.py samples/input.luau \
-        --trace out/runtime_trace.txt --outdir out
-python3 tools/build_loader.py
-python3 tests/verify_pool.py --luau luau
-```
+Being explicit is more useful than overclaiming:
 
-CI (`.github/workflows/deobfuscate.yml`) builds Luau 0.750 from source, reruns
-the whole chain and uploads the artifacts. The trace is deterministic — two
-independent runs produce byte-identical files — so the workflow can compare
-against the committed trace as well.
+- the ~70 dispatcher temporaries keep meaningless names from a fixed
+  vocabulary, so `drainingRoot` means different things in different cases;
+- the 223 cases are keyed by numeric `entry` ranges; the state numbering was not
+  recovered, so the core reads as "do this, then go to state N";
+- the alphabets and the decoder are deliberately untouched — they are the part
+  that has to keep working.
 
-## 6. Files
-
-```
-samples/input.luau                  the original protected chunk
-tools/eidolon_deobfuscator.py       static decoder + verification + decoy stripping
-tools/run_trace.py                  builds and runs the runtime-trace harness
-tools/build_loader.py               assembles the readable reconstruction
-tools/trace_strings.luau            the harness template
-tests/verify_pool.py                three-way verification
-loader_deobfuscated.luau        readable reconstruction (deliverable)
-out/string_pool.luau                666 decoded entries
-out/string_pool.json                machine-readable decode report
-out/runtime_trace.txt               captured ground truth
-```
+The control flow is flat and the data flow is readable. The *meaning* of the
+state numbers is not recovered, and this report does not claim otherwise.

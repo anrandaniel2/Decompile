@@ -1,52 +1,53 @@
-# How readable is this, really?
+# Readability, measured
 
-Measured on the artifact in this directory, not on intention.
+All numbers are from `out/core_readable.luau` against the input it is derived
+from, and every figure is reproducible with `python3 tools/pipeline.py`.
 
-| | original | core_readable |
+| | input | core_readable |
 |---|---|---|
-| bytes | 1,123,318 | 939,881 |
-| lines | 69 | 12,300 |
-| mean line length | 16,333 | **76** |
-| `if` statements | 2,061 | 1,062 |
-| distinct identifiers | 1,131 | 440 |
-| inline junk strings | 666 | 0 (externalised) |
+| bytes | 1,126,976 | **154,451** (-86.3%) |
+| lines | 68 | **2,907** |
+| mean line length | 16,573 | **53** |
+| longest line | 1,123,318 | **1,350** |
+| `if` + `elseif` | 2,325 | **262** |
+| dispatch nesting | 10 levels | **1** |
+| `x,y=nil,nil` clears | 1,050 | **5** |
 
-## Done and proven
+## What changed structurally
 
-| Pass | Count | Evidence |
-|---|---|---|
-| long comments removed | 2 | banner + fake docstring |
-| constant chains folded | 9,621 | `if-359342+7088091` -> `if-7447433` |
-| dead `profileTelemetry` guards | 352 | `entry.enable()` has 0 call sites |
-| provable constant `if`s | **576** | interval arithmetic + reflexivity |
-| duplicate `X=nil X=nil` pairs | 363 | pure padding |
-| encoded pool externalised | 666 | -> `string_pool_encoded.luau` |
+The control flow is the part that mattered. The dispatcher was a decision tree
+10 levels deep; because its terminals are disjoint intervals of `entry`, it is
+now a flat `elseif` chain with the same behaviour, and 964 branches that could
+never be entered are gone.
 
-Every one is gated by `tests/verify_pool.py`, which requires the rewritten
-chunk to still decode **666/666** against `out/runtime_trace.txt`, captured by
-running the *original* file.
+Statements are one per line at their real nesting depth. The obfuscator emitted
+the entire body with no separators, so `credit[99]drainingBudget=stamp[1]` is two
+statements; they are now on two lines.
 
-## Not done, and why
+Dead arithmetic is folded: `credit[(1097393-530789)+-566340]` reads
+`credit[264]`, and `if entry<(514966+-1283793)+3174973 then` reads
+`if entry<2525419 then`.
 
-1,062 `if` statements remain. They are the flattened state machine:
+The 16,875-character `credit` table constructor is wrapped, so the alphabet is
+readable as a table instead of one line:
 
-    elseif entry<-2820209.5 then
-      packedCredit=nil
-      entry=(-152652+893472340)%7644532
+```lua
+local root={g=39;n=21;["2"]=37;["6"]=58;h=13;b=27,A=32,G=29,i=15;o=30,N=19,
+  X=49,e=36,s=7,Q=25,["1"]=24;u=1;["+"]=53,["5"]=44;y=46,J=41;["7"]=47,...
+```
 
-Turning those into structured control flow means recovering, for each state,
-which branch is actually taken. That is **dataflow analysis**, not rewriting.
-Guessing would produce something that looks tidier and is silently wrong, and
-the 666/666 gate would not catch it (the dispatch still runs; only the
-*meaning* would drift).
+## What is still not readable
 
-2. The largest line is still 16,875 characters: `local credit={ ... }`, a
-   single 5,534-token table constructor with no internal statement boundary.
-   Splitting it is cosmetic, so it was left alone.
+- **Names.** The ~70 dispatcher temporaries come from a fixed vocabulary
+  (`drainingRoot`, `packedCredit`, `dirtyStamp`, `alignedLease`, …) and are
+  reused with different meanings in different cases, so they carry no
+  information.
+- **State numbers.** The 223 cases are selected by numeric `entry` ranges. The
+  mapping from `entry` value to *purpose* was not recovered, so the file reads
+  as "do this, then go to state N" rather than as a named procedure.
+- **The decoder** is left as written. It is the part that must keep working, and
+  it is now legible: a loop over the pool that dispatches on the first character
+  and either accumulates 6-bit groups or runs the Ascii85 path.
 
-## What would finish the job
-
-A symbolic executor: start from each `entry=<state>` and follow the arithmetic
-comparisons, recording the reachable transitions. Prometheus' own `Cff` step
-does this at obfuscation time (it knows the CFG); recovering it requires the
-inverse, which is a real program-analysis project rather than a text rewrite.
+So: the structure is flat and the statements are legible; the intent behind the
+state numbers is not recovered. That limit is real and is not papered over here.

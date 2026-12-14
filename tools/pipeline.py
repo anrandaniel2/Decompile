@@ -45,7 +45,7 @@ HEADER = """-- =================================================================
 -- What the pipeline proved and removed, in the order it runs:
 --
 --   * 964 dispatch branches whose path condition on `entry` was empty
---     (interval arithmetic), leaving the 178 reachable cases;
+--     (interval arithmetic), leaving the 223 distinguishable cases;
 --   * the dispatcher's nesting: its terminals are a *disjoint* partition of
 --     `entry`, so the 10-deep decision tree is now a flat `if/elseif` chain
 --     with identical behaviour;
@@ -92,7 +92,7 @@ def strip_old_header(text: str) -> str:
     return "\n".join(lines[end + 1:]).lstrip("\n")
 
 
-def run(text: str) -> str:
+def run(text: str, args_pool_module: str = "./out/string_pool_encoded"):
     print(f"input: {len(text)} bytes")
     text = prune(text)
     print(f"after pruning: {len(text)} bytes")
@@ -128,7 +128,14 @@ def run(text: str) -> str:
 
     text, n, names = strip_dead_locals(text)
     print(f"removed {n} dead local(s): {', '.join(names) if names else '-'}")
-    return text
+
+    # Last: hoist the 666 encoded literals into a sibling module so the core
+    # reads as code.  This is a pure text move -- the same table is built and
+    # returned, so `roster` is unchanged at runtime.
+    from redocument import externalise
+    text, pool_text, n_pool = externalise(text, args_pool_module)
+    print(f"hoisted {n_pool} pool entries to {args_pool_module}")
+    return text, pool_text
 
 
 def main(argv=None) -> int:
@@ -136,11 +143,18 @@ def main(argv=None) -> int:
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("source", type=Path)
     ap.add_argument("-o", "--out", type=Path, required=True)
+    ap.add_argument("--pool", type=Path, default=Path("out/string_pool_encoded.luau"),
+                    help="where the hoisted string-pool module is written")
+    ap.add_argument("--pool-module", default="./out/string_pool_encoded",
+                    help="require() spec written into the core (fixed on purpose)")
     args = ap.parse_args(argv)
 
     src = args.source.read_text(encoding="utf-8", errors="surrogateescape")
-    out = HEADER + strip_old_header(run(src))
+    out, pool_text = run(src, args.pool_module)
+    out = HEADER + strip_old_header(out)
     args.out.write_text(out, encoding="utf-8", errors="surrogateescape")
+    if pool_text is not None:
+        args.pool.write_text(pool_text, encoding="utf-8")
     print(f"\ntotal: {len(src)} -> {len(out)} bytes "
           f"({100 * (len(src) - len(out)) / len(src):.1f}% smaller), "
           f"{out.count(chr(10))} lines")

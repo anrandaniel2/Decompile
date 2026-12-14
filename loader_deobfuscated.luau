@@ -1,9 +1,11 @@
 --!nolint
 --[[
-	loader_deobfuscated.luau
+	loader_deobfuscated.luau  (COMPANION, not the deliverable)
 
-	Readable reconstruction of the protection layer used by
-	`samples/input.luau` ("Eidolon" / pasteblox key-system wrapper).
+	A hand-written reimplementation of the *pool decoding* stage, annotated to
+	name each obfuscated identifier.  The deliverable is
+	`out/core_readable.luau`, which is the actual deobfuscated script; this file
+	exists to explain the encoding in readable form.
 
 	The protected chunk does four things:
 
@@ -12,8 +14,12 @@
 	     ('(' prefix),
 	  2. shuffles that table with three reversed index ranges,
 	  3. decodes every entry at runtime into a pool of binary strings,
-	  4. hands the pool to a small bytecode interpreter together with an LCG
-	     keystream.
+	  4. builds a Roblox UI from a config table.
+
+	Note: an earlier version of this header called the loader a "bytecode
+	interpreter".  It is not one.  There are no opcodes and no program
+	counter; the loader is control-flow-flattened ordinary code driven by the
+	numeric variable `entry`.  Nothing is interpreted.
 
 	Mapped identifiers (protected -> here)
 	  roster            -> rawPool       (the encoded table)

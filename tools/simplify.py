@@ -1061,25 +1061,32 @@ def collapse_duplicate_nil(source: str) -> tuple[str, int]:
 def simplify(source: str, max_rounds: int = 20000) -> tuple[str, int, int]:
     """Remove every provably-constant `if`. Returns (source, removed, kept).
 
-    One block is rewritten per round, which keeps byte offsets valid and lets
-    nested padding surface as its parent disappears.  The chunk nests these
-    deeply, so the round budget is deliberately large.
+    All decidable blocks whose bodies do not contain one another are rewritten
+    in a single pass (back to front, so the earlier offsets stay valid), and
+    passes repeat until nothing changes.  That matters: a pass that re-lexed
+    the whole chunk once per block took ~0.7 s per removal here, and there are
+    hundreds of them.
     """
     consts = collect_constants(source)
     removed = 0
     for _ in range(max_rounds):
-        changed = False
         blocks = find_if_blocks(source)
-        # work back to front so earlier offsets stay valid
+        tokens = lex(source)
+        edits: list[tuple[int, int, str]] = []
+        # `covered` tracks the byte ranges already rewritten this pass, so a
+        # nested block is left for the next pass rather than applied against
+        # stale offsets.
+        covered: list[tuple[int, int]] = []
         for if_start, cond_start, cond_end, then_idx, close_idx in reversed(blocks):
             if close_idx == -1:
                 continue
-            cond = source[cond_start:cond_end]
-            verdict = decide(cond, consts)
+            block_end = tokens[close_idx].end
+            if any(if_start < b and a < block_end for a, b in covered):
+                continue
+            verdict = decide(source[cond_start:cond_end], consts)
             if verdict is None:
                 continue
 
-            tokens = lex(source)
             body_start = tokens[then_idx].end
             body_end = tokens[close_idx].start
             body = source[body_start:body_end]
@@ -1095,17 +1102,18 @@ def simplify(source: str, max_rounds: int = 20000) -> tuple[str, int, int]:
                     elif tk.text == "end":
                         depth -= 1
                     elif tk.text == "else" and depth == 0:
-                        else_text = source[tk.end : tokens[close_idx].start]
+                        else_text = source[tk.end:body_end]
                         body = source[body_start:tk.start]
                         break
 
-            replacement = body if verdict else else_text
-            source = source[:if_start] + replacement + source[tokens[close_idx].end:]
-            removed += 1
-            changed = True
+            edits.append((if_start, block_end, body if verdict else else_text))
+            covered.append((if_start, block_end))
+
+        if not edits:
             break
-        if not changed:
-            break
+        for if_start, block_end, replacement in sorted(edits, reverse=True):
+            source = source[:if_start] + replacement + source[block_end:]
+        removed += len(edits)
     return source, removed, 0
 
 

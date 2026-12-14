@@ -11,7 +11,7 @@
 -- What the pipeline proved and removed, in the order it runs:
 --
 --   * 964 dispatch branches whose path condition on `entry` was empty
---     (interval arithmetic), leaving the 178 reachable cases;
+--     (interval arithmetic), leaving the 223 distinguishable cases;
 --   * the dispatcher's nesting: its terminals are a *disjoint* partition of
 --     `entry`, so the 10-deep decision tree is now a flat `if/elseif` chain
 --     with identical behaviour;

@@ -58,8 +58,23 @@ jobs:
           python3 tools/eidolon_deobfuscator.py samples/input.luau \
             --trace out/runtime_trace.txt --outdir out
 
-      - name: Rebuild the readable loader
+      - name: Rebuild the companion loader
         run: python3 tools/build_loader.py
+
+      # The readable core is the deliverable, so CI rebuilds it from the
+      # already-decoded intermediate and then proves it still produces the
+      # same 666 strings.  Tests [4] and [5] in verify_pool.py are the gate:
+      # [4] runs the regenerated file, [5] checks the dispatch stayed flat.
+      - name: Rebuild the readable core from the protected chunk
+        run: |
+          python3 tools/deobfuscate.py samples/input.luau -o out/core_deobfuscated.luau
+          python3 tools/pipeline.py out/core_deobfuscated.luau \
+            -o out/core_readable.luau
+
+      # The committed deliverable must be exactly what the pipeline produces;
+      # a silent drift here is how the unreachable-dispatch-case bug survived.
+      - name: Check the deliverable is up to date
+        run: git diff --exit-code -- out/core_readable.luau
 
       - name: Verify pool (python + luau + runtime trace)
         run: python3 tests/verify_pool.py --luau luau
@@ -69,6 +84,7 @@ jobs:
         with:
           name: deobfuscated
           path: |
+            out/core_readable.luau
             loader_deobfuscated.luau
             out/string_pool.luau
             out/string_pool.json
