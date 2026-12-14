@@ -95,7 +95,7 @@ def main(argv: list[str] | None = None) -> int:
     # ---------------------------------------------------------------- 3
     luau_bin = args.luau
     resolved = shutil.which(luau_bin) if not Path(luau_bin).exists() else luau_bin
-    if resolved:
+    if resolved is not None:
         program = hexdump_luau()
         with tempfile.NamedTemporaryFile("w", suffix=".luau", delete=False,
                                          encoding="utf-8") as fh:
@@ -138,6 +138,52 @@ def main(argv: list[str] | None = None) -> int:
                     failures += 1
     else:
         print(f"[3] Luau CLI not found ({luau_bin}), skipping")
+
+    # ---------------------------------------------------------------- 4
+    # The hand-deobfuscated core must still decode the identical pool.  This
+    # is what makes the constant folding / dead-code removal trustworthy.
+    deob = ROOT / "out" / "core_deobfuscated.luau"
+    if deob.exists() and resolved:
+        text = deob.read_text(encoding="utf-8", errors="surrogateescape")
+        marker = "return(function("
+        if marker in text:
+            core = text[text.index(marker):]
+            import run_trace  # noqa: F401  (tools dir already on sys.path)
+            harness = run_trace.build_harness(core)
+            with tempfile.NamedTemporaryFile("w", suffix=".luau", delete=False,
+                                             encoding="utf-8") as fh:
+                fh.write(harness)
+                hpath = fh.name
+            try:
+                proc = subprocess.run([str(resolved), hpath], capture_output=True,
+                                      text=True, errors="replace", timeout=1800)
+            finally:
+                Path(hpath).unlink(missing_ok=True)
+            # trace lines look like: CONCAT <index> <len> <hex>.  Entry 200 is
+            # the empty string, so an empty hex field is legitimate and must
+            # not be dropped (doing so shifts every later comparison).
+            got = []
+            for ln in proc.stdout.splitlines():
+                if not ln.startswith("CONCAT"):
+                    continue
+                parts = ln.split()
+                got.append(parts[3] if len(parts) >= 4 else "")
+            print(f"    (harness returned {proc.returncode}, "
+                  f"{len(proc.stdout.splitlines())} stdout lines)")
+            if not got and (proc.stderr or proc.stdout):
+                print("    diagnostics: " + ((proc.stderr or proc.stdout)[:300]).replace("\n", " | "))
+            if trace:
+                agree = sum(1 for a, b in zip(got, trace) if a == b)
+                print(f"[4] deobfuscated core vs runtime trace: {agree}/{len(trace)}")
+                if agree != len(trace) or len(got) != len(trace):
+                    failures += 1
+            else:
+                print(f"[4] deobfuscated core produced {len(got)} entries")
+        else:
+            print("[4] deobfuscated core missing the `return(function(` entry point")
+            failures += 1
+    else:
+        print("[4] no deobfuscated core present, skipping")
 
     if failures:
         print(f"\nFAILED ({failures} check group(s))")
