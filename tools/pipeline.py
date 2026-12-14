@@ -61,7 +61,7 @@ HEADER = """-- =================================================================
 -- tests/verify_pool.py checks.
 --
 -- Still obfuscated: the 70 temporaries in the dispatcher carry meaningless
--- names (drainingRoot, packedCredit, ...), and the 178 cases are keyed by
+-- names (drainingRoot, packedCredit, ...), and the 223 cases are keyed by
 -- numeric `entry` ranges rather than by meaning. The control flow is flat and
 -- the data flow is readable, but the state numbering is not recovered.
 -- ===========================================================================
