@@ -395,9 +395,11 @@ def decide(expr_text: str, consts: dict[str, int]) -> bool | None:
 # Rewriting
 # ---------------------------------------------------------------------------
 
-def find_if_blocks(source: str) -> list[tuple[int, int, int, int]]:
-    """Return [(cond_start, cond_end, then_index, close_index)] for every `if`.
+def find_if_blocks(source: str) -> list[tuple[int, int, int, int, int]]:
+    """Return [(if_start, cond_start, cond_end, then_index, close_index)].
 
+    `if_start` is the byte offset of the `if` keyword itself, so callers can
+    splice the whole construct out without assuming how wide the keyword is.
     `cond_start..cond_end` is the byte range of the condition text.
     """
     tokens = lex(source)
@@ -428,7 +430,8 @@ def find_if_blocks(source: str) -> list[tuple[int, int, int, int]]:
             if then_idx == -1:
                 continue
             close = match_block(tokens, i)
-            found.append((tokens[i + 1].start if i + 1 < len(tokens) else t.end,
+            found.append((t.start,
+                          tokens[i + 1].start if i + 1 < len(tokens) else t.end,
                           tokens[then_idx - 1].end if then_idx > i + 1 else t.end,
                           then_idx, close))
     return found
@@ -575,7 +578,7 @@ def simplify(source: str, max_rounds: int = 20000) -> tuple[str, int, int]:
         changed = False
         blocks = find_if_blocks(source)
         # work back to front so earlier offsets stay valid
-        for cond_start, cond_end, then_idx, close_idx in reversed(blocks):
+        for if_start, cond_start, cond_end, then_idx, close_idx in reversed(blocks):
             if close_idx == -1:
                 continue
             cond = source[cond_start:cond_end]
@@ -604,7 +607,7 @@ def simplify(source: str, max_rounds: int = 20000) -> tuple[str, int, int]:
                         break
 
             replacement = body if verdict else else_text
-            source = source[:cond_start - 3] + replacement + source[tokens[close_idx].end:]
+            source = source[:if_start] + replacement + source[tokens[close_idx].end:]
             removed += 1
             changed = True
             break
