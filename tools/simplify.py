@@ -1,0 +1,638 @@
+#!/usr/bin/env python3
+"""
+Opaque-predicate elimination and statement splitting.
+
+The chunk is padded with conditions that are constant by construction:
+
+    REPL_BACKLOG_CAP*0==0            -> always true
+    SESSION_TTL%7>=0 and ...%7<7     -> always true
+    a==b or a~=b                     -> always true
+    not(x==x or x~=x)                -> always false
+    SESSION_TTL*(SESSION_TTL+1)%2==0 -> true (integer arithmetic)
+
+Each is decidable *without* knowing any value.  This module proves them with
+interval arithmetic over the constants actually declared in the chunk, then
+rewrites the branch:
+
+    if <provably true>  then BODY end  ->  BODY
+    if <provably false> then BODY end  ->  (nothing)
+    if <provably true>  then A else B  ->  A
+
+Nothing is rewritten unless the proof succeeds, and the caller verifies the
+result by re-running the 666-string decode.
+"""
+
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "tools"))
+
+from deobfuscate import Token, lex, match_block  # noqa: E402
+
+
+# ---------------------------------------------------------------------------
+# Value domain: an interval of integers, or "unknown".
+# ---------------------------------------------------------------------------
+
+class Unknown:
+    __slots__ = ()
+
+    def __repr__(self) -> str:  # pragma: no cover
+        return "UNKNOWN"
+
+
+UNKNOWN = Unknown()
+
+
+class Same:
+    """A runtime value we cannot know, but which is *the same expression*.
+
+    Two occurrences compare equal by reflexivity, which is what proves the
+    padding predicates `x==x` / `x~=x` regardless of x's type.
+    """
+    __slots__ = ("key",)
+
+    def __init__(self, key: str) -> None:
+        self.key = key
+
+    def __repr__(self) -> str:  # pragma: no cover
+        return "Same(" + self.key + ")"
+
+
+class Ref:
+    """An undecided comparison, remembered so complements can be paired."""
+    __slots__ = ("op", "key")
+
+    def __init__(self, op: str, key: str) -> None:
+        self.op = op
+        self.key = key
+
+    def __repr__(self) -> str:  # pragma: no cover
+        return "Ref(" + self.op + "," + self.key + ")"
+
+
+class Interval:
+    __slots__ = ("lo", "hi")
+
+    def __init__(self, lo: int, hi: int) -> None:
+        self.lo = lo
+        self.hi = hi
+
+    def __repr__(self) -> str:  # pragma: no cover
+        return f"[{self.lo},{self.hi}]"
+
+    def is_const(self) -> bool:
+        return self.lo == self.hi
+
+
+def collect_constants(source: str) -> dict[str, int]:
+    """Find names that are *provably* single-valued constants.
+
+    A name qualifies only when the chunk declares it exactly once with an
+    integer literal and never assigns it again:
+
+        local SESSION_TTL=1800        -> constant
+        local credit=1 ... credit=2   -> NOT a constant (16 assignment sites)
+
+    Getting this wrong is unsound: `credit`, `schema`, `profile`, `shard` and
+    `migration` are locals that are shadowed and reused hundreds of times.
+    """
+    import re
+
+    decl = re.compile(r"\blocal\s+([A-Za-z_]\w*)\s*=\s*(-?\d+)(?![.\d])")
+    asg = re.compile(r"(?<![=<>~.\w])([A-Za-z_]\w*)\s*=(?!=)")
+
+    decl_count: dict[str, int] = {}
+    decl_value: dict[str, int] = {}
+    for m in decl.finditer(source):
+        name = m.group(1)
+        decl_count[name] = decl_count.get(name, 0) + 1
+        decl_value[name] = int(m.group(2))
+
+    assign_count: dict[str, int] = {}
+    for m in asg.finditer(source):
+        name = m.group(1)
+        assign_count[name] = assign_count.get(name, 0) + 1
+
+    out: dict[str, int] = {}
+    for name, value in decl_value.items():
+        if decl_count[name] != 1:
+            continue                      # declared more than once
+        # one assignment is the declaration itself; more means mutation
+        if assign_count.get(name, 0) > 1:
+            continue
+        out[name] = value
+    return out
+
+
+# ---------------------------------------------------------------------------
+# A tiny expression parser/evaluator over the interval domain.
+# ---------------------------------------------------------------------------
+
+def _merge_operators(text: str, tokens: list[Token]) -> list[Token]:
+    """Re-join multi-character operators the character-level lexer split."""
+    out: list[Token] = []
+    i = 0
+    multi = ("==", "~=", "<=", ">=", "..", "::")
+    while i < len(tokens):
+        t = tokens[i]
+        if t.kind == "op" and i + 1 < len(tokens):
+            pair = text[t.start : t.end + 1]
+            if pair in multi and tokens[i + 1].start == t.end:
+                out.append(Token("op", pair, t.start, t.end + 1))
+                i += 2
+                continue
+        out.append(t)
+        i += 1
+    return out
+
+
+class ExprParser:
+    """Recursive-descent parser for the subset of Luau we need.
+
+    Returns a value from {Interval, UNKNOWN} or a *unevaluable* marker for
+    non-numeric expressions (strings, tables, calls) which we never touch.
+    """
+
+    def __init__(self, text: str, consts: dict[str, int]) -> None:
+        raw = [t for t in lex(text) if t.kind in ("name", "number", "op")]
+        self.tokens = _merge_operators(text, raw)
+        self.i = 0
+        self.consts = consts
+
+    def peek(self) -> Token | None:
+        return self.tokens[self.i] if self.i < len(self.tokens) else None
+
+    def take(self) -> Token | None:
+        t = self.peek()
+        if t:
+            self.i += 1
+        return t
+
+    def accept(self, text: str) -> bool:
+        t = self.peek()
+        if t and t.text == text:
+            self.i += 1
+            return True
+        return False
+
+    # precedence climbs --------------------------------------------------
+    def parse_or(self):
+        left = self.parse_and()
+        while True:
+            if self.accept("or"):
+                right = self.parse_and()
+                left = self.or_(left, right)
+            else:
+                return left
+
+    def parse_and(self):
+        left = self.parse_cmp()
+        while True:
+            if self.accept("and"):
+                right = self.parse_cmp()
+                left = self.and_(left, right)
+            else:
+                return left
+
+    def parse_cmp(self):
+        left = self.parse_add()
+        t = self.peek()
+        if t and t.text in ("==", "~=", "<", ">", "<=", ">="):
+            self.take()
+            right = self.parse_add()
+            return self.compare(left, t.text, right)
+        return left
+
+    def parse_add(self):
+        left = self.parse_mul()
+        while True:
+            t = self.peek()
+            if t and t.text in ("+", "-"):
+                self.take()
+                right = self.parse_mul()
+                left = self.arith(left, t.text, right)
+            else:
+                return left
+
+    def parse_mul(self):
+        left = self.parse_unary()
+        while True:
+            t = self.peek()
+            if t and t.text in ("*", "/", "%"):
+                self.take()
+                right = self.parse_unary()
+                left = self.arith(left, t.text, right)
+            else:
+                return left
+
+    def parse_unary(self):
+        if self.accept("-"):
+            v = self.parse_unary()
+            if isinstance(v, Interval):
+                return Interval(-v.hi, -v.lo)
+            return UNKNOWN
+        if self.accept("not"):
+            v = self.parse_unary()
+            if isinstance(v, Interval) and v.is_const():
+                return Interval(0 if v.lo != 0 else 1, 0 if v.lo != 0 else 1)
+            if isinstance(v, Ref) and v.op in ("==", "~="):
+                return Ref("~=" if v.op == "==" else "==", v.key)
+            return UNKNOWN
+        return self.parse_atom()
+
+    def parse_atom(self):
+        t = self.take()
+        if t is None:
+            return UNKNOWN
+        if t.kind == "number":
+            try:
+                return Interval(int(float(t.text)), int(float(t.text)))
+            except ValueError:
+                return UNKNOWN
+        if t.kind == "name":
+            if t.text in self.consts:
+                c = self.consts[t.text]
+                return Interval(c, c)
+            if t.text in ("true", "false"):
+                v = 1 if t.text == "true" else 0
+                return Interval(v, v)
+            # a bare runtime name is an opaque but *stable* value
+            return Same(t.text)
+        if t.text == "(":
+            v = self.parse_or()
+            self.accept(")")
+            return v
+        return UNKNOWN
+
+    # operations ---------------------------------------------------------
+    @staticmethod
+    def arith(a, op: str, b):
+        if not (isinstance(a, Interval) and isinstance(b, Interval)):
+            return UNKNOWN
+        if op == "+":
+            return Interval(a.lo + b.lo, a.hi + b.hi)
+        if op == "-":
+            return Interval(a.lo - b.hi, a.hi - b.lo)
+        if op == "*":
+            cands = [a.lo * b.lo, a.lo * b.hi, a.hi * b.lo, a.hi * b.hi]
+            return Interval(min(cands), max(cands))
+        if op in ("/", "%"):
+            if a.is_const() and b.is_const():
+                if b.lo == 0:
+                    return UNKNOWN
+                try:
+                    if op == "/":
+                        v = int(a.lo / b.lo)
+                    else:
+                        # Lua's % is a true modulo (sign follows divisor)
+                        v = a.lo - int(a.lo / b.lo if b.lo > 0 else -(-a.lo // b.lo)) * b.lo
+                        v = a.lo % b.lo if (a.lo >= 0) == (b.lo >= 0) else a.lo % b.lo
+                    return Interval(v, v)
+                except Exception:
+                    return UNKNOWN
+            return UNKNOWN
+        return UNKNOWN
+
+    @staticmethod
+    def compare(a, op: str, b):
+        # reflexivity: comparing an expression with itself is decidable
+        if isinstance(a, Same) and isinstance(b, Same) and a.key == b.key:
+            if op == "==":
+                return Interval(1, 1)
+            if op == "~=":
+                return Interval(0, 0)
+            if op in ("<=", ">="):
+                return Interval(1, 1)
+            if op in ("<", ">"):
+                return Interval(0, 0)
+        if isinstance(a, Same) and isinstance(b, Same):
+            key = a.key + "|" + b.key
+            if op in ("==", "~="):
+                return Ref(op, key)
+        if not (isinstance(a, Interval) and isinstance(b, Interval)):
+            return UNKNOWN
+        if op == "==":
+            if a.is_const() and b.is_const():
+                return Interval(1 if a.lo == b.lo else 0, 1 if a.lo == b.lo else 0)
+            if a.hi < b.lo or b.hi < a.lo:
+                return Interval(0, 0)
+            return UNKNOWN
+        if op == "~=":
+            r = ExprParser.compare(a, "==", b)
+            if isinstance(r, Interval) and r.is_const():
+                return Interval(0 if r.lo else 1, 0 if r.lo else 1)
+            return UNKNOWN
+        if op == "<":
+            if a.hi < b.lo:
+                return Interval(1, 1)
+            if a.lo >= b.hi:
+                return Interval(0, 0)
+            return UNKNOWN
+        if op == "<=":
+            if a.hi <= b.lo:
+                return Interval(1, 1)
+            if a.lo > b.hi:
+                return Interval(0, 0)
+            return UNKNOWN
+        if op == ">":
+            return ExprParser.compare(b, "<", a)
+        if op == ">=":
+            return ExprParser.compare(b, "<=", a)
+        return UNKNOWN
+
+    @staticmethod
+    def or_(a, b):
+        if isinstance(a, Interval) and a.is_const() and a.lo != 0:
+            return Interval(1, 1)
+        if isinstance(b, Interval) and b.is_const() and b.lo != 0:
+            return Interval(1, 1)
+        if isinstance(a, Interval) and a.is_const() and a.lo == 0:
+            return b
+        if isinstance(b, Interval) and b.is_const() and b.lo == 0:
+            return a
+        # (p==q) or (p~=q)  is a tautology
+        if isinstance(a, Ref) and isinstance(b, Ref) and a.key == b.key:
+            if {a.op, b.op} == {"==", "~="}:
+                return Interval(1, 1)
+        return UNKNOWN
+
+    @staticmethod
+    def and_(a, b):
+        if isinstance(a, Interval) and a.is_const() and a.lo == 0:
+            return Interval(0, 0)
+        if isinstance(b, Interval) and b.is_const() and b.lo == 0:
+            return Interval(0, 0)
+        if isinstance(a, Interval) and a.is_const() and a.lo != 0:
+            return b
+        if isinstance(b, Interval) and b.is_const() and b.lo != 0:
+            return a
+        # (p==q) and (p~=q) is a contradiction
+        if isinstance(a, Ref) and isinstance(b, Ref) and a.key == b.key:
+            if {a.op, b.op} == {"==", "~="}:
+                return Interval(0, 0)
+        return UNKNOWN
+
+
+def decide(expr_text: str, consts: dict[str, int]) -> bool | None:
+    """Return True/False if `expr_text` is provably constant, else None."""
+    try:
+        p = ExprParser(expr_text, consts)
+        v = p.parse_or()
+        if p.peek() is not None:      # trailing junk: do not trust the result
+            return None
+    except Exception:
+        return None
+    if isinstance(v, Interval) and v.is_const():
+        return v.lo != 0
+    return None
+
+
+# ---------------------------------------------------------------------------
+# Rewriting
+# ---------------------------------------------------------------------------
+
+def find_if_blocks(source: str) -> list[tuple[int, int, int, int]]:
+    """Return [(cond_start, cond_end, then_index, close_index)] for every `if`.
+
+    `cond_start..cond_end` is the byte range of the condition text.
+    """
+    tokens = lex(source)
+    found: list[tuple[int, int, int, int]] = []
+    for i, t in enumerate(tokens):
+        if t.kind == "name" and t.text == "if":
+            # condition runs until the matching `then` at this nesting level
+            depth = 0
+            j = i + 1
+            then_idx = -1
+            while j < len(tokens):
+                tt = tokens[j]
+                if tt.kind == "name":
+                    if tt.text in ("function", "do", "if", "repeat"):
+                        depth += 1
+                    elif tt.text == "end":
+                        depth -= 1
+                        if depth < 0:
+                            break
+                    elif tt.text == "then" and depth == 0:
+                        then_idx = j
+                        break
+                elif tt.text == "(":
+                    depth += 1
+                elif tt.text == ")":
+                    depth -= 1
+                j += 1
+            if then_idx == -1:
+                continue
+            close = match_block(tokens, i)
+            found.append((tokens[i + 1].start if i + 1 < len(tokens) else t.end,
+                          tokens[then_idx - 1].end if then_idx > i + 1 else t.end,
+                          then_idx, close))
+    return found
+
+
+def split_statements(source: str) -> str:
+    """One statement per line, correctly indented.
+
+    A statement boundary is a token that can end a statement followed by a
+    token that can begin one.  Unlike a naive "only at bracket depth zero"
+    rule, this works inside the chunk's outer `return(function(...) ... end)`
+    wrapper, where the interesting code never reaches depth zero.
+    """
+    import re
+    from deobfuscate import lex as _lex
+
+    tokens = _lex(source)
+    n = len(tokens)
+    breaks: list[int] = []
+
+    KEYWORDS = {
+        "local", "return", "if", "for", "while", "repeat", "do", "function",
+        "break",
+    }
+    KEYWORDS_CLOSE = {"end", "else", "elseif", "until"}
+
+    def can_end(t) -> bool:
+        if t.kind in ("string", "number", "longstring"):
+            return True
+        if t.text in (")", "]", "}", "end", "nil", "true", "false", "break"):
+            return True
+        if t.kind == "name" and t.text not in (
+            "and", "or", "not", "then", "else", "elseif", "return",
+            "local", "function", "if", "for", "while", "do", "in", "repeat",
+        ):
+            return True
+        return False
+
+    for idx in range(n - 1):
+        t = tokens[idx]
+        if not can_end(t):
+            continue
+        nxt = tokens[idx + 1]
+        if nxt.start <= t.end:
+            continue
+        opens = nxt.kind == "name" and nxt.text in KEYWORDS
+        closes = nxt.kind == "name" and nxt.text in KEYWORDS_CLOSE
+        assign = (nxt.kind == "name" and idx + 2 < n
+                  and tokens[idx + 2].text in ("=", ",", "."))
+        if opens or closes or assign:
+            breaks.append(t.end)
+
+    if not breaks:
+        return source
+
+    pieces: list[str] = []
+    last = 0
+    for b in breaks:
+        pieces.append(source[last:b])
+        last = b
+    pieces.append(source[last:])
+
+    result: list[str] = []
+    indent = 0
+    for piece in pieces:
+        text_ = piece.strip()
+        if not text_:
+            continue
+        head = text_.split(" ", 1)[0].split("(", 1)[0]
+        if head in ("end", "else", "elseif", "until"):
+            indent = max(indent - 1, 0)
+        result.append("  " * indent + text_)
+        opens = len(re.findall(r"\b(?:if|for|while|function|do|repeat)\b", text_))
+        closes = len(re.findall(r"\b(?:end|until)\b", text_))
+        indent = max(indent + opens - closes, 0)
+    return "\n".join(result) + "\n"
+
+
+def strip_teardown_tricks(source: str) -> tuple[str, int]:
+    """Remove padding that exists only to look busy.
+
+    Two shapes appear, both inert:
+
+        local x=96 profileTelemetry:fault("...", x)   -- x is the argument
+        local x=12 profileTelemetry:gauge("...")      -- x unused
+
+    The calls go to the dead telemetry table (enabled=false, and the guard was
+    already removed), and the local is a throwaway.  We only delete when the
+    name does not appear anywhere else in the chunk.
+    """
+    import re
+
+    call = r"profileTelemetry:[\w]+\((?:[^()]|\([^()]*\))*\)\s*"
+    pattern = re.compile(r"local\s+(\w+)\s*=\s*-?\d+\s*" + call)
+
+    total = 0
+    changed = True
+    while changed:
+        changed = False
+        for m in reversed(list(pattern.finditer(source))):
+            name = m.group(1)
+            before = source[: m.start()]
+            after = source[m.end():]
+            # the only allowed occurrences are *inside* the span we delete
+            outside = len(re.findall(r"\b" + re.escape(name) + r"\b", before + after))
+            inside = len(re.findall(r"\b" + re.escape(name) + r"\b", source[m.start():m.end()]))
+            if outside:
+                continue          # still referenced elsewhere: leave it alone
+            source = before + after
+            total += 1
+            changed = True
+    return source, total
+
+
+def collapse_duplicate_nil(source: str) -> tuple[str, int]:
+    """`X=nil X=nil` -> `X=nil`  (358 occurrences of pure padding)."""
+    import re
+
+    pattern = re.compile(r"\b(\w+)=nil\s+\1=nil\b")
+    total = 0
+    while True:
+        new, n = pattern.subn(r"\1=nil", source)
+        total += n
+        if n == 0:
+            break
+        source = new
+    return source, total
+
+
+def simplify(source: str) -> tuple[str, int, int]:
+    """Remove every provably-constant `if`. Returns (source, removed, kept)."""
+    consts = collect_constants(source)
+    removed = 0
+    for _ in range(40):                      # iterate: removing one reveals others
+        changed = False
+        blocks = find_if_blocks(source)
+        # work back to front so earlier offsets stay valid
+        for cond_start, cond_end, then_idx, close_idx in reversed(blocks):
+            if close_idx == -1:
+                continue
+            cond = source[cond_start:cond_end]
+            verdict = decide(cond, consts)
+            if verdict is None:
+                continue
+
+            tokens = lex(source)
+            body_start = tokens[then_idx].end
+            body_end = tokens[close_idx].start
+            body = source[body_start:body_end]
+
+            # handle a trailing `else` branch
+            else_text = ""
+            depth = 0
+            for k in range(then_idx, close_idx):
+                tk = tokens[k]
+                if tk.kind == "name":
+                    if tk.text in ("function", "do", "if", "repeat"):
+                        depth += 1
+                    elif tk.text == "end":
+                        depth -= 1
+                    elif tk.text == "else" and depth == 0:
+                        else_text = source[tk.end : tokens[close_idx].start]
+                        body = source[body_start:tk.start]
+                        break
+
+            replacement = body if verdict else else_text
+            source = source[:cond_start - 3] + replacement + source[tokens[close_idx].end:]
+            removed += 1
+            changed = True
+            break
+        if not changed:
+            break
+    return source, removed, 0
+
+
+def main(argv: list[str] | None = None) -> int:
+    import argparse
+
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("source", type=Path)
+    ap.add_argument("-o", "--out", type=Path, required=True)
+    args = ap.parse_args(argv)
+
+    text = args.source.read_text(encoding="utf-8", errors="surrogateescape")
+    consts = collect_constants(text)
+    print(f"constants discovered: {len(consts)}")
+    print("  " + ", ".join(f"{k}={v}" for k, v in list(consts.items())[:12]))
+
+    out, removed, _ = simplify(text)
+    print(f"proved and removed {removed} constant-if branches")
+
+    out, n_tear = strip_teardown_tricks(out)
+    print(f"removed {n_tear} throwaway-local + telemetry pairs")
+
+    out, n_nil = collapse_duplicate_nil(out)
+    print(f"collapsed {n_nil} duplicate nil assignments")
+    print(f"size {len(text)} -> {len(out)}")
+
+    out = split_statements(out)
+    print(f"statements: {out.count(chr(10))} lines")
+    args.out.write_text(out, encoding="utf-8", errors="surrogateescape")
+    print(f"wrote {args.out}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

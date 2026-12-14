@@ -140,9 +140,11 @@ def main(argv: list[str] | None = None) -> int:
         print(f"[3] Luau CLI not found ({luau_bin}), skipping")
 
     # ---------------------------------------------------------------- 4
-    # The hand-deobfuscated core must still decode the identical pool.  This
-    # is what makes the constant folding / dead-code removal trustworthy.
-    deob = ROOT / "out" / "core_deobfuscated.luau"
+    # The hand-deobfuscated, simplified core must still decode the identical
+    # pool.  This is what makes folding / dead-code removal / opaque-predicate
+    # elimination trustworthy: all of them rewrite source, none may change
+    # behaviour.
+    deob = ROOT / "out" / "core_readable.luau"
     if deob.exists() and resolved:
         text = deob.read_text(encoding="utf-8", errors="surrogateescape")
         marker = "return(function("
