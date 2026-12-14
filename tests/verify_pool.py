@@ -150,6 +150,14 @@ def main(argv: list[str] | None = None) -> int:
         marker = "return(function("
         if marker in text:
             core = text[text.index(marker):]
+            # the readable file externalises the 666 encoded strings; inline
+            # them again so the harness stays a single self-contained chunk
+            pool_path = ROOT / "out" / "string_pool_encoded.luau"
+            req = 'require("./out/string_pool_encoded")'
+            if req in core and pool_path.exists():
+                pool = pool_path.read_text(encoding="utf-8")
+                body = pool[pool.index("return {"):].replace("return {", "{", 1).rstrip()
+                core = core.replace(req, body)
             import run_trace  # noqa: F401  (tools dir already on sys.path)
             harness = run_trace.build_harness(core)
             with tempfile.NamedTemporaryFile("w", suffix=".luau", delete=False,

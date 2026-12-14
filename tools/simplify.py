@@ -478,6 +478,10 @@ def split_statements(source: str) -> str:
         closes = nxt.kind == "name" and nxt.text in KEYWORDS_CLOSE
         assign = (nxt.kind == "name" and idx + 2 < n
                   and tokens[idx + 2].text in ("=", ",", "."))
+        if not assign and nxt.kind == "name" and idx + 2 < n:
+            # `name[...] = ` or `name.a = ` also starts a statement
+            if tokens[idx + 2].text in ("[", "."):
+                assign = True
         if opens or closes or assign:
             breaks.append(t.end)
 
@@ -558,11 +562,16 @@ def collapse_duplicate_nil(source: str) -> tuple[str, int]:
     return source, total
 
 
-def simplify(source: str) -> tuple[str, int, int]:
-    """Remove every provably-constant `if`. Returns (source, removed, kept)."""
+def simplify(source: str, max_rounds: int = 20000) -> tuple[str, int, int]:
+    """Remove every provably-constant `if`. Returns (source, removed, kept).
+
+    One block is rewritten per round, which keeps byte offsets valid and lets
+    nested padding surface as its parent disappears.  The chunk nests these
+    deeply, so the round budget is deliberately large.
+    """
     consts = collect_constants(source)
     removed = 0
-    for _ in range(40):                      # iterate: removing one reveals others
+    for _ in range(max_rounds):
         changed = False
         blocks = find_if_blocks(source)
         # work back to front so earlier offsets stay valid
