@@ -28,7 +28,7 @@ from flatten_dispatch import flatten
 from prune_dead import prune
 from simplify import (split_statements, strip_empty_blocks,
                       strip_dead_nil_clears, wrap_long_tables,
-                      fold_index_arithmetic)
+                      fold_index_arithmetic, strip_dead_locals)
 from symexec import simplify_conditions
 
 
@@ -61,6 +61,9 @@ def run(text: str) -> str:
     print(f"folded {n} constant index/argument expressions")
     text, n = wrap_long_tables(text)
     print(f"wrapped {n} long table constructors")
+
+    text, n, names = strip_dead_locals(text)
+    print(f"removed {n} dead local(s): {', '.join(names) if names else '-'}")
     return text
 
 

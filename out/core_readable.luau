@@ -53,60 +53,8 @@ __boot.__pasteblox_boot = cfg -- [removed comment: E I D O L O N]
 -- ===================== obfuscated core (folded) =====================
 
 return(function(...)
- local SESSION_TTL=1800
  local SCHEMA_VERSION=5
  local REPL_BACKLOG_CAP=64
- local profileTelemetry=((function()
- local entry={}entry.enabled=false entry.level=0 entry.capacity=128 entry.records={}entry.gauges={}entry.counters={}entry.version="v3.1.8"entry.build="cfe9c3dd19"entry.module="Player Data Replication"entry.summary="profile loading, datastore reconciliation and client replication"entry.tags={"data.profile";"data.store","data.repl","data.session"}entry.config={["store.retryCap"]=4;["session.ttlSeconds"]=1800,["repl.coalesceMs"]=250;["profile.schemaVersion"]=5}entry.codes={E_DATA_6733="session expired while profile was held";E_DATA_6644="schema migration unsupported";E_DATA_6601="profile locked by another session"}entry.catalog={[1088]="session {1} expired, {2}s since last beat";[1508]="pushing delta of {1} fields to {2}";[2916]="setAsync queued for key {1}, {2} pending",[3192]="replication throttled, backlog {1}",[4090]="updateAsync conflict on {1}, retrying ({2}/{3})",[4175]="soft shutdown draining {1} sessions",[4200]="profile {1} locked by another session";[4217]="profile {1} reconciled, {2} fields patched";[4305]="heartbeat renewed session {1}";[4698]="migrating profile {1} from schema v{2} to v{3}";[6230]="profile {1} released, session closed";[6579]="getAsync returned in {1}ms for key {2}";[6736]="client {1} acked up to revision {2}";[7737]="coalesced {1} deltas into a single push",[7906]="budget consumed {1}%, {2} requests left";[8133]="loading profile for {1}, attempt {2}";[8504]="session opened for {1}, ttl {2}s"}entry.history={"v4.0.0 - profile locking moved into the store bridge";"v4.1.3 - retry cap lowered to 4 after platform throttling incidents"}
- local function budget(budget,schema)if#entry.records>=entry.capacity then
- table.remove(entry.records,1)
- end entry.records[#entry.records+1]={schema;budget}
- end
- local function schema(budget,schema,channel,roster)
- local window=entry.catalog[budget]if window==nil then
- return tostring(budget)
- end
- local delta,frame=pcall(function()
- return(((window:gsub("{1}",tostring(schema))):gsub("{2}",tostring(channel))):gsub("{3}",tostring(roster)))
- end)if delta then
- return frame
- end
- return window
- end
- local function channel(entry,budget,schema)
- local channel,roster=pcall(function()
- return((entry:gsub("{1}",tostring(budget))):gsub("{2}",tostring(schema)))
- end)if channel then
- return roster
- end
- return entry
- end entry.trace=function(schema,roster,window,delta,frame)if not entry.enabled then
- return
- end budget(tostring(roster)..(" "..channel(window,delta,frame)),entry.level)
-end entry.note=function(channel,roster,window,delta,frame)if not entry.enabled then
- return
-end budget(schema(roster,window,delta,frame),entry.level)
-end entry.gauge=function(budget,schema,channel)entry.gauges[schema]=channel
-end entry.bump=function(budget,schema)
-local channel=entry.counters[schema]entry.counters[schema]=((type(channel)=="number"and channel or 0))+1
-end entry.expect=function(schema,channel,roster)if not entry.enabled then
- return true
-end if not channel then
-budget("EXPECT: "..tostring(roster),4)
-return false
-end
-return true
-end entry.fault=function(schema,channel,roster,window)if not entry.enabled then
- return
-end budget(tostring(channel)..(" "..(tostring(roster)..(" ctx="..tostring(window)))),5)
-end entry.enable=function(budget,schema)entry.level=schema or 3 entry.enabled=true
-return entry
-end entry.flush=function()
-local budget=entry.records entry.records={}
-return budget
-end
-return entry
-end))()
 local roster = require("./out/string_pool_encoded")
 for entry,budget in ipairs({{1;666};{1;110};{111;666}})do while budget[1]<budget[2]do roster[budget[1]],roster[budget[2]],budget[1],budget[2]=roster[budget[2]],roster[budget[1]],budget[1]+1,budget[2]-1
 end

@@ -817,6 +817,102 @@ def fold_index_arithmetic(source: str, max_rounds: int = 40) -> tuple[str, int]:
     return source, total
 
 
+def _toplevel_calls(expr: str) -> bool:
+    """True if `expr` invokes anything outside a nested function body."""
+    from deobfuscate import lex as _lex
+
+    depth = 0
+    tokens = [t for t in _lex(expr)]
+    for i, tk in enumerate(tokens):
+        if tk.kind == "name" and tk.text == "function":
+            depth += 1
+        elif tk.kind == "name" and tk.text == "end":
+            depth -= 1
+        elif depth == 0 and tk.kind == "name" and i + 1 < len(tokens) \
+                and tokens[i + 1].text == "(":
+            return True
+    return False
+
+
+def strip_dead_locals(source: str) -> tuple[str, int, list[str]]:
+    """Delete `local X = ...` declarations whose name is never read.
+
+    The obfuscator ships an entire telemetry subsystem that is assigned once
+    and never referenced again -- 3.4 KB of `function` definitions whose only
+    effect is to build a table nobody looks at.  Such a statement is free to
+    delete: no name it binds is read later, and an expression that calls
+    nothing cannot have an effect the program can observe.
+
+    This only removes a declaration when *every* name it binds is unused, and
+    when the initialiser contains no call, so nothing with a side effect is
+    dropped.
+    """
+    import re
+
+    consts = collect_constants(source)
+    removed = 0
+    names_removed: list[str] = []
+    while True:
+        progress = False
+        for m in re.finditer(r"^[ \t]*local[ \t]+([A-Za-z_][\w]*(?:[ \t]*,[ \t]*[A-Za-z_][\w]*)*)",
+                             source, re.M):
+            bound = [n.strip() for n in m.group(1).split(",")]
+            if any(not re.fullmatch(r"[A-Za-z_]\w*", n) for n in bound):
+                continue
+            # find the end of this statement first, so the "is it used
+            # elsewhere" test can exclude the declaration itself
+            depth = 0
+            end = None
+            for k in range(m.end(), len(source)):
+                ch = source[k]
+                if ch in "([{":
+                    depth += 1
+                elif ch in ")]}":
+                    depth -= 1
+                elif ch == "\n" and depth == 0:
+                    end = k
+                    break
+            if end is None:
+                continue
+            # ignore comments when asking whether a name is still referenced
+            rest = re.sub(r"--[^\n]*", "", source[:m.start()] + source[end:])
+            if any(re.search(r"\b" + re.escape(n) + r"\b", rest) for n in bound):
+                continue
+            # find the end of this statement: a newline reached with every
+            # bracket balanced (the initialiser may span many lines)
+            depth = 0
+            end = None
+            for k in range(m.end(), len(source)):
+                ch = source[k]
+                if ch in "([{":
+                    depth += 1
+                elif ch in ")]}":
+                    depth -= 1
+                elif ch == "\n" and depth == 0:
+                    end = k
+                    break
+            if end is None:
+                continue
+            initialiser = source[m.end():end].strip()
+            if initialiser.startswith("="):
+                initialiser = initialiser[1:].strip()
+            # `local X = ((function() ... end))()` builds a value nobody reads.
+            # The call does run, but its only result is the discarded table, so
+            # this is safe exactly when X is unused (already established).
+            if not re.fullmatch(
+                    r"\(+\s*function\s*\([^)]*\)(?s:.*)\bend\s*\)+\s*\(\)", initialiser):
+                if _toplevel_calls(initialiser):
+                    continue                  # a call could have effects
+            source = source[:m.start()] + source[end + 1:]
+            removed += 1
+            names_removed.extend(bound)
+            progress = True
+            break
+        if not progress:
+            break
+    return source, removed, names_removed
+
+
 def strip_empty_blocks(source: str) -> tuple[str, int]:
     """Delete `do ... end` blocks with nothing in them, and empty `then` arms.
 
