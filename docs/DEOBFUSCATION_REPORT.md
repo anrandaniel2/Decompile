@@ -1,7 +1,7 @@
 # Deobfuscation report
 
 **Input:** `samples/input.luau` — 1,123,318 bytes, written as a single statement
-**Deliverable:** `out/core_readable.luau` — 154,451 bytes, 2,907 lines
+**Deliverable:** `out/core_readable.luau` — 154,463 bytes, 2,907 lines
 **String pool:** `out/string_pool_encoded.luau` — 666 entries, one per line
 **Verdict:** hand-written, unnamed protection. Not Prometheus, not Luraph, not
 MoonSec, not IronBrew.
