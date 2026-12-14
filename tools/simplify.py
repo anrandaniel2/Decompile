@@ -488,6 +488,21 @@ def split_statements(source: str) -> str:
             return m.end()
         return end
 
+    def _is_header_do(toks, idxs, pos) -> bool:
+        """True when the `do` at idxs[pos+1] is a while/for separator.
+
+        Walk back over the current statement; if the first block keyword met
+        is `while` or `for`, the `do` belongs to that header.
+        """
+        for k in range(pos, -1, -1):
+            w = toks[idxs[k]].text
+            if w in ("while", "for"):
+                return True
+            if w in ("function", "if", "do", "repeat", "end", "then", "else",
+                     "elseif", "until"):
+                return False
+        return False
+
     # Comments are lexed as tokens, and a comment can never "end a statement",
     # so testing raw adjacency loses every break that follows one:
     #     do -- note
@@ -514,12 +529,19 @@ def split_statements(source: str) -> str:
             # `name[...] = ` or `name.a = ` also starts a statement
             if tokens[after].text in ("[", "."):
                 assign = True
-        if nxt.text == "do" and t.kind == "name" and t.text != "while":
-            # `for ... do` / `while ... do`: keep the separator on its line
-            continue
-        if opens and nxt.text != "do":
-            # the keyword itself begins the next line, so cut *before* it
-            breaks.append(nxt.start)
+        if opens:
+            # The keyword begins the next line, so cut *before* it.  The one
+            # exception is `do` acting as the separator of a `while`/`for`
+            # header: there the `do` closes the header line rather than
+            # opening a new one, so the break goes after it.
+            if nxt.text == "do" and _is_header_do(tokens, code_idx, pos):
+                breaks.append(break_at(nxt.end))
+            else:
+                breaks.append(nxt.start)
+        elif nxt.text == "do":
+            # `for ... in f(x) do` / `while f(a) do`: the `do` closes the
+            # header, so the break belongs after it.
+            breaks.append(break_at(nxt.end))
         elif closes:
             breaks.append(nxt.start)
         elif assign:
@@ -547,6 +569,9 @@ def split_statements(source: str) -> str:
         Newlines that fall inside a token (a long string literal) are left
         alone, so `[[...]]` bodies keep their shape.
         """
+        # A comment block keeps its own line structure.
+        if piece.strip().startswith("--"):
+            return piece.strip()
         span = [(tk.start, tk.end) for tk in _lex(piece) if "\n" in
                 piece[tk.start:tk.end]]
         chars = list(piece)
