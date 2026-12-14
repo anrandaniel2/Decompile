@@ -462,7 +462,7 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
   end,function(entry,budget,schema)
     local roster=shard(budget)
     local window=function(channel,window,delta,frame,root,offset,profile,ledger)
-      return lease(entry,{channel,window,delta;frame;root;offset;profile,ledger;[credit[-1669413]]=(-729747-(-55799))+673956},budget,roster,witness and witness(-488448-(-488449))or schema)
+      return lease(entry,{channel,window,delta;frame;root;offset;profile,ledger;[credit[-1669413]]=(-673948)+673956},budget,roster,witness and witness(-488448-(-488449))or schema)
     end
     if channel then channel(window,schema)
     end
@@ -500,7 +500,7 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
       end
       schema=entry[budget]
     end
-  end,(-101225+826908)+-725683,function(entry,budget,schema)
+  end,(725683)+-725683,function(entry,budget,schema)
     local roster=shard(budget)
     local window=function(...)
       return lease(entry,replica(...),budget,roster,witness and witness(731040-731039)or schema)
@@ -510,12 +510,12 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
     return window
   end,function(entry)
     for budget=1,#entry,1 do
-      claim[entry[budget]]=(-518226+518227)+claim[entry[budget]]
+      claim[entry[budget]]=(1)+claim[entry[budget]]
     end
     if root then
       local budget=root(true)
       local schema=offset(budget)
-      schema[credit[(-485874-(-219433))-(591846+-858632)]],schema[credit[337]],schema[credit[(175633693629%(2141408447-(-470157)))%(664182+(-730120+11704669))]]=entry,revision,function()
+      schema[credit[345]],schema[credit[337]],schema[credit[201]]=entry,revision,function()
         return-5460185
       end
       return budget
@@ -544,11 +544,11 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
     end
     return window
   end,{},function()
-    vault=vault+(-174553-(-174554))
+    vault=vault+(1)
     claim[vault]=1
     return vault
   end,function(entry)
-    claim[entry]=claim[entry]-(-712172-(-712173))
+    claim[entry]=claim[entry]-(1)
     if claim[entry]==0 then
       claim[entry],stamp[entry]=nil,nil
     end
@@ -568,7 +568,7 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         vault=credit[-220649]
         packedRoot=dirtyProfile[vault]
         dirtyStamp=drainingRoot/packedRoot
-        vault=credit[(1097393-530789)+-566340]
+        vault=credit[264]
         packedRoot=drainingRevision[vault]
         packedProfile=credit[264]
         vault=dirtyProfile[packedProfile]
@@ -586,13 +586,13 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         packedRoot[drainingRoot]=vault
         drainingBacklog=replica()
       elseif entry<2082540 then
-        dirtyRoot,dirtyStamp=credit[161],credit[(249184-16823)-((-277202+154309649%1685571)+-413189)]
+        dirtyRoot,dirtyStamp=credit[161],credit[64]
         drainingBudget=stamp[channel[-459485]]
         packedBudget=offset[dirtyRoot]
-        drainingWitness,dirtyClaim=credit[(372109+1847192582)%14663211],credit[-245179]
+        drainingWitness,dirtyClaim=credit[105],credit[-245179]
         dirtyRoot=credit[256]
         drainingMigration=packedBudget[dirtyRoot]
-        packedBudget,alignedCredit,alignedPartition=1,0,(300332390-(-1040305))%7727505
+        packedBudget,alignedCredit,alignedPartition=1,0,(301372695)%7727505
         dirtyRoot=dirtyChannel(drainingMigration,offset,packedBudget,alignedCredit,alignedPartition,drainingRoot)
         drainingGuard,drainingMigration,alignedPartition,packedBudget,alignedCredit,lease,dirtyStack=credit[336],9035132>15661989,credit[-1055345],credit[-121081],1,credit[-695651],credit[224]
         alignedLease={[dirtyClaim]=drainingRevision,
@@ -631,7 +631,7 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
       elseif entry<2483237 then
         drainingBacklog=replica(drainingSchema)
       elseif entry<2503800 then
-        lease=credit[(60842488%667279-(-166173))-285877]
+        lease=credit[395]
         dirtyStack=offset[lease]
         drainingMigration=packedRoot
         lease=credit[-1307836]
@@ -642,7 +642,7 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         dirtyStack=drainingPartition[shard]
         dirtyMigration=credit[161]
         dirtyShard=offset[dirtyMigration]
-        dirtyMigration=credit[(557436491-(-70034))%6408119]
+        dirtyMigration=credit[172]
         drainingPartition=dirtyShard[dirtyMigration]
         drainingPayload=(161434+-1157445)-(-1640280-(689003+(289550+-1622798)))
         revision=alignedLease[drainingMigration]
@@ -657,7 +657,7 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         dirtyShard=offset[drainingPartition]
         drainingPartition=credit[172]
         revision=dirtyShard[drainingPartition]
-        drainingOffset=(17599776306%400208411-(-130105))%1670704
+        drainingOffset=(390944738)%1670704
         alignedOffset=drainingMigration+drainingOffset
         drainingPayload=alignedLease[alignedOffset]
         alignedOffset=-124178
@@ -665,7 +665,7 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         drainingCredit=3
         drainingOffset=drainingMigration+drainingCredit
         alignedOffset=alignedLease[drainingOffset]
-        drainingOffset=((606860-((-40381-650538)+197861))-832217)-267677
+        drainingOffset=(267701)-267677
         drainingPayload=alignedOffset/drainingOffset
         drainingPartition=dirtyChannel(revision,offset,dirtyShard,drainingPayload)
         revision=credit[161]
@@ -712,7 +712,7 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
       elseif entry<2545842.5 then
         drainingRoot=credit[177]
         drainingHeartbeat=offset[drainingRoot]
-        drainingRoster=partition(3586416,{channel[((172016-(335716-(-135641)))+8599)-(337176-627922)]},offset)
+        drainingRoster=partition(3586416,{channel[4]},offset)
         drainingBudget={dirtyChannel(drainingHeartbeat,offset,drainingRoster)}
         drainingRevision,drainingRoot=drainingBudget[2],drainingBudget[1]
         drainingRoster=drainingRoot
@@ -722,7 +722,7 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         drainingHeartbeat=drainingSchema
         entry=1597211
       elseif entry<2549490 then
-        drainingSchema=credit[(2816085521-151159)%11446887]
+        drainingSchema=credit[160]
         drainingRoot=drainingHeartbeat[drainingSchema]
         drainingSchema=credit[284]
         drainingSchema=drainingRoot[drainingSchema]
@@ -761,7 +761,7 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         dirtyProfile=delta[frame(window(-7234),28208573777745)]
         drainingRoster=drainingBudget[dirtyProfile]
         packedCredit=stamp[channel[1]]
-        vault=credit[(-450407+872408)-421852]
+        vault=credit[149]
         drainingBudget=packedCredit[vault]
         packedCredit=credit[-1564736]
         vault=drainingRevision[packedCredit]
@@ -771,17 +771,17 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         entry,alignedProbe=-13069506,.2
         drainingWitness=alignedProbe
       elseif entry<2628076 then
-        alignedStamp=credit[(-1013098-(-815767))-((99701-(-745553))-2115435013%8291734)]
+        alignedStamp=credit[258]
         alignedStamp=drainingHeartbeat[alignedStamp]
         alignedStamp=dirtyChannel(alignedStamp,offset,drainingHeartbeat,packedRoot)
-        entry=(134625522393%1704205658)%14821700
+        entry=(1697481069)%14821700
       elseif entry<-3468351 then
         packedProfile=nil
         drainingBacklog=replica(packedProfile)
       elseif entry<2718251 then
         drainingBacklog=replica(drainingBudget)
       elseif entry<2741226 then
-        entry=(756478-289221)+15059020
+        entry=(467257)+15059020
       elseif 2746151>entry then
         drainingSchema,entry=nil,(384898+9564213)-(-711426)
         drainingRoot=drainingSchema
@@ -803,7 +803,7 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         drainingRoot=offset[drainingRoster]
         drainingSchema=drainingRoot
         entry=7525409
-      elseif entry<(2210107293-(1018173175%14326290+-1954098))%9317492.5 then
+      elseif entry<(2211054806)%9317492.5 then
         entry=drainingRoster and 6115969 or 7016734
       elseif entry<2812832 then
         migration=credit[72]
@@ -818,14 +818,14 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         migration=stamp[channel[1]]
         drainingRoot=stamp[channel[1]]
         drainingHeartbeat=drainingRoot[drainingBudget]
-        drainingBudget=credit[(((-1084264-(-592666))+-891165)-(-894284))-(-24949+-463750)]
+        drainingBudget=credit[220]
         drainingRevision=drainingHeartbeat[drainingBudget]
         entry=drainingRevision and(-742478+1648785)+-886162 or 293811
       elseif entry<2820760 then
         drainingSchema=not drainingHeartbeat
         entry=drainingSchema and 6474174 or 14470451
       elseif entry<2836400 then
-        migration,drainingRevision,drainingHeartbeat,drainingSchema=schema[3],credit[203],schema[((-1110439-(-440133))+(656147-(-181266+758277)))-(-591171)],schema[(755162+(257071+-1091301))+79070]
+        migration,drainingRevision,drainingHeartbeat,drainingSchema=schema[3],credit[203],schema[1],schema[2]
         drainingRevision=drainingSchema[drainingRevision]
         drainingBudget=credit[395]
         drainingRevision=dirtyChannel(drainingRevision,offset,drainingSchema,migration)
@@ -844,7 +844,7 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         dirtyClaim=alignedLease[packedCredit]
         dirtyStamp,entry=dirtyClaim,dirtyClaim and 7116243 or 6561710
       elseif entry<2860295 then
-        drainingRevision=stamp[channel[(-566044-(-750957))+(-895872-(-710962))]]
+        drainingRevision=stamp[channel[3]]
         drainingRoster=dirtyChannel(drainingRevision,offset,drainingSchema,drainingRoot)
         drainingRoster=stamp[channel[4]]
         drainingBudget=stamp[channel[5]]
@@ -865,7 +865,7 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         drainingWitness=dirtyStamp
         entry=4974236
       elseif entry<3003410 then
-        packedFrame,alignedMigration,dirtyProbe,dirtyPayload,alignedDelta,alignedWindow,alignedClaim,drainingLedger,drainingStack,alignedGuard,alignedBudget,alignedRevision=10333360~=14464921,12538776>-4124534,credit[251],credit[320],credit[66],(383753339219%2218319417)%24016118>=14514004,credit[-1739322],13003719>=-3202803,12766966>=11986137,credit[((-669704+-97848)+1160827)-392943],credit[60],(3798218-(-343143))-(((((31081606148860%195481882339)%(1038857914-(-954463)))%12790360+-1630090)-(-1013168))-76395)~=-1820084
+        packedFrame,alignedMigration,dirtyProbe,dirtyPayload,alignedDelta,alignedWindow,alignedClaim,drainingLedger,drainingStack,alignedGuard,alignedBudget,alignedRevision=10333360~=14464921,12538776>-4124534,credit[251],credit[320],credit[66],(2202399495)%24016118>=14514004,credit[-1739322],13003719>=-3202803,12766966>=11986137,credit[((-669704+-97848)+1160827)-392943],credit[60],(3798218-(-343143))-(((((31081606148860%195481882339)%(1038857914-(-954463)))%12790360+-1630090)-(-1013168))-76395)~=-1820084
         packedOffset={[alignedDelta]=packedFrame;
   [alignedClaim]=drainingStack;[alignedGuard]=alignedRevision,[dirtyPayload]=drainingLedger,[alignedBudget]=alignedMigration;
   [dirtyProbe]=alignedWindow}
@@ -899,7 +899,7 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         alignedWindow={}
         stamp[alignedBudget]=alignedWindow
         alignedWindow=stamp[alignedBudget]
-        drainingStack=credit[(14416691829%163848388)%5058804]
+        drainingStack=credit[345]
         alignedDelta=stamp[alignedBudget]
         alignedWindow[drainingStack]=alignedDelta
         alignedDelta=session()
@@ -1026,7 +1026,7 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         packedBudget=dirtyRoot[alignedCredit]
         alignedCredit=credit[(738213+-1475548)+737599]
         drainingWitness=packedBudget[alignedCredit]
-        packedBudget,alignedCredit,dirtyRoot=-1764843,credit[75],credit[(533094+(178949-1028601))-(-316701)]
+        packedBudget,alignedCredit,dirtyRoot=-1764843,credit[75],credit[143]
         drainingBudget={[dirtyProfile]=packedCredit,
   [vault]=dirtyStamp,[packedRoot]=dirtyClaim;[alignedLease]=drainingMigration;[packedProfile]=drainingWitness;
   [alignedCredit]=packedBudget,[dirtyRoot]=migration}
@@ -1041,7 +1041,7 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         alignedCredit=packedBudget[drainingWitness]
         drainingRoster=dirtyChannel(drainingBudget,offset,drainingRoot,drainingRevision,dirtyRoot,alignedCredit)
         alignedCredit=stamp[channel[2]]
-        drainingRevision,drainingBudget,drainingWitness,packedBudget,drainingMigration=credit[(1751572857%9619275+-666795)-197652],credit[221],credit[44],credit[(661420-477475)+((-1435395-(-730728))-(-520827))],credit[-2076009]
+        drainingRevision,drainingBudget,drainingWitness,packedBudget,drainingMigration=credit[360],credit[221],credit[44],credit[105],credit[-2076009]
         alignedLease=offset[drainingMigration]
         drainingMigration=credit[-101934]
         packedProfile=alignedLease[drainingMigration]
@@ -1058,12 +1058,12 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         drainingRoster={[drainingBudget]=drainingWitness,
   [packedBudget]=drainingMigration,[packedRoot]=alignedLease,[vault]=packedProfile;[dirtyClaim]=drainingRoot}
         dirtyRoot=dirtyChannel(alignedCredit,offset,drainingRevision,drainingRoster)
-        drainingRevision,drainingRoster=26,credit[(37504+(343611386-(-78267)))%5825881]
+        drainingRevision,drainingRoster=26,credit[178]
         drainingRoster=drainingHeartbeat[drainingRoster]
         drainingRoster=dirtyChannel(drainingRoster,offset,drainingHeartbeat,dirtyRoot,drainingRevision)
         vault,drainingMigration,packedProfile=credit[-1169963],credit[161],delta[frame(window(-6947),9544886719451)]
         drainingRevision=stamp[channel[-2005852]]
-        packedRoot,alignedCredit=credit[(-59275+503591)+-444211],credit[360]
+        packedRoot,alignedCredit=credit[105],credit[360]
         packedBudget=offset[drainingMigration]
         drainingMigration=credit[172]
         alignedLease=packedBudget[drainingMigration]
@@ -1080,11 +1080,11 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
   [packedRoot]=drainingMigration;[drainingBudget]=packedBudget;[dirtyStamp]=alignedLease;[drainingWitness]=dirtyRoot}
         drainingRoster=dirtyChannel(drainingRevision,offset,alignedCredit,dirtyClaim)
         alignedLease=4
-        dirtyClaim=stamp[channel[(5601069492%560607116)%5501044]]
+        dirtyClaim=stamp[channel[4]]
         dirtyStamp=-606524
-        drainingWitness,drainingRevision=(2178866570-737011)%16134293,-1393252
+        drainingWitness,drainingRevision=(2178129559)%16134293,-1393252
         alignedCredit=dirtyChannel(dirtyClaim,offset,drainingRoster,drainingRevision,drainingWitness,dirtyStamp,alignedLease)
-        drainingRevision,drainingWitness=(201524160956%1515323175)%12724592,credit[(-584455+1914686687)%(989503277%21223969)]
+        drainingRevision,drainingWitness=(1501501856)%12724592,credit[297]
         alignedLease=stamp[channel[-658923]]
         dirtyStamp=dirtyChannel(alignedLease,offset,drainingRoster,drainingWitness,drainingRevision)
         drainingRevision=stamp[channel[2]]
@@ -1105,30 +1105,30 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         alignedLease={[alignedCredit]=dirtyClaim;
   [drainingBudget]=drainingMigration;[vault]=packedRoot,[dirtyProfile]=packedBudget;[packedProfile]=drainingRoster}
         drainingWitness=dirtyChannel(drainingRevision,offset,dirtyStamp,alignedLease)
-        drainingRevision,dirtyStamp=1023268<=(332952420-(-212567))%17144078,21
+        drainingRevision,dirtyStamp=1023268<=(333164987)%17144078,21
         alignedLease=credit[85]
         alignedLease=drainingHeartbeat[alignedLease]
         alignedLease=dirtyChannel(alignedLease,offset,drainingHeartbeat,drainingWitness,dirtyStamp,drainingRevision)
         drainingMigration,packedBudget,dirtyProfile,vault,alignedLease=credit[161],credit[285],credit[221],credit[-795525],credit[360]
         drainingRevision=stamp[channel[-1298434]]
         drainingBudget=offset[drainingMigration]
-        drainingMigration=credit[(-736596-(-94027+((342561+-431012)-271634)))-(-282656)]
+        drainingMigration=credit[172]
         packedRoot=drainingBudget[drainingMigration]
-        drainingBudget,alignedCredit=1,(89505-682305)+592800
+        drainingBudget,alignedCredit=1,(-592800)+592800
         drainingMigration=dirtyChannel(packedRoot,offset,drainingBudget,alignedCredit)
         packedCredit=credit[-201676]
         dirtyClaim=offset[packedCredit]
         alignedCredit=credit[244]
         packedCredit=credit[244]
         packedRoot=dirtyClaim[packedCredit]
-        packedCredit=credit[(-422817-(-54784))+368297]
+        packedCredit=credit[264]
         drainingBudget=packedRoot[packedCredit]
         packedRoot,dirtyClaim,packedCredit=-371881,credit[143],credit[-506227]
         packedProfile={[dirtyProfile]=packedBudget,
   [vault]=drainingMigration;[alignedCredit]=drainingBudget,[packedCredit]=packedRoot,[dirtyClaim]=drainingWitness}
         dirtyStamp=dirtyChannel(drainingRevision,offset,alignedLease,packedProfile)
         drainingRevision=18
-        packedProfile=stamp[channel[(22525990340%292659784)%(3425223-46095)]]
+        packedProfile=stamp[channel[4]]
         packedRoot,dirtyClaim,packedCredit=18,-386566,14
         alignedLease=dirtyChannel(packedProfile,offset,dirtyStamp,drainingRevision,dirtyClaim,packedCredit,packedRoot)
         drainingRevision=(((470923+-219869)+-1060017)+1071955)-262978
@@ -1144,7 +1144,7 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         packedProfile=244
         packedRoot=dirtyChannel(packedRoot,offset,drainingHeartbeat,drainingRevision,alignedLease,packedProfile)
         packedCredit[dirtyClaim]=packedRoot
-        dirtyClaim,packedRoot=(-60651+888533721)%10452624,credit[180]
+        dirtyClaim,packedRoot=(888473070)%10452624,credit[180]
         packedRoot=drainingHeartbeat[packedRoot]
         packedRoot=dirtyChannel(packedRoot,offset,drainingHeartbeat,drainingRevision,dirtyClaim)
         alignedCredit=credit[309]
@@ -1164,16 +1164,16 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         alignedLease=dirtyChannel(dirtyClaim,offset,drainingBudget,packedProfile)
         alignedCredit[packedCredit]=alignedLease
         packedProfile,alignedCredit=42,credit[-1721247]
-        alignedLease=stamp[channel[((603016+((3488796566-(-944515))%15369877+(-96824+-1598551)))+-507953)-(-1819097-(-997782))]]
+        alignedLease=stamp[channel[5]]
         alignedCredit=drainingHeartbeat[alignedCredit]
         drainingBudget=-492060
         alignedCredit=dirtyChannel(alignedCredit,offset,drainingHeartbeat,dirtyStamp,packedProfile,drainingBudget)
         packedProfile,drainingBudget=-11835,-301716
         packedCredit=dirtyChannel(alignedLease,offset,drainingHeartbeat,alignedCredit,drainingBudget,packedProfile)
-        drainingBudget,packedCredit,alignedCredit=credit[323],(858604+126127445)%3848062,48
+        drainingBudget,packedCredit,alignedCredit=credit[323],(126986049)%3848062,48
         drainingBudget=drainingHeartbeat[drainingBudget]
         drainingBudget=dirtyChannel(drainingBudget,offset,drainingHeartbeat,dirtyStamp,alignedCredit,packedCredit)
-        packedCredit,packedProfile=((-877418-(-116421))-(-692433))-((-404303-(-386154))-50463),credit[(408036324-705869)%5579866]
+        packedCredit,packedProfile=((-877418-(-116421))-(-692433))-((-404303-(-386154))-50463),credit[237]
         packedProfile=drainingHeartbeat[packedProfile]
         packedProfile=dirtyChannel(packedProfile,offset,drainingHeartbeat,drainingBudget,packedCredit)
         packedCredit=stamp[channel[6]]
@@ -1213,7 +1213,7 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         drainingMigration=vault[alignedPartition]
         lease,drainingGuard,dirtyStack,vault=0,-30,1,(-421629-(-125427+-602500))+(256138-562435)
         alignedPartition=dirtyChannel(drainingMigration,offset,vault,drainingGuard,dirtyStack,lease)
-        dirtyStack,lease,drainingGuard=-2048719,credit[75],credit[((485250-371011)+474579)+-588675]
+        dirtyStack,lease,drainingGuard=-2048719,credit[75],credit[143]
         alignedCredit={[dirtyClaim]=dirtyProfile,
   [packedBudget]=alignedPartition,[lease]=dirtyStack;[drainingGuard]=packedCredit}
         packedProfile=dirtyChannel(alignedLease,offset,drainingBudget,alignedCredit)
@@ -1233,7 +1233,7 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         drainingHeartbeat=drainingSchema
       elseif entry<3440487 then
         drainingRevision=stamp[channel[2]]
-        drainingRoot,dirtyProfile=entry,credit[(614241+1095970949)%5652500]
+        drainingRoot,dirtyProfile=entry,credit[190]
         drainingSchema=offset[dirtyProfile]
         migration=dirtyChannel(drainingRevision,offset,drainingSchema)
         entry,drainingRoster=migration and 9627497 or 14331425,migration
@@ -1262,8 +1262,8 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         vault=credit[252]
         drainingRoot,entry=vault,1230788
       elseif entry<3543859 then
-        drainingSchema=stamp[channel[(338577-1048154)-(-709581)]]
-        migration=credit[((307045+1246947091)-955452)%16617315]
+        drainingSchema=stamp[channel[4]]
+        migration=credit[59]
         drainingRoster=stamp[channel[1]]
         drainingRevision=drainingRoster[migration]
         drainingRoot=credit[339]
@@ -1271,11 +1271,11 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         migration=drainingRoster[drainingRoot]
         dirtyProfile=stamp[channel[6]]
         vault=stamp[channel[7]]
-        drainingBudget,drainingRoster,drainingWitness=credit[47],credit[139],credit[(344183+202228423591%3064205424)%12270743]
+        drainingBudget,drainingRoster,drainingWitness=credit[47],credit[139],credit[207]
         packedCredit=vault[drainingWitness]
         drainingRoot={[drainingRoster]=dirtyProfile,[drainingBudget]=packedCredit}
         drainingHeartbeat=dirtyChannel(drainingSchema,offset,drainingRevision,migration,drainingRoot)
-        drainingRevision=credit[(359699085%((-76020+11105921)-755554)+(-577358+-12603))-(-493200)]
+        drainingRevision=credit[179]
         migration=stamp[channel[-570843]]
         drainingRoot=migration[drainingRevision]
         entry=drainingRoot and 9991102 or(14488583-(-991276))-(-614665)
@@ -1288,15 +1288,15 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         lease=drainingPartition[dirtyShard]
         entry,dirtyRoot=1768072,lease
       elseif entry<3597690 then
-        drainingHeartbeat=stamp[channel[(1366512-913710)+(376558+-829359)]]
+        drainingHeartbeat=stamp[channel[1]]
         migration=credit[-276676]
         drainingSchema=replica(dirtyChannel(drainingHeartbeat,offset,migration))
         drainingHeartbeat,migration=nil,nil
         drainingBacklog=replica(dirtyWindow(drainingSchema))
       elseif 3610381>entry then
-        revision=credit[((899803+337393612)-(247228+-578847))%1560483]
+        revision=credit[223]
         drainingPayload=stamp[channel[11]]
-        drainingCredit=stamp[channel[(3612+1835342781)%(-50108+7420977)]]
+        drainingCredit=stamp[channel[12]]
         packedChannel=credit[90]
         drainingOffset=drainingCredit[packedChannel]
         packedChannel=1945693<=7164548
@@ -1323,7 +1323,7 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         packedProfile=dirtyChannel(dirtyClaim,offset,drainingBudget,drainingRevision)
         drainingRevision=session()
         stamp[drainingRevision]=packedProfile
-        packedProfile=stamp[channel[(374181241%(2436445057%15605289)+584948642)%6887469]]
+        packedProfile=stamp[channel[13]]
         alignedBacklog=credit[-2052850]
         dirtyClaim=stamp[drainingRevision]
         drainingCredit=offset[alignedBacklog]
@@ -1341,9 +1341,9 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         packedChannel=offset[drainingOffset]
         drainingOffset=credit[294]
         drainingPayload=packedChannel[drainingOffset]
-        revision,packedChannel=18,((220175221620%((1052449-835115)+11588640023))%(212773341028%901627302))%6553248
+        revision,packedChannel=18,(884688498)%6553248
         drainingOffset=dirtyChannel(drainingPayload,offset,packedChannel,revision)
-        alignedOffset,shard,packedChannel,drainingPayload,revision=-1922150,credit[143],1,credit[80],credit[((108507+1321924591)-462943)%14684112]
+        alignedOffset,shard,packedChannel,drainingPayload,revision=-1922150,credit[143],1,credit[80],credit[75]
         packedProfile={[alignedBacklog]=packedDelta,
   [drainingCredit]=drainingOffset;[revision]=packedChannel,[drainingPayload]=alignedOffset,[shard]=drainingRoot}
         dirtyClaim=dirtyChannel(drainingBudget,offset,drainingReplica,packedProfile)
@@ -1354,25 +1354,24 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         drainingPayload=delta[frame(window(-7066),2209327924492)]
         shard=stamp[drainingRevision]
         packedProfile=shard[drainingPayload]
-        drainingReplica=credit[(-1038616+1619936)+-581086]
-        drainingPayload=dirtyCredit(11469237,{drainingHeartbeat;channel[(((1308040-(-775576))-1039882)+-356508)+-687212];channel[15]},offset)
+        drainingReplica=credit[234]
+        drainingPayload=dirtyCredit(11469237,{drainingHeartbeat;channel[14];channel[15]},offset)
         drainingReplica=drainingBudget[drainingReplica]
         drainingReplica=dirtyChannel(drainingReplica,offset,drainingBudget,packedProfile,drainingPayload)
-        shard=credit[(4757135484%20356404)%(-184175+7230744)]
+        shard=credit[214]
         drainingPayload=stamp[drainingHeartbeat]
         drainingReplica=stamp[drainingRevision]
         drainingBudget=drainingReplica[shard]
-        shard=heartbeat((289112+(-185526-292967))+8924777,{drainingHeartbeat,
-  channel[((173870-978621)+1305522879)%11546178],channel[-1555383];channel[5],channel[-419294]},offset)
+        shard=heartbeat((289112+(-185526-292967))+8924777,{drainingHeartbeat,channel[14],channel[-1555383];channel[5],channel[-419294]},offset)
         packedProfile=credit[234]
         packedProfile=drainingPayload[packedProfile]
         packedProfile=dirtyChannel(packedProfile,offset,drainingPayload,drainingBudget,shard)
         shard=stamp[drainingHeartbeat]
         drainingPayload=stamp[drainingRevision]
-        drainingReplica,packedProfile=credit[(779568040-2904)%(((-134685+2467788902)-976202)%13736773)],credit[156]
+        drainingReplica,packedProfile=credit[336],credit[156]
         packedProfile=drainingPayload[packedProfile]
         packedProfile=dirtyChannel(packedProfile,offset,drainingPayload,drainingReplica)
-        drainingBudget=credit[(-230396+1125392)+-894762]
+        drainingBudget=credit[234]
         drainingBudget=shard[drainingBudget]
         drainingReplica=stack((939005+7218446)-(116002-255603),{drainingHeartbeat,drainingRevision},offset)
         drainingBudget=dirtyChannel(drainingBudget,offset,shard,packedProfile,drainingReplica)
@@ -1397,7 +1396,7 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         alignedCredit=drainingPartition
         entry=14013878
       elseif 3654419>entry then
-        drainingRoster=credit[(-1053246-(-742033))+311442]
+        drainingRoster=credit[229]
         drainingRoot=drainingSchema==drainingRoster
         migration=drainingRoot
         entry=-13088444
@@ -1425,7 +1424,7 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         drainingPartition=shard[dirtyMigration]
         dirtyMigration=credit[126]
         dirtyShard=drainingPartition[dirtyMigration]
-        entry,dirtyRoot=((58763750679524%263514594064)%3819047213)%14956152,dirtyShard
+        entry,dirtyRoot=(3815586832)%14956152,dirtyShard
       elseif entry<3691433 then
         drainingRoster=credit[12]
         drainingBudget=stamp[channel[4]]
@@ -1437,7 +1436,7 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
       elseif entry<-5237455.5 then
         drainingBudget=credit[184]
         drainingRoster=offset[drainingBudget]
-        drainingBudget=credit[(911140627-(((95028+-805827)-(-246757))-(-474492)))%3573058]
+        drainingBudget=credit[387]
         dirtyProfile=drainingRoster[drainingBudget]
         drainingBudget=credit[-229134]
         drainingRoot=dirtyProfile[drainingBudget]
@@ -1462,7 +1461,7 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         drainingSchema=dirtyChannel(drainingSchema,offset,drainingHeartbeat,migration)
         entry=drainingSchema and 13379331 or 14515672
       elseif entry<4008418 then
-        drainingRoot=stamp[channel[(1481001441%14800008+-2013694)+(1671466-658410)]]
+        drainingRoot=stamp[channel[3]]
         drainingBudget=stamp[channel[2]]
         drainingRoster=dirtyChannel(drainingRoot,offset,drainingBudget,drainingHeartbeat)
         migration=drainingRoster
@@ -1484,10 +1483,10 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         dirtyProfile=credit[293]
         drainingRoster=drainingSchema[dirtyProfile]
         dirtyProfile={dirtyChannel(drainingRoot,offset,drainingRoster)}
-        drainingRevision,drainingBudget,migration=dirtyProfile[(-767667+(((1303515-895019)+-1283642)+1236017))-(-406797)],dirtyProfile[(-148261-1269572222%(642494450%14823165))+230091],dirtyProfile[2]
+        drainingRevision,drainingBudget,migration=dirtyProfile[1],dirtyProfile[3],dirtyProfile[2]
         entry=-1778529
       elseif entry<4045543 then
-        drainingRoot,drainingRoster=credit[(-583595+209233)+374607],4022740~=4013831
+        drainingRoot,drainingRoster=credit[245],4022740~=4013831
         drainingRoot=drainingHeartbeat[drainingRoot]
         drainingRoot=dirtyChannel(drainingRoot,offset,drainingHeartbeat,drainingRoster)
         migration=credit[-996902]
@@ -1506,15 +1505,15 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         alignedPartition=alignedCredit
         entry=7897474
       elseif entry<4056496 then
-        drainingHeartbeat,drainingRevision=schema[(3485738204-(-778985))%(-690258+15783406)],credit[(1020816800-(-501253-((-628680+-1269598)-(-1014618))))%13426764]
+        drainingHeartbeat,drainingRevision=schema[1],credit[329]
         migration=offset[drainingRevision]
         drainingRevision=dirtyChannel(migration,offset,drainingHeartbeat)
-        migration=credit[(735174+(376665172-(318212-583190)))%2261469]
+        migration=credit[1]
         drainingSchema=drainingRevision==migration
         drainingBacklog=replica(drainingSchema)
       elseif 4058148>entry then
         entry=dirtyClaim
-        dirtyClaim,packedBudget=credit[(92951399-84514)%2653338],credit[184]
+        dirtyClaim,packedBudget=credit[55],credit[184]
         drainingMigration=offset[packedBudget]
         packedBudget=credit[-707659]
         dirtyRoot=drainingMigration[packedBudget]
@@ -1526,7 +1525,7 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         drainingMigration=alignedCredit[alignedPartition]
         alignedPartition=credit[16]
         dirtyRoot=drainingMigration[alignedPartition]
-        dirtyStack,alignedCredit,alignedPartition=credit[-1198409],entry,credit[((1005617-(-383510))-765042)-(78100+545880)]
+        dirtyStack,alignedCredit,alignedPartition=credit[-1198409],entry,credit[105]
         drainingGuard=drainingHeartbeat[dirtyStack]
         drainingMigration,entry=drainingGuard,drainingGuard and 16329798 or 9742825
       elseif entry<4094446 then
@@ -1554,11 +1553,11 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
       elseif entry<4252269 then
         drainingSchema=credit[122]
         drainingHeartbeat=offset[drainingSchema]
-        drainingRoster=stamp[channel[(24713-(-28720))+-53432]]
+        drainingRoster=stamp[channel[1]]
         drainingBudget=credit[169]
         drainingRoot=drainingRoster[drainingBudget]
         drainingBudget={dirtyChannel(drainingHeartbeat,offset,drainingRoot)}
-        drainingSchema,drainingRevision,migration=drainingBudget[((222529871321%1589582359)%9501048+-1148681)+399230],drainingBudget[3],drainingBudget[-1819198]
+        drainingSchema,drainingRevision,migration=drainingBudget[1],drainingBudget[3],drainingBudget[-1819198]
         entry=(-28883+1433070348)%((12648206-715943)-(-233648))
       elseif 4264706.5>entry then
         drainingHeartbeat,drainingRoster=schema[1],credit[-1049405]
@@ -1581,17 +1580,17 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         dirtyClaim=not alignedLease
         entry=dirtyClaim and(-1125482-(-239835))+5624628 or 2179849
       elseif entry<4356716 then
-        entry=(-378024+869218223)%16356724
+        entry=(868840199)%16356724
       elseif entry<4363940 then
         drainingBacklog=replica()
       elseif entry<4366479 then
         packedRoot=stamp[drainingHeartbeat]
-        drainingRoster,drainingBudget=8032095<-17401461,credit[((367586-205552)+-1170003)-(-1008096)]
+        drainingRoster,drainingBudget=8032095<-17401461,credit[127]
         drainingBudget=packedRoot[drainingBudget]
         drainingBudget=dirtyChannel(drainingBudget,offset,packedRoot,drainingRoster)
         entry=9524204
       elseif 4372993.5>entry then
-        dirtyProfile,drainingSchema,drainingRoot,drainingHeartbeat,drainingRoster,migration=credit[249],schema[(-179456+804315)-624857],schema[(42093609941%553973339)%2561547],schema[1],schema[(-673433-(305946+-16823))-(-962562)],schema[3]
+        dirtyProfile,drainingSchema,drainingRoot,drainingHeartbeat,drainingRoster,migration=credit[249],schema[2],schema[5],schema[1],schema[6],schema[3]
         drainingBudget=migration~=dirtyProfile
         drainingRevision=schema[4]
         dirtyProfile=session()
@@ -1626,7 +1625,7 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         dirtyProfile=credit[329]
         drainingBudget=offset[dirtyProfile]
         dirtyProfile=dirtyChannel(drainingBudget,offset,drainingSchema)
-        drainingBudget=credit[((13988575722-(-855177))%451286074)%2966109]
+        drainingBudget=credit[111]
         drainingRoot=dirtyProfile==drainingBudget
         drainingRoster=drainingRoot
         entry=325153
@@ -1641,14 +1640,14 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         drainingBacklog=replica()
       elseif entry<4658489 then
         entry=dirtyStack
-        dirtyRoot,dirtyStack=credit[-1367807],credit[(-256961-487098)+744333]
+        dirtyRoot,dirtyStack=credit[-1367807],credit[274]
         drainingGuard=stamp[channel[-1603557]]
         drainingPartition=drainingGuard[dirtyRoot]
         dirtyRoot,claim=credit[315],credit[184]
         drainingShard=offset[claim]
         claim=credit[-316481]
         packedRoster=drainingShard[claim]
-        claim=credit[(472499926997%2350816805)%12495005]
+        claim=credit[62]
         drainingGuard=packedRoster[claim]
         packedRoster,claim,drainingShard=1,credit[80],credit[143]
         alignedProfile={[packedProfile]=drainingOffset,
@@ -1664,13 +1663,13 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         drainingRoot=credit[96]
         dirtyProfile[drainingRoot]=alignedLease
         dirtyProfile,drainingRoot,alignedLease=nil,nil,nil
-        entry=(987475492607%5337746666)%25074755
+        entry=(5330106063)%25074755
       elseif 4690715>entry then
         drainingRoster=credit[292]
         drainingRoot=drainingBudget[drainingRoster]
         packedCredit=stamp[channel[5]]
-        drainingRoster,dirtyStamp=credit[(1160545382-969086)%11595762],credit[-194150]
-        drainingWitness=stamp[channel[(((2808269000065-(-753695-(-18799)))%34247342929)%303101352)%1396147]]
+        drainingRoster,dirtyStamp=credit[96],credit[-194150]
+        drainingWitness=stamp[channel[6]]
         packedProfile=drainingBudget[dirtyStamp]
         vault=dirtyChannel(packedCredit,offset,drainingWitness,packedProfile)
         packedCredit=.78
@@ -1691,7 +1690,7 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         dirtyStamp=dirtyChannel(vault,offset,drainingBudget,packedRoot)
         packedCredit={[drainingWitness]=dirtyStamp}
         drainingRoster=dirtyChannel(packedProfile,offset,drainingRoot,migration,packedCredit)
-        drainingRoster=credit[(51254217972%461884530)%3819826]
+        drainingRoster=credit[30]
         drainingRoot=offset[drainingRoster]
         drainingRoster=credit[-820350]
         packedCredit=drainingRoot[drainingRoster]
@@ -1703,16 +1702,16 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         drainingWitness=dirtyProfile
         entry=-3751302
       elseif entry<4723438 then
-        drainingRoot=credit[(1129092-(1223272-598813))-504409]
+        drainingRoot=credit[224]
         drainingRoster=drainingHeartbeat~=drainingRoot
         migration=drainingRoster
-        entry=(12285243-869887)-888371
+        entry=(11415356)-888371
       elseif entry<4728957 then
         packedBudget=credit[103]
         alignedLease=packedProfile[packedBudget]
         packedCredit=dirtyStamp
         dirtyClaim=dirtyChannel(drainingRoster,offset,alignedLease)
-        entry=(-292683+386854958)%15602606
+        entry=(386562275)%15602606
       elseif entry<4731500 then
         entry=drainingRoot and 4438524 or-12986293
       elseif entry<4735331.5 then
@@ -1732,7 +1731,7 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         alignedLease=dirtyChannel(dirtyClaim,offset,packedCredit,packedBudget,packedProfile)
         entry=2179849
       elseif entry<4750330 then
-        drainingHeartbeat,drainingRoster,drainingSchema,migration=schema[1],credit[153],schema[2],schema[((-743258-278950)+(-979746+2138384))-136427]
+        drainingHeartbeat,drainingRoster,drainingSchema,migration=schema[1],credit[153],schema[2],schema[3]
         drainingRoot=offset[drainingRoster]
         drainingRoster=credit[256]
         drainingRevision=drainingRoot[drainingRoster]
@@ -1747,7 +1746,7 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         entry=(-332818+-79934)+8025142
       elseif entry<6135841 then
         entry=12900990
-      elseif entry<(258848+(-502754+7422238.5))-1017057 then
+      elseif entry<(7178332)-1017057 then
         entry=drainingWitness
         entry=drainingBudget and 8381449 or(-1549422-(-824416))+4058647
       elseif entry<6200107 then
@@ -1764,7 +1763,7 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         dirtyStamp=credit[161]
         packedRoster=offset[dirtyStamp]
         alignedSchema=credit[34]
-        dirtyStamp=credit[(-1157359-(-435771+-270927))+450833]
+        dirtyStamp=credit[172]
         packedProfile=packedRoster[dirtyStamp]
         packedRoster,dirtyStack=0.5,0.5
         dirtyStamp=dirtyChannel(packedProfile,offset,packedRoster,dirtyStack)
@@ -1783,23 +1782,23 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         alignedChannel=alignedSchema[dirtyStack]
         packedRoster=credit[-1401576]
         dirtyStamp=offset[packedRoster]
-        packedRoster=credit[(-370894+1051797)-680670]
+        packedRoster=credit[233]
         alignedSchema=dirtyStamp[packedRoster]
         packedRoster=credit[77]
         dirtyStack=alignedSchema[packedRoster]
         shard=dirtyChannel(drainingPartition,offset,alignedProfile,alignedChannel,dirtyStack)
-        drainingPartition,packedRoster=credit[(755682-748281)-7024],-7
+        drainingPartition,packedRoster=credit[377],-7
         dirtyStack=stamp[channel[15]]
         alignedProfile={[drainingPartition]=packedRoster}
         alignedChannel=dirtyChannel(dirtyStack,offset,alignedPartition,shard,alignedProfile)
-        drainingPartition,packedRoster=credit[(-393785+(1058744003-(-595593+1568712))%6107116)-845945],1
+        drainingPartition,packedRoster=credit[86],1
         dirtyStack={[drainingPartition]=packedRoster}
-        alignedProfile=stamp[channel[(69317300763%3014112949)%13304495]]
+        alignedProfile=stamp[channel[15]]
         alignedChannel=dirtyChannel(alignedProfile,offset,drainingReplica,shard,dirtyStack)
         packedRoster=credit[148]
         dirtyStack=stamp[channel[15]]
         drainingPartition=offset[packedRoster]
-        packedRoster=credit[(-652646+8658149477%111188542)%4570421]
+        packedRoster=credit[256]
         alignedProfile=drainingPartition[packedRoster]
         drainingPartition,dirtyShard=.45,credit[-41332]
         packedProfile=offset[dirtyShard]
@@ -1813,9 +1812,9 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         dirtyStamp=packedProfile[drainingOffset]
         drainingOffset=credit[77]
         dirtyShard=dirtyStamp[drainingOffset]
-        drainingOffset,packedProfile,dirtyStamp=(285949+7301417)%7587366,.28,8940863>=(-324958+-287820)+16324969
+        drainingOffset,packedProfile,dirtyStamp=(7587366)%7587366,.28,8940863>=(-324958+-287820)+16324969
         packedRoster=dirtyChannel(alignedProfile,offset,drainingPartition,alignedSchema,dirtyShard,drainingOffset,dirtyStamp,packedProfile)
-        dirtyStamp,drainingOffset=credit[(474846+-1357165)-(-882405)],(1857325866-659297)%8676012
+        dirtyStamp,drainingOffset=credit[(474846+-1357165)-(-882405)],(1856666569)%8676012
         packedProfile={[dirtyStamp]=drainingOffset}
         alignedChannel=dirtyChannel(dirtyStack,offset,packedChannel,packedRoster,packedProfile)
         drainingBacklog=replica()
@@ -1866,7 +1865,7 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         drainingBudget=credit[224]
         drainingRoot=drainingSchema~=drainingBudget
         drainingRoster=drainingRoot
-        entry=(28097+12985509)-309617
+        entry=(13013606)-309617
       elseif entry<6418560 then
         drainingRevision=stamp[channel[1]]
         migration=credit[303]
@@ -1889,7 +1888,7 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         dirtyRoot=drainingPartition
         entry=3971410
       elseif 6497527.5>entry then
-        migration,drainingSchema,packedCredit,drainingBudget=schema[3],schema[((27739347203-(-983960))%155932461)%8252092],credit[221],credit[360]
+        migration,drainingSchema,packedCredit,drainingBudget=schema[3],schema[2],credit[221],credit[360]
         drainingRoot=stamp[channel[-452979]]
         drainingWitness,drainingRevision,drainingHeartbeat=delta[frame(window(-7165),28790007336059)],schema[-1758904],schema[-1122411]
         vault=drainingWitness..drainingRevision
@@ -1897,7 +1896,7 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         dirtyStamp=offset[packedRoot]
         packedRoot=credit[256]
         packedProfile=dirtyStamp[packedRoot]
-        alignedLease,dirtyClaim,dirtyStamp=-74122,0,(116836190890%1270039393)%13016558
+        alignedLease,dirtyClaim,dirtyStamp=-74122,0,(1262606127)%13016558
         packedRoot=dirtyChannel(packedProfile,offset,dirtyStamp,dirtyClaim,alignedLease,migration)
         dirtyClaim,packedProfile,alignedLease,dirtyStamp=1,credit[-1676885],credit[75],credit[-184852]
         dirtyProfile={[packedCredit]=vault,
@@ -1906,11 +1905,11 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         drainingRoot=credit[-1665110]
         dirtyProfile=stamp[channel[1]]
         dirtyStamp=credit[-1670047]
-        drainingWitness=credit[(-800656+1291832)+-491015]
+        drainingWitness=credit[161]
         dirtyClaim=offset[drainingWitness]
         drainingWitness=credit[172]
         alignedLease=dirtyClaim[drainingWitness]
-        packedRoot,dirtyClaim=(808835669-(-654132))%((-569902+337396819393%3095422502)%(20583645-(-651218))),(852660-(-129801))+-982460
+        packedRoot,dirtyClaim=(808835669-(-654132))%((-569902+337396819393%3095422502)%(20583645-(-651218))),(982461)+-982460
         drainingWitness=dirtyChannel(alignedLease,offset,dirtyClaim,packedRoot)
         dirtyClaim,packedRoot,alignedLease=-868307,credit[75],credit[143]
         packedProfile={[dirtyStamp]=drainingWitness,[packedRoot]=dirtyClaim;[alignedLease]=drainingRoster}
@@ -1921,7 +1920,7 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         packedProfile=drainingRoot[dirtyProfile]
         alignedLease=credit[-1570595]
         drainingRoot=drainingHeartbeat[alignedLease]
-        dirtyClaim,packedRoot=credit[(-856955+169007)+688051],delta[frame(window(-7039),20072086610752)]
+        dirtyClaim,packedRoot=credit[103],delta[frame(window(-7039),20072086610752)]
         alignedLease={[packedRoot]=drainingRoster;[dirtyClaim]=drainingBudget}
         dirtyProfile=dirtyChannel(packedProfile,offset,drainingRoot,alignedLease)
         drainingBacklog=replica(drainingBudget)
@@ -1929,12 +1928,12 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         alignedCredit,packedProfile=dirtyProfile(drainingWitness,alignedCredit)
         entry=alignedCredit and 7463915 or 11473320
       elseif entry<6518470 then
-        packedCredit=credit[(-79741+66039)+13736]
+        packedCredit=credit[34]
         packedRoot=drainingRoot[packedCredit]
         drainingRoster,drainingBudget=credit[34],drainingRoot
         packedProfile=credit[161]
         dirtyStamp=offset[packedProfile]
-        packedProfile=credit[(((-18519+171463)-431999)+-667420)+(-928439+1875208)]
+        packedProfile=credit[294]
         packedCredit=dirtyStamp[packedProfile]
         dirtyStamp,migration=0,-1232192
         packedProfile=dirtyChannel(packedCredit,offset,dirtyStamp,migration)
@@ -2002,7 +2001,7 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         drainingMigration=credit[-750070]
         packedRoot=dirtyClaim or drainingMigration
         drainingRoster=packedRoot
-        entry=(348885+(-855131+389211490%(14146315-(-379626))))-119467
+        entry=(11030778)-119467
       elseif entry<6906553.5 then
         dirtyStamp=migration[vault]
         packedProfile=dirtyStamp
@@ -2021,13 +2020,13 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         drainingHeartbeat=credit[147]
         drainingSchema[drainingHeartbeat]=drainingRevision
         drainingRoster,drainingHeartbeat=-13437111<14027150,credit[-1708566]
-        drainingRevision=stamp[channel[(-1288171-(-874753))+413420]]
+        drainingRevision=stamp[channel[2]]
         drainingSchema=stamp[channel[5]]
-        migration=stamp[channel[((-847419-(-187210))+651086)-((843242-258585)-(-166570-((-1227251-(-604896))+-138001)))]]
+        migration=stamp[channel[6]]
         drainingHeartbeat=drainingRevision[drainingHeartbeat]
         drainingHeartbeat=dirtyChannel(drainingHeartbeat,offset,drainingRevision,drainingSchema,migration,drainingRoster)
         drainingRoster=stamp[channel[7]]
-        drainingRevision=stamp[channel[(210589794423%2216870124)%(-427154+11178387)]]
+        drainingRevision=stamp[channel[2]]
         drainingHeartbeat=credit[352]
         drainingSchema=drainingRevision[drainingHeartbeat]
         drainingRevision=stamp[channel[8]]
@@ -2055,7 +2054,7 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         entry=11145295
       elseif(417763+2251165276)%17955668.5>entry then
         dirtyClaim={dirtyChannel(migration,offset,dirtyStamp)}
-        drainingRoster,packedProfile,dirtyProfile=dirtyClaim[-1594779],dirtyClaim[2],dirtyClaim[(141764247091%627291051)%(1242840791%6228488)]
+        drainingRoster,packedProfile,dirtyProfile=dirtyClaim[-1594779],dirtyClaim[2],dirtyClaim[1]
         entry=16536379
       elseif entry<8157657 then
         entry=13640541
@@ -2063,7 +2062,7 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         drainingWitness,alignedOffset=credit[290],credit[-201509]
         drainingPayload=stamp[channel[5]]
         packedBudget,alignedCredit=credit[93],credit[377]
-        dirtyStack=stamp[channel[(-93475-(-14478))-(-79005)]]
+        dirtyStack=stamp[channel[8]]
         dirtyClaim=drainingHeartbeat[drainingWitness]
         dirtyRoot=8
         drainingMigration=dirtyChannel(dirtyStack,offset,dirtyClaim)
@@ -2088,7 +2087,7 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         drainingRoster=drainingHeartbeat[drainingRoster]
         alignedPartition=delta[frame(window(-6984),32283456756284)]
         drainingRoster=dirtyChannel(drainingRoster,offset,drainingHeartbeat,drainingWitness,packedBudget,alignedPartition,dirtyProfile,vault)
-        vault,dirtyProfile,packedProfile=drainingRoster,credit[29],credit[(267108+(-795357-(-208199+639123)))-(-959482)]
+        vault,dirtyProfile,packedProfile=drainingRoster,credit[29],credit[309]
         packedBudget=offset[packedProfile]
         packedProfile=credit[-510762]
         alignedPartition=packedBudget[packedProfile]
@@ -2097,12 +2096,12 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         vault[dirtyProfile]=packedProfile
         packedBudget,packedProfile,dirtyProfile=credit[-908477],drainingRoster,credit[34]
         drainingBudget=offset[packedBudget]
-        packedBudget=credit[(-281415+1556998732)%(4166374341%22113702)]
+        packedBudget=credit[172]
         vault=drainingBudget[packedBudget]
         drainingBudget,alignedPartition=-1485941.5,0
         packedBudget=dirtyChannel(vault,offset,drainingBudget,alignedPartition)
         packedProfile[dirtyProfile]=packedBudget
-        packedBudget,drainingBudget,dirtyProfile=drainingRoster,credit[(((-963492+2181253)-(-53542+-187722))-(1529527-821552))+-750889],credit[-1107193]
+        packedBudget,drainingBudget,dirtyProfile=drainingRoster,credit[161],credit[-1107193]
         alignedPartition=offset[drainingBudget]
         drainingBudget=credit[294]
         packedProfile=alignedPartition[drainingBudget]
@@ -2113,7 +2112,7 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         drainingBudget[dirtyProfile]=packedBudget
         entry=-11113934
       elseif 8404825.5>entry then
-        drainingSchema,drainingRevision=credit[(157289762105%1333056568)%14216596],delta[frame(window(-6774),34122652903325)]
+        drainingSchema,drainingRevision=credit[221],delta[frame(window(-6774),34122652903325)]
         drainingHeartbeat=stamp[channel[1]]
         migration=stamp[channel[2]]
         drainingRoot=(156156021%10397178+5843215088)%(1066555775%(-749530+39347258))>12159689
@@ -2124,7 +2123,7 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
       elseif entry<8417710 then
         entry=5973548
       elseif entry<8422535 then
-        migration,drainingRoot=credit[-1393324],credit[(-387717-(-939938))+(485869+-1038081)]
+        migration,drainingRoot=credit[-1393324],credit[9]
         drainingRoot=drainingHeartbeat[drainingRoot]
         drainingRoot=dirtyChannel(drainingRoot,offset,drainingHeartbeat,drainingRevision,migration)
         drainingBacklog=replica()
@@ -2152,7 +2151,7 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         drainingBacklog=replica(drainingSchema)
       elseif entry<8620317 then
         drainingRoster=dirtyBudget(5900674,{packedRoot},offset)
-        dirtyProfile=credit[((-344542-(-818594))-(-399203+-33247))-906380]
+        dirtyProfile=credit[122]
         packedProfile=offset[dirtyProfile]
         alignedLease=stamp[drainingHeartbeat]
         dirtyClaim=credit[-1431885]
@@ -2164,7 +2163,7 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         dirtyClaim,dirtyProfile=.62,.92
         drainingRoot=stamp[channel[9]]
         alignedPartition=dirtyChannel(drainingRoot,offset,drainingRevision,dirtyClaim,dirtyProfile)
-        dirtyProfile=stamp[channel[(2629273783%30674913)%7302056]]
+        dirtyProfile=stamp[channel[10]]
         alignedPartition=stamp[channel[6]]
         drainingPartition=credit[-1118307]
         shard=offset[drainingPartition]
@@ -2204,8 +2203,8 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         drainingRoster=offset[drainingBudget]
         drainingRoot=dirtyChannel(drainingRevision,offset,drainingRoster)
         drainingSchema,entry=drainingRoot,drainingRoot and 15915216 or 3957571
-      elseif entry<(4963324509-(-759532))%24637328 then
-        drainingRoster=credit[((-259560-1023380)-(-285926))-(-997281)]
+      elseif entry<(4964084041)%24637328 then
+        drainingRoster=credit[267]
         drainingHeartbeat=stamp[channel[1]]
         migration=stamp[channel[2]]
         drainingRoot=stamp[channel[-2012371]]
@@ -2217,17 +2216,17 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
       elseif entry<9555677 then
         entry,alignedClaim=9234640,vault
       elseif entry<9588141 then
-        drainingSchema=stamp[channel[(-3622+42123153)%8423906]]
+        drainingSchema=stamp[channel[1]]
         drainingRevision=credit[164]
         migration=drainingSchema[drainingRevision]
-        drainingRevision=credit[((2418034764785%(1570480538934%11808221354))%203385921)%(1994899-960951)-1029087]
+        drainingRevision=credit[5]
         drainingHeartbeat=migration[drainingRevision]
         drainingSchema=stamp[channel[-1582858]]
         drainingRoot=credit[-719314]
         migration=drainingSchema[drainingRoot]
         drainingRevision=dirtyChannel(drainingHeartbeat,offset,migration)
         entry=1280852
-      elseif entry<(9478067.5-(-364671))-252022 then
+      elseif entry<(9842738)-252022 then
         migration,drainingHeartbeat=credit[-474108],schema[1]
         drainingSchema=offset[migration]
         drainingRoster=stamp[channel[1]]
@@ -2235,7 +2234,7 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         drainingRevision,migration,drainingRoot=drainingBudget[2],drainingBudget[1],drainingBudget[3]
         entry=7171031
       elseif entry<9592697 then
-        drainingSchema,drainingRoster=credit[(8563124328%73327123)%11435575],credit[25]
+        drainingSchema,drainingRoster=credit[185],credit[25]
         drainingRoster=drainingHeartbeat[drainingRoster]
         drainingRevision=replica(dirtyChannel(drainingRoster,offset,drainingHeartbeat,drainingSchema))
         drainingBacklog=replica(dirtyWindow(drainingRevision))
@@ -2258,7 +2257,7 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         dirtyStamp=credit[124]
         packedProfile=drainingSchema[dirtyStamp]
         drainingWitness=packedProfile
-        entry=(366145+7123702)-34757
+        entry=(7489847)-34757
       elseif entry<9753580 then
         migration=credit[-2056550]
         drainingRevision=drainingHeartbeat[migration]
@@ -2282,13 +2281,13 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         vault=stamp[channel[4]]
         drainingWitness,drainingMigration=credit[139],credit[370]
         packedBudget=vault[drainingMigration]
-        vault,drainingMigration=.86,credit[(1144844363-42350)%(741111+6692668)]
+        vault,drainingMigration=.86,credit[47]
         dirtyRoot={[drainingWitness]=packedBudget;[drainingMigration]=vault}
         packedCredit=dirtyChannel(alignedLease,offset,dirtyClaim,packedRoot,dirtyRoot)
         entry=171585
       elseif entry<9784531 then
         migration=stamp[channel[-1284331]]
-        drainingRoster=credit[(357421138-254888)%7143319]
+        drainingRoster=credit[300]
         drainingRoot=stamp[channel[2]]
         dirtyProfile=stamp[channel[3]]
         drainingBudget=dirtyProfile[drainingRoster]
@@ -2318,7 +2317,7 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         entry=7276930
       elseif entry<9848103 then
         drainingOffset,drainingGuard=credit[-1208875],delta[frame(window(-6883),24047087588184)]
-        packedProfile=stamp[channel[(3770394844%17532487+-167399)-742730]]
+        packedProfile=stamp[channel[10]]
         dirtyShard=packedProfile[drainingOffset]
         dirtyStamp=delta[frame(window(-6941),10593092043849)]
         drainingPartition=dirtyStamp..dirtyShard
@@ -2403,30 +2402,30 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         drainingMigration=dirtyChannel(migration,offset,packedProfile)
         entry,packedBudget=drainingMigration and 3047881 or-3125861,drainingMigration
       elseif entry<10191727 then
-        alignedPartition,drainingMigration,dirtyClaim,dirtyStack=delta[frame(window(-6994),21952836655067)],credit[(557855+-1119463)+561829],credit[(((325972131429-(106184-(257259+-989873)))%1975594548)%((939737+-776827)+14447749)-300470)+-1047163],credit[(-441633+-467232)-(566922+-1476147)]
+        alignedPartition,drainingMigration,dirtyClaim,dirtyStack=delta[frame(window(-6994),21952836655067)],credit[(557855+-1119463)+561829],credit[161],credit[(-441633+-467232)-(566922+-1476147)]
         alignedLease=stamp[channel[5]]
         dirtyRoot=offset[dirtyClaim]
-        alignedCredit=credit[((458475-814561)+393946)+-37826]
+        alignedCredit=credit[34]
         dirtyClaim=credit[-385858]
         drainingWitness=dirtyRoot[dirtyClaim]
         drainingPartition=stamp[lease]
         dirtyRoot=-902078
         dirtyClaim=dirtyChannel(drainingWitness,offset,dirtyRoot,drainingPartition)
-        shard,drainingPartition=credit[161],credit[(-1833051-(-929823))-(-903333)]
+        shard,drainingPartition=credit[161],credit[105]
         drainingWitness=offset[shard]
         shard=credit[256]
         dirtyRoot=drainingWitness[shard]
-        dirtyMigration,dirtyShard=(469130244%4458997+-691006)-244552,0
+        dirtyMigration,dirtyShard=(244553)-244552,0
         drainingPayload=stamp[lease]
         revision=-drainingPayload
         drainingWitness=1
         shard=dirtyChannel(dirtyRoot,offset,drainingWitness,dirtyShard,dirtyMigration,revision)
-        dirtyMigration,dirtyShard,drainingWitness,revision=credit[(-401627-(-318806))+83083],0,credit[143],credit[-603196]
+        dirtyMigration,dirtyShard,drainingWitness,revision=credit[262],0,credit[143],credit[-603196]
         packedBudget={[drainingMigration]=alignedPartition,
   [alignedCredit]=dirtyClaim;[drainingPartition]=shard,[revision]=packedCredit;[dirtyMigration]=dirtyShard,
   [drainingWitness]=packedRoot}
         drainingGuard=dirtyChannel(alignedLease,offset,dirtyStack,packedBudget)
-        packedBudget=stamp[channel[(495520013-(993957-180779))%3776388]]
+        packedBudget=stamp[channel[7]]
         dirtyMigration=credit[358]
         drainingWitness=offset[dirtyMigration]
         dirtyMigration=credit[256]
@@ -2454,7 +2453,7 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         drainingRoot=drainingRevision..drainingBudget
         drainingSchema=migration..drainingRoot
         drainingBacklog=replica(drainingSchema)
-      elseif entry<(-490131-(225264+(-550445+492936)))+10880724.5 then
+      elseif entry<(-657886)+10880724.5 then
         migration=stamp[channel[2]]
         drainingRevision=credit[303]
         drainingSchema=migration[drainingRevision]
@@ -2488,10 +2487,10 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         drainingRoster=nil
         drainingBacklog=replica(drainingRoster)
       elseif entry<10274136 then
-        packedCredit=credit[(-379095+33452822)%8268348]
+        packedCredit=credit[335]
         drainingRevision=drainingRoot..packedCredit
         drainingBacklog=replica(drainingRevision)
-      elseif entry<(-296631+1013278)+9571983 then
+      elseif entry<(716647)+9571983 then
         drainingGuard=stamp[channel[8]]
         alignedLease,lease=credit[-623531],credit[-2036085]
         drainingBudget=drainingGuard[lease]
@@ -2501,27 +2500,27 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         alignedCredit=dirtyChannel(alignedCredit,offset,drainingHeartbeat,packedProfile,alignedLease,drainingBudget,lease,drainingGuard)
         drainingGuard,dirtyStack=alignedCredit,credit[309]
         alignedLease=offset[dirtyStack]
-        lease=credit[(-857434+517555575)%4036704]
-        dirtyStack=credit[(815168+1376579015)%(700152+14436045)]
+        lease=credit[29]
+        dirtyStack=credit[256]
         drainingBudget=alignedLease[dirtyStack]
-        alignedLease,packedBudget=-81275,(-823482+738380643.5)%6661383.5
+        alignedLease,packedBudget=-81275,(737557161)%6661383.5
         dirtyStack=dirtyChannel(drainingBudget,offset,alignedLease,packedBudget)
         drainingGuard[lease]=dirtyStack
         lease,dirtyStack,alignedLease=credit[-77568],alignedCredit,credit[161]
         packedBudget=offset[alignedLease]
-        alignedLease=credit[(-870302+1607567)+-737009]
+        alignedLease=credit[256]
         drainingGuard=packedBudget[alignedLease]
         packedBudget,alignedPartition,drainingBudget,dirtyClaim=-53923,0.5,-318620,0
         alignedLease=dirtyChannel(drainingGuard,offset,packedBudget,drainingBudget,alignedPartition,dirtyClaim)
         dirtyStack[lease]=alignedLease
         lease,alignedPartition,alignedLease=credit[-1018191],credit[-1882909],alignedCredit
         dirtyClaim=offset[alignedPartition]
-        alignedPartition=credit[((-1042850+376437)+-308991)+975698]
+        alignedPartition=credit[294]
         dirtyStack=dirtyClaim[alignedPartition]
         drainingBudget,dirtyClaim=26,94
         alignedPartition=dirtyChannel(dirtyStack,offset,dirtyClaim,drainingBudget)
         alignedLease[lease]=alignedPartition
-        alignedPartition,lease,alignedLease=drainingHeartbeat,credit[(-751661+710397)+(112804+((-549645+(-907589-(-757488)))-(-872075+((236342268414-751316)%2294726633)%13174318)))],alignedCredit
+        alignedPartition,lease,alignedLease=drainingHeartbeat,credit[351],alignedCredit
         alignedPartition[lease]=alignedLease
         entry=-5380611
       elseif entry<10293700 then
@@ -2541,8 +2540,8 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
       elseif 12828220>entry then
         drainingBacklog=replica(drainingHeartbeat)
       elseif entry<12892106 then
-        migration=stamp[channel[(2933501186%16292375+-1687783)+814098]]
-        drainingHeartbeat,drainingRevision=schema[(261080+2626258961)%12331080],credit[272]
+        migration=stamp[channel[1]]
+        drainingHeartbeat,drainingRevision=schema[1],credit[272]
         drainingSchema=migration[drainingRevision]
         entry=drainingSchema and 1057862 or 5723083
       elseif entry<13039941 then
@@ -2551,7 +2550,7 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         dirtyMigration=credit[-1305777]
         drainingPartition=offset[dirtyMigration]
         alignedCredit=drainingPartition
-        entry=(1851935663-(-522115-(-41252)))%8737829
+        entry=(1852416526)%8737829
       elseif entry<13052284 then
         drainingWitness,packedCredit,dirtyStamp,packedProfile=drainingRoster,vault,drainingRoot,credit[143]
         dirtyStamp[packedProfile]=drainingWitness
@@ -2562,7 +2561,7 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         migration=dirtyChannel(drainingSchema,offset,drainingHeartbeat)
         entry=migration and 603940 or-12362199
       elseif entry<14645691 then
-        vault=stamp[channel[(350328776-117061)%11297152]]
+        vault=stamp[channel[3]]
         drainingBudget=credit[-873161]
         drainingRevision={[drainingRoot]=drainingRoster,[drainingBudget]=vault}
         drainingSchema=dirtyChannel(drainingHeartbeat,offset,migration,drainingRevision)
@@ -2570,12 +2569,12 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
       elseif entry<14752500 then
         packedBudget=credit[184]
         alignedLease=offset[packedBudget]
-        packedBudget=credit[(-539402+(760872+-1249519))-(-340157+-687918)]
+        packedBudget=credit[26]
         packedProfile=alignedLease[packedBudget]
         packedBudget=credit[271]
         dirtyClaim=packedProfile[packedBudget]
         drainingMigration,entry=dirtyClaim,7476595
-      elseif entry<((76701-856173245%5782842)+757066)+14233373 then
+      elseif entry<(521138)+14233373 then
         drainingRevision=credit[-462764]
         drainingRoster=offset[drainingRevision]
         vault=stamp[channel[6]]
@@ -2602,18 +2601,18 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         dirtyProfile=credit[360]
         vault,drainingWitness,dirtyClaim,packedProfile=credit[-468323],credit[219],credit[309],credit[-676827]
         packedRoot=offset[dirtyClaim]
-        dirtyClaim=credit[(61841-(-735977))-797562]
+        dirtyClaim=credit[256]
         dirtyStamp=packedRoot[dirtyClaim]
-        alignedLease,packedRoot=(1607552-771031)+-836520.5,0.5
+        alignedLease,packedRoot=(836521)+-836520.5,0.5
         dirtyClaim=dirtyChannel(dirtyStamp,offset,packedRoot,alignedLease)
         drainingMigration=credit[-1798677]
         dirtyStamp=offset[drainingMigration]
         alignedLease=credit[34]
         drainingMigration=credit[(176845+-384074)+207401]
         packedRoot=dirtyStamp[drainingMigration]
-        packedBudget,dirtyStamp=(-1007407+617743150%3247892)+363737.5,0.5
+        packedBudget,dirtyStamp=(-363737)+363737.5,0.5
         drainingMigration=dirtyChannel(packedRoot,offset,dirtyStamp,packedBudget)
-        packedBudget,dirtyRoot=credit[105],credit[(-42232-481334)+523727]
+        packedBudget,dirtyRoot=credit[105],credit[161]
         packedRoot=offset[dirtyRoot]
         dirtyRoot=credit[294]
         dirtyStamp=packedRoot[dirtyRoot]
@@ -2622,12 +2621,12 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         alignedPartition=18
         packedRoot=alignedCredit+alignedPartition
         dirtyRoot=dirtyChannel(dirtyStamp,offset,drainingSchema,packedRoot)
-        alignedCredit,dirtyStamp,packedRoot=credit[143],(-168242-(-387212))-218969,credit[-1756037]
+        alignedCredit,dirtyStamp,packedRoot=credit[143],(218970)-218969,credit[-1756037]
         packedCredit={[vault]=drainingWitness,
   [packedProfile]=dirtyClaim;[alignedLease]=drainingMigration,[packedBudget]=dirtyRoot;[packedRoot]=dirtyStamp;
   [alignedCredit]=migration}
         drainingBudget=dirtyChannel(drainingRoster,offset,dirtyProfile,packedCredit)
-        dirtyRoot,alignedCredit=credit[(-843347+180979)-(-662552)],12
+        dirtyRoot,alignedCredit=credit[184],12
         packedCredit=stamp[channel[-1444447]]
         drainingRoster=credit[297]
         packedBudget=offset[dirtyRoot]
@@ -2648,7 +2647,7 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
   [dirtyStamp]=drainingMigration,[packedBudget]=alignedLease;[packedProfile]=drainingBudget}
         alignedCredit=dirtyChannel(packedRoot,offset,drainingRoster,dirtyProfile)
         drainingRoster=26
-        dirtyProfile=credit[(193676-666856)+473358]
+        dirtyProfile=credit[178]
         dirtyProfile=drainingHeartbeat[dirtyProfile]
         dirtyProfile=dirtyChannel(dirtyProfile,offset,drainingHeartbeat,alignedCredit,drainingRoster)
         packedRoot=credit[360]
@@ -2658,7 +2657,7 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         alignedLease,dirtyStamp=delta[frame(window(-6940),34959940538995)],credit[-454416]
         dirtyRoot=credit[-1542548]
         drainingMigration=packedCredit[dirtyRoot]
-        packedCredit,dirtyClaim=-1817203,(2477816329%14834185+-214368)-293061
+        packedCredit,dirtyClaim=-1817203,(293066)-293061
         dirtyRoot=dirtyChannel(drainingMigration,offset,packedCredit,dirtyClaim)
         dirtyClaim,vault=credit[105],credit[161]
         drainingMigration=offset[vault]
@@ -2675,14 +2674,14 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         packedRoot=(2893608713%66054839)%(2414450-442205)
         packedProfile=dirtyChannel(packedProfile,offset,drainingHeartbeat,dirtyProfile,packedRoot,drainingRoster)
         dirtyRoot,dirtyClaim=credit[-838063],credit[105]
-        drainingRoster=stamp[channel[(971035+2249565977)%13238453]]
+        drainingRoster=stamp[channel[2]]
         dirtyStamp=offset[dirtyRoot]
-        packedProfile=credit[(720632912-284567)%16007733]
+        packedProfile=credit[360]
         dirtyRoot=credit[172]
         vault=dirtyStamp[dirtyRoot]
         dirtyStamp,packedBudget=-1406355,1
         dirtyRoot=dirtyChannel(vault,offset,dirtyStamp,packedBudget)
-        dirtyStamp,vault,packedBudget=(621780+(-291153-1963147446%15578486))+-72416,credit[-1046129],credit[75]
+        dirtyStamp,vault,packedBudget=(72417)+-72416,credit[-1046129],credit[75]
         alignedPartition={[dirtyClaim]=dirtyRoot,[packedBudget]=dirtyStamp,[vault]=dirtyProfile}
         packedRoot=dirtyChannel(drainingRoster,offset,packedProfile,alignedPartition)
         alignedPartition=stamp[channel[4]]
@@ -2690,7 +2689,7 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         vault,drainingRoster=20,20
         packedProfile=dirtyChannel(alignedPartition,offset,packedRoot,drainingRoster,vault,packedBudget,dirtyStamp)
         drainingRoster=(613919-916669)-(-302764)
-        dirtyStamp=stamp[channel[(-688972+1353)+687622]]
+        dirtyStamp=stamp[channel[3]]
         vault=credit[-2047117]
         packedBudget=dirtyChannel(dirtyStamp,offset,packedRoot,vault,drainingRoster)
         packedBudget,drainingRoster=1,credit[-1017061]
@@ -2707,7 +2706,7 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         dirtyStamp=dirtyChannel(dirtyStamp,offset,drainingHeartbeat,drainingRoster,packedProfile,alignedPartition)
         packedBudget[vault]=dirtyStamp
         packedProfile,alignedPartition=2,46
-        dirtyStamp=stamp[channel[(-303412-(-704775))+(-829809-(-428451))]]
+        dirtyStamp=stamp[channel[5]]
         packedBudget=credit[-751449]
         packedBudget=drainingHeartbeat[packedBudget]
         packedBudget=dirtyChannel(packedBudget,offset,drainingHeartbeat,packedRoot,alignedPartition,packedProfile)
@@ -2727,15 +2726,15 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         drainingGuard=migration==packedBudget
         entry,drainingPayload=drainingGuard and(13028332-101935)-(-931854)or 446763,drainingGuard
       elseif entry<14864900 then
-        drainingRevision=stamp[channel[(-516952+1332461)-815508]]
-        dirtyProfile,drainingHeartbeat,migration,drainingRoster,drainingSchema=.64,schema[((((878009+-1765997)-(-651875))+(-1021725+1694486))-(-79128))+(-408218-107557)],schema[-1361733],credit[-1447469],schema[2]
+        drainingRevision=stamp[channel[1]]
+        dirtyProfile,drainingHeartbeat,migration,drainingRoster,drainingSchema=.64,schema[1],schema[-1361733],credit[-1447469],schema[2]
         drainingBudget=drainingSchema*dirtyProfile
         vault,packedCredit=1.6,credit[-1190555]
         dirtyProfile={[packedCredit]=vault}
         drainingRoot=replica(dirtyChannel(drainingRevision,offset,drainingRoster,drainingHeartbeat,drainingBudget,migration,dirtyProfile))
         drainingBacklog=replica(dirtyWindow(drainingRoot))
       elseif entry<14870317 then
-        dirtyClaim=credit[(-291334-630178)+921623]
+        dirtyClaim=credit[111]
         alignedLease=offset[dirtyClaim]
         dirtyClaim=credit[356]
         drainingMigration=alignedLease[dirtyClaim]
@@ -2749,9 +2748,9 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
       elseif-16585016>entry then
         entry=migration and 9777399 or 496677
       elseif entry<14909894 then
-        packedCredit=credit[(25053507-(-203552+-520735))%(13815601-926719)]
+        packedCredit=credit[30]
         dirtyProfile=offset[packedCredit]
-        packedCredit=credit[(768061699-75520)%((((-851490-(866179+-830352))+371691)-506)+10755946)]
+        packedCredit=credit[129]
         drainingWitness=dirtyProfile[packedCredit]
         dirtyProfile=stack(1770431,{drainingBudget;channel[6]},offset)
         packedCredit=dirtyChannel(drainingWitness,offset,dirtyProfile)
@@ -2817,10 +2816,10 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         drainingHeartbeat=stamp[channel[2]]
         drainingSchema=dirtyChannel(drainingHeartbeat,offset)
         entry=5704547
-      elseif entry<(358446797%8731483+-460051)+15906949 then
-        entry=((-790620-(-336880))-425113)+5929132
+      elseif entry<(-4057)+15906949 then
+        entry=(-878853)+5929132
       elseif entry<15974704 then
-        drainingBudget=credit[(((-762665-(-54329))-666689)-(-573738))-(-801450)]
+        drainingBudget=credit[163]
         drainingRoot=stamp[channel[-1602294]]
         drainingRevision=offset[drainingBudget]
         drainingRoster=dirtyChannel(drainingRoot,offset,drainingRevision)
@@ -2830,7 +2829,7 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         alignedOffset,entry=.4,11368971
         alignedCredit=alignedOffset
       elseif entry<15999784.5 then
-        drainingBudget=credit[(184650623-(-545358))%10288649]
+        drainingBudget=credit[299]
         drainingRoster=offset[drainingBudget]
         drainingBudget=delta[frame(window(-6808),13182933630202)]
         drainingRoot=drainingRoster[drainingBudget]
@@ -2845,7 +2844,7 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         drainingBudget=dirtyProfile[drainingRoster]
         packedCredit=credit[299]
         drainingRoot=offset[packedCredit]
-        packedCredit=credit[(-1042862+1788659493)%14300930]
+        packedCredit=credit[381]
         dirtyProfile=drainingRoot[packedCredit]
         packedCredit=dirtyChannel(dirtyProfile,offset,drainingRevision)
         drainingRoot=-706194
@@ -2877,7 +2876,7 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
       elseif entry<16103463 then
         drainingBacklog=replica()
       elseif entry<16119700 then
-        shard=credit[(634487+3588827153)%(32007+14099731)]
+        shard=credit[188]
         dirtyStack=offset[shard]
         dirtyRoot=dirtyStack
         entry=-4898508
@@ -2891,7 +2890,7 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         packedCredit=stamp[drainingHeartbeat]
         alignedLease=credit[164]
         dirtyClaim=packedCredit[alignedLease]
-        entry,dirtyRoot=(587103159256%2509003418)%13881377,dirtyClaim
+        entry,dirtyRoot=(2505362862)%13881377,dirtyClaim
       elseif entry<16508700 then
         migration=credit[146]
         drainingSchema=stamp[channel[1]]
@@ -2900,7 +2899,7 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         entry=13456459
       elseif entry<16602991 then
         drainingHeartbeat=stamp[channel[1]]
-        drainingSchema=credit[((51492791967517%485781164683)%2198066334)%12688335]
+        drainingSchema=credit[367]
         drainingSchema=drainingHeartbeat[drainingSchema]
         drainingSchema=dirtyChannel(drainingSchema,offset,drainingHeartbeat)
         drainingBacklog=replica()
@@ -2923,8 +2922,8 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         drainingRoot=drainingRevision[dirtyProfile]
         drainingRevision,dirtyProfile=nil,nil
         vault,packedCredit,packedProfile=credit[-191813],credit[-1397542],credit[-104001]
-        drainingRoster,migration=credit[(26482668937%(337089+177457029))%(1926732548%14585018)],credit[347]
-        dirtyProfile=stamp[channel[(953296-(-169431-(-90318)))+-1032406]]
+        drainingRoster,migration=credit[209],credit[347]
+        dirtyProfile=stamp[channel[3]]
         drainingWitness=drainingSchema==vault
         entry=drainingWitness and-14554891 or 2398373
       elseif true then

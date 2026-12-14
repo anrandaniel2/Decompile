@@ -752,6 +752,71 @@ def wrap_long_tables(source: str, limit: int = 100) -> tuple[str, int]:
     return "".join(out), len(edits)
 
 
+def fold_index_arithmetic(source: str, max_rounds: int = 40) -> tuple[str, int]:
+    """Fold fully-constant arithmetic inside an index or a numeric argument.
+
+    Dead obfuscator arithmetic survives where the constant-if folder never
+    looks: `credit[(1097393-530789)+-566340]` is `credit[264]`,
+    `f((372109+1847192582)%14663211)` is `f(105)`.
+
+    Bracket and parenthesis spans are folded as a whole (nested groups
+    included), and a fold is skipped when the replacement would change how
+    the neighbours lex: `x-(-5)` must not become `x--5` (a comment) and
+    `a1(-5)` must not become `a1-5`.
+    """
+    import re
+
+    def fold_value(text: str):
+        try:
+            parser = ExprParser(text, {})
+            value = parser.parse_or()
+            if parser.peek() is not None:
+                return None
+        except Exception:
+            return None
+        if isinstance(value, Interval) and value.is_const():
+            return value.lo
+        return None
+
+    def fmt(value) -> str:
+        return str(int(value)) if float(value).is_integer() else repr(value)
+
+    NUMERIC = r"[\d\s+\-*/%.()]+"
+
+    total = 0
+    for _ in range(max_rounds):
+        edits = []
+        for m in re.finditer(r"[\[(](" + NUMERIC + r")[\])]", source):
+            seg = m.group(1)
+            if not re.search(r"\d\s*[+\-*/%]\s*[\d(]", seg):
+                continue
+            if not re.search(r"[+\-*/%]", seg):
+                continue
+            value = fold_value(seg)
+            if value is None:
+                continue
+            rep = fmt(value)
+            before = source[m.start() - 1] if m.start() > 0 else " "
+            if rep.startswith("-") and before == "-":
+                continue
+            # `f(...)` glued to a name would re-lex as a call; `a[...]` is fine
+            if source[m.start()] == "(" and (before.isalnum() or before == "_"):
+                continue
+            opener = source[m.start()]
+            closer = source[m.end() - 1]
+            edits.append((m.start(), m.end(), f"{opener}{rep}{closer}"))
+        if not edits:
+            break
+        out = source
+        for a, b, rep in sorted(edits, reverse=True):
+            out = out[:a] + rep + out[b:]
+        total += len(edits)
+        if len(out) == len(source):
+            break
+        source = out
+    return source, total
+
+
 def strip_empty_blocks(source: str) -> tuple[str, int]:
     """Delete `do ... end` blocks with nothing in them, and empty `then` arms.
 
