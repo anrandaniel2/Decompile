@@ -27,7 +27,7 @@ from pathlib import Path
 from flatten_dispatch import flatten
 from prune_dead import prune
 from simplify import (split_statements, strip_empty_blocks,
-                      strip_dead_nil_clears)
+                      strip_dead_nil_clears, wrap_long_tables)
 from symexec import simplify_conditions
 
 
@@ -56,6 +56,8 @@ def run(text: str) -> str:
     text, dropped, kept = strip_dead_nil_clears(text)
     print(f"removed {dropped} unobservable nil-clears ({kept} kept as live)")
     text = split_statements(text)
+    text, n = wrap_long_tables(text)
+    print(f"wrapped {n} long table constructors")
     return text
 
 

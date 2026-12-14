@@ -17,19 +17,32 @@
 
 local cfg = {
   slug = "p5qbfdqthj",
+  
   origin = "https://pasteblox.com",
   file = "p5qbfdqthj",
   layout = "card",
   name = "shaman op drtive",
+  
   title = "OP DRİVE SCRİPT",
   sub = "best",
   discord = "https://discord.gg/shaman",
   icon = nil,
   colors = { "#ffd65c" },
+  
   poweredBy = true,
   freeKeys = true,
   groups = {  },
-  copy = { kicker = "Key required", getKey = "Get key", redeem = "Redeem", checking = "Checking", placeholder = "Paste your key", idleFree = "Get a key, paste it in, then redeem.", idleOwner = "Paste the key the owner gave you.", pasteFirst = "Paste your key first.", thatsTheLink = "That's the link. Open it in your browser, then paste the key here.", checkingStatus = "Checking your key", accepted = "Key accepted", welcome = "You're in", loading = "Loading the script", linkToast = "Key link copied", linkStatus = "Link copied. Open it in your browser to get a key.", linkStatusOwner = "Link copied. Keys come from the owner, the page explains.", discordToast = "Discord invite copied", discordStatus = "Invite copied. Paste it in your browser.", noClipboard = "No clipboard here. Copy the %s from the box.", discord = "Discord", footer = "Secured by", unreachable = "Couldn't reach pasteblox. Try again.", unknown = "Something went wrong. Try again.", invalid_key = "That key doesn't exist. Check it or get a new one.", expired = "This key has expired. Get a new one.", revoked = "This key was revoked by the owner.", wrong_device = "This key is locked to another device.", blacklisted = "You're blacklisted from this script.", disabled = "The key system is off right now." },
+  copy = { kicker = "Key required", getKey = "Get key",
+   redeem = "Redeem", checking = "Checking", placeholder = "Paste your key", idleFree = "Get a key, paste it in, then redeem.",
+   idleOwner = "Paste the key the owner gave you.", pasteFirst = "Paste your key first.", thatsTheLink = "That's the link. Open it in your browser, then paste the key here.",
+   checkingStatus = "Checking your key", accepted = "Key accepted", welcome = "You're in", loading = "Loading the script",
+   linkToast = "Key link copied", linkStatus = "Link copied. Open it in your browser to get a key.", linkStatusOwner = "Link copied. Keys come from the owner, the page explains.",
+   discordToast = "Discord invite copied", discordStatus = "Invite copied. Paste it in your browser.", noClipboard = "No clipboard here. Copy the %s from the box.",
+   discord = "Discord", footer = "Secured by", unreachable = "Couldn't reach pasteblox. Try again.", unknown = "Something went wrong. Try again.",
+   invalid_key = "That key doesn't exist. Check it or get a new one.", expired = "This key has expired. Get a new one.",
+   revoked = "This key was revoked by the owner.", wrong_device = "This key is locked to another device.",
+   blacklisted = "You're blacklisted from this script.", disabled = "The key system is off right now." },
+  
 }
 
 -- hand the readable config above to the core below (obfuscated in production)
@@ -109,9 +122,19 @@ do
   local delta=math.floor
   local frame=string.len
   local credit=type
-  local root={g=39;n=21;["2"]=37;["6"]=58;h=13;b=27,A=32,G=29,i=15;o=30,N=19,X=49,e=36,s=7,Q=25,["1"]=24;u=1;["+"]=53,["5"]=44;y=46,J=41;["7"]=47,["4"]=45;B=0,["9"]=61,a=38,I=31;k=23;z=4;U=22,r=14,W=50;q=12,O=59,L=28,["8"]=3;Y=57;l=48,f=42;Z=5;m=54;K=18;p=2,d=20;C=40,["3"]=16,w=17,t=6,F=55,["/"]=52;M=11;S=60;["0"]=33,V=10,D=63,R=43,j=35,T=56,H=8,P=51;v=62,x=26,E=34,c=9}
+  local root={g=39;
+  n=21;["2"]=37;["6"]=58;h=13;b=27,A=32,G=29,i=15;o=30,N=19,X=49,e=36,s=7,Q=25,["1"]=24;u=1;["+"]=53,["5"]=44;
+  y=46,J=41;["7"]=47,["4"]=45;B=0,["9"]=61,a=38,I=31;k=23;z=4;U=22,r=14,W=50;q=12,O=59,L=28,["8"]=3;Y=57;
+  l=48,f=42;Z=5;m=54;K=18;p=2,d=20;C=40,["3"]=16,w=17,t=6,F=55,["/"]=52;M=11;S=60;["0"]=33,V=10,D=63,R=43,
+  j=35,T=56,H=8,P=51;v=62,x=26,E=34,c=9}
   local offset=string.sub
-  local profile={[";"]=21,["?"]=76,["="]=10,P=37,["3"]=55,f=73,["4"]=6;["`"]=15;["["]=50;["0"]=27,["/"]=59,V=69,s=5,d=23;X=1;M=38,[":"]=53,r=57,U=74,m=33;_=8,["]"]=18;["5"]=56,["8"]=11;G=45;o=43;["*"]=28;H=30,S=20;["\\"]=17;[")"]=2;["#"]=12,["+"]=29;R=67;I=65,n=83,Z=52,D=63;K=49,["."]=64;F=80,e=19;E=47;O=40,t=44,["!"]=72,Q=7,W=22;["<"]=35,["6"]=48,T=24;h=62;["$"]=46,l=75,N=41;b=68,c=77;[">"]=60;["^"]=70,C=4;["\""]=81,["7"]=32;["@"]=3;i=84,j=58,p=82;J=0;[","]=34;A=39,L=51;["("]=14,Y=54;["&"]=26,["2"]=79;a=9;["%"]=13,["1"]=25,g=16,q=42,["9"]=61;B=66;["-"]=36,["\'"]=31,k=71,u=78}
+  local profile={[";"]=21,["?"]=76,["="]=10,
+  P=37,["3"]=55,f=73,["4"]=6;["`"]=15;["["]=50;["0"]=27,["/"]=59,V=69,s=5,d=23;X=1;M=38,[":"]=53,r=57,U=74,
+  m=33;_=8,["]"]=18;["5"]=56,["8"]=11;G=45;o=43;["*"]=28;H=30,S=20;["\\"]=17;[")"]=2;["#"]=12,["+"]=29;R=67;
+  I=65,n=83,Z=52,D=63;K=49,["."]=64;F=80,e=19;E=47;O=40,t=44,["!"]=72,Q=7,W=22;["<"]=35,["6"]=48,T=24;h=62;
+  ["$"]=46,l=75,N=41;b=68,c=77;[">"]=60;["^"]=70,C=4;["\""]=81,["7"]=32;["@"]=3;i=84,j=58,p=82;J=0;[","]=34;
+  A=39,L=51;["("]=14,Y=54;["&"]=26,["2"]=79;a=9;["%"]=13,["1"]=25,g=16,q=42,["9"]=61;B=66;["-"]=36,["\'"]=31,
+  k=71,u=78}
   for witness=1,#schema,1 do
     local ledger=schema[witness]
     if credit(ledger)=="string"then
@@ -248,7 +271,139 @@ do
     return budget
   end
 end
-local credit={delta[frame(window(-7339),13224661850791)];delta[frame(window(-6891),20098789315979)];delta[frame(window(-6801),12443066349228)];delta[frame(window(-6799),31435946869567)];delta[frame(window(-7099),33136253973806)];delta[frame(window(-6927),11552061652684)],delta[frame(window(-6731),33489789769453)],delta[frame(window(-6955),7669302167622)];delta[frame(window(-7265),21167093733227)],delta[frame(window(-7073),22714903972469)];delta[frame(window(-7103),19525668975857)];delta[frame(window(-6898),9978050497504)],delta[frame(window(-6997),8522139036662)];delta[frame(window(-6726),7834466405078)];delta[frame(window(-6714),3136406080878)];delta[frame(window(-7109),26186750737088)];delta[frame(window(-7096),14047351484860)],delta[frame(window(-6810),19196326932580)],delta[frame(window(-7183),1080011930228)],delta[frame(window(-7250),27679734369111)],delta[frame(window(-7080),6733120829554)],delta[frame(window(-7009),17823887618215)],delta[frame(window(-7283),15361824216490)];delta[frame(window(-7169),34078896356909)],delta[frame(window(-6781),32568366810344)];delta[frame(window(-6976),16343639842549)];delta[frame(window(-6741),25362951059103)];delta[frame(window(-6881),32905453064453)],delta[frame(window(-6853),32562170381457)];delta[frame(window(-6906),9798875069773)],delta[frame(window(-7182),31371377193167)];delta[frame(window(-7199),12053107506603)];delta[frame(window(-7354),25015022655782)],delta[frame(window(-7079),11878648127351)],delta[frame(window(-7306),31265764952467)];delta[frame(window(-7202),21848004716839)];delta[frame(window(-7179),2046998711803)],delta[frame(window(-6946),20637771086361)];delta[frame(window(-6939),7771821309890)];delta[frame(window(-6942),28698589948882)];delta[frame(window(-7177),23971320880381)],delta[frame(window(-6840),30253296792462)];delta[frame(window(-6748),11334840414955)],delta[frame(window(-7315),461642131489)];delta[frame(window(-7000),14634169159270)],delta[frame(window(-7027),22586714271328)];delta[frame(window(-7092),17221151321346)];delta[frame(window(-7284),3763716580880)];delta[frame(window(-6768),17122465682217)];delta[frame(window(-7296),12131743522690)],delta[frame(window(-7312),23049222535531)];delta[frame(window(-6837),12581305839086)];delta[frame(window(-7278),27586512358849)],delta[frame(window(-7120),12268519785196)],delta[frame(window(-7345),4085401845722)],delta[frame(window(-7342),8295701804158)];delta[frame(window(-7016),3961792214009)],delta[frame(window(-7141),17439610589307)],delta[frame(window(-6935),12138671241321)],delta[frame(window(-7161),31328308056687)],delta[frame(window(-7059),25959085644379)];delta[frame(window(-6857),22179327694793)];delta[frame(window(-6986),6953845334815)],delta[frame(window(-6846),6085103628295)];delta[frame(window(-6932),1458555229548)];delta[frame(window(-6736),24067359252974)],delta[frame(window(-7292),18995438012787)],delta[frame(window(-6843),13596082128101)];delta[frame(window(-7190),1587499075612)];delta[frame(window(-7253),13046961853197)],delta[frame(window(-7051),16291717654261)],delta[frame(window(-7035),2164070614985)];delta[frame(window(-7149),11220362695962)];delta[frame(window(-7349),10074916137239)];delta[frame(window(-6900),27620852156649)],delta[frame(window(-6995),19343657803046)],delta[frame(window(-6950),1566038748703)];delta[frame(window(-7337),20180238354171)];delta[frame(window(-7238),172684726564)],delta[frame(window(-7270),8141707956068)];delta[frame(window(-7279),25720476663476)],delta[frame(window(-6721),6911612363707)];delta[frame(window(-7245),25068274825954)];delta[frame(window(-7118),7453991014570)],delta[frame(window(-7321),2401464436456)],delta[frame(window(-6985),1599846711209)],delta[frame(window(-6847),11363059277558)],delta[frame(window(-7170),12118606108068)],delta[frame(window(-6858),22246118864615)],delta[frame(window(-7102),12468310667893)];delta[frame(window(-6778),3761280959082)],delta[frame(window(-7243),12654405326738)],delta[frame(window(-6786),15131908026405)],delta[frame(window(-6814),22137823779685)];delta[frame(window(-6897),30039688152301)];delta[frame(window(-7026),17164058838757)];delta[frame(window(-7086),33930385608544)];delta[frame(window(-7215),16954318359092)],delta[frame(window(-7110),28057493926670)];delta[frame(window(-6809),14714751024381)],delta[frame(window(-6929),739482694009)];delta[frame(window(-6979),29437977284256)];delta[frame(window(-7224),25813469158980)],delta[frame(window(-6902),28075718361152)],delta[frame(window(-7372),28172646437301)],delta[frame(window(-7347),20886254265076)],delta[frame(window(-7320),30186712993603)],delta[frame(window(-7374),11341149622046)];delta[frame(window(-6867),34196767686411)];delta[frame(window(-7184),16048297446334)],delta[frame(window(-7309),16848398032998)];delta[frame(window(-7273),5552818165570)];delta[frame(window(-7068),17584777956499)],delta[frame(window(-7200),20701694395225)],delta[frame(window(-6936),13970887902650)];delta[frame(window(-7140),26752635262487)],delta[frame(window(-6813),26327852392682)],delta[frame(window(-7276),28978350150356)];delta[frame(window(-7115),849915737990)];delta[frame(window(-7063),8853364535817)];delta[frame(window(-6733),30312310353889)],delta[frame(window(-7186),16268074760853)],delta[frame(window(-7299),27722465058287)];delta[frame(window(-7257),26450387741529)];delta[frame(window(-6956),4846237295764)],delta[frame(window(-6973),5020679855623)];delta[frame(window(-7104),13558290173674)],delta[frame(window(-7333),33188835072595)];delta[frame(window(-6823),24945005243317)],delta[frame(window(-6992),21998573946812)],delta[frame(window(-6792),31056699948909)],delta[frame(window(-7116),20466095540447)],delta[frame(window(-7146),11774680650470)];delta[frame(window(-6724),15981583327839)],delta[frame(window(-6718),14569391772528)],delta[frame(window(-6968),312082384152)],delta[frame(window(-7232),886487255129)],delta[frame(window(-6763),17623710941924)];delta[frame(window(-6981),5088237127398)],delta[frame(window(-7091),12002832365272)];delta[frame(window(-6887),27060212787899)];delta[frame(window(-7014),19594876835028)],delta[frame(window(-6862),20227141108985)],delta[frame(window(-7082),16270713099776)],delta[frame(window(-7168),10896773684134)];delta[frame(window(-6982),1313276642524)],delta[frame(window(-7127),28915295346152)];delta[frame(window(-7030),33364920046249)];delta[frame(window(-7061),28416546453934)],delta[frame(window(-7248),13979846472400)];delta[frame(window(-6971),32778286857572)],delta[frame(window(-6877),27422336653743)];delta[frame(window(-7003),22369069440099)];delta[frame(window(-6894),12274536025517)];delta[frame(window(-7076),28198024782913)],delta[frame(window(-7286),35120672249623)];delta[frame(window(-6841),13453117138962)],delta[frame(window(-7007),11506124449951)],delta[frame(window(-6998),32951531740948)];delta[frame(window(-7370),19166327440787)],delta[frame(window(-6755),24969028244155)];delta[frame(window(-7335),8465985965319)],delta[frame(window(-7363),11240791671761)],delta[frame(window(-7022),14995281490076)],delta[frame(window(-6745),21566363773093)],delta[frame(window(-7052),15315645051744)],delta[frame(window(-7034),27456323384962)],delta[frame(window(-7275),17454273253609)];delta[frame(window(-6845),32215137313657)],delta[frame(window(-6989),979152382909)];delta[frame(window(-6729),17087014625479)];delta[frame(window(-7233),14425885174349)];delta[frame(window(-6893),11651503696190)],delta[frame(window(-7204),9569178580987)],delta[frame(window(-7207),2766497542213)],delta[frame(window(-6807),9560443799647)];delta[frame(window(-7018),11196481708950)],delta[frame(window(-7285),15970094601969)];delta[frame(window(-6804),25166985777763)],delta[frame(window(-6788),13944585408233)];delta[frame(window(-6965),14205250055597)],delta[frame(window(-6835),30743563611489)];delta[frame(window(-6783),5964100220638)],delta[frame(window(-7318),9492404587153)],delta[frame(window(-7125),15267818683846)],delta[frame(window(-6990),10601848302755)],delta[frame(window(-7162),23199562399320)];delta[frame(window(-7277),3318226681052)],delta[frame(window(-7128),14725629185491)],delta[frame(window(-7023),30750080464736)];delta[frame(window(-7057),32228761118423)];delta[frame(window(-7225),19616309518057)];delta[frame(window(-7196),34961961071220)];delta[frame(window(-6974),19103993365790)];delta[frame(window(-6762),13993759576818)];delta[frame(window(-6777),29463355071023)];delta[frame(window(-6889),15176478021156)];delta[frame(window(-6882),29190996667793)],delta[frame(window(-7043),20951304010087)];delta[frame(window(-7212),9773668616176)];delta[frame(window(-7178),19390551621401)];delta[frame(window(-6812),172266333909)],delta[frame(window(-6849),29425233574995)];delta[frame(window(-7005),5887502740148)];delta[frame(window(-6878),25909575666553)],delta[frame(window(-7258),30648059645403)],delta[frame(window(-7031),19946620656047)],delta[frame(window(-6711),2751344047694)];delta[frame(window(-7218),7154611245085)],delta[frame(window(-7316),16212047500499)],delta[frame(window(-7158),11964525873835)],delta[frame(window(-6869),4392268553379)];delta[frame(window(-7037),19173551602777)];delta[frame(window(-7020),30924397079758)],delta[frame(window(-7305),8272335605654)];delta[frame(window(-7288),17519428079789)];delta[frame(window(-7010),283797953545)],delta[frame(window(-6719),31587583903616)];delta[frame(window(-7173),4395663000885)];delta[frame(window(-6839),19916823691632)];delta[frame(window(-7294),18449869343507)];delta[frame(window(-6970),25705776829240)],delta[frame(window(-6958),10025527403991)];delta[frame(window(-7176),3875570070923)];delta[frame(window(-7055),8380639792025)],delta[frame(window(-6732),34448606558970)];delta[frame(window(-7241),14561542874203)];delta[frame(window(-7181),3532674709240)];delta[frame(window(-6954),20072304742591)],delta[frame(window(-7040),3410961771132)],delta[frame(window(-7154),1962139615176)];delta[frame(window(-7364),3008966159999)];delta[frame(window(-6952),32866310787388)],delta[frame(window(-6967),17889467010328)];delta[frame(window(-7226),33809501502262)],delta[frame(window(-6931),9100102002727)];delta[frame(window(-7054),15952193036285)];delta[frame(window(-6928),16071336729846)];delta[frame(window(-7019),34408983278577)];delta[frame(window(-6825),27721386605122)];delta[frame(window(-7090),528397162982)];delta[frame(window(-7229),15008091284926)];delta[frame(window(-7213),25662555474814)];delta[frame(window(-7117),10093911919820)];delta[frame(window(-7075),9363127710677)];delta[frame(window(-6744),30108382976624)];delta[frame(window(-7071),15060698746303)],delta[frame(window(-6766),11180756412909)],delta[frame(window(-6921),7553669199346)];delta[frame(window(-6924),30115135807007)],delta[frame(window(-6934),7636341894535)];delta[frame(window(-6838),1860482556581)],delta[frame(window(-7112),14407835874041)],delta[frame(window(-6735),14457464333596)];delta[frame(window(-6796),26235117414364)],delta[frame(window(-7217),14305693752735)],delta[frame(window(-7260),17124530878196)],delta[frame(window(-7220),2627948452089)];delta[frame(window(-6913),11951223648011)];delta[frame(window(-6746),3607821737493)];delta[frame(window(-7174),17542510133912)],delta[frame(window(-7084),34320220215940)];delta[frame(window(-7330),32582557520218)];delta[frame(window(-7123),7698473954422)];delta[frame(window(-7132),34037366975056)];delta[frame(window(-6943),27265245673425)];delta[frame(window(-7357),4651870002995)];delta[frame(window(-7291),16030623353338)],delta[frame(window(-6758),23270193015264)],delta[frame(window(-7344),2373798692411)];delta[frame(window(-7081),6067102262135)];delta[frame(window(-6953),34302678193262)],delta[frame(window(-6710),31245038393091)];delta[frame(window(-7198),1942059370871)],delta[frame(window(-7114),19297774104431)],delta[frame(window(-7323),16192140800815)],delta[frame(window(-7206),15049876229750)],delta[frame(window(-7194),7455558009269)],delta[frame(window(-7235),2206310170864)],delta[frame(window(-7356),8965113310790)],delta[frame(window(-6730),2093364440226)];delta[frame(window(-7012),14337823032529)];delta[frame(window(-7032),29861998103586)],delta[frame(window(-7314),14402497781756)],delta[frame(window(-6972),15556076709177)],delta[frame(window(-7310),33424989405776)];delta[frame(window(-6996),29556051162246)];delta[frame(window(-7150),34101012644317)],delta[frame(window(-6761),5400696322224)],delta[frame(window(-7017),4925786792173)];delta[frame(window(-7348),12786087425835)],delta[frame(window(-6829),13787946259176)];delta[frame(window(-6737),10627446621731)],delta[frame(window(-7046),10004946795336)],delta[frame(window(-6969),33138641070659)];delta[frame(window(-7264),27252250546524)],delta[frame(window(-6720),31855999103717)],delta[frame(window(-6993),10085714037725)],delta[frame(window(-6866),15907978102798)];delta[frame(window(-6802),22017686875863)],delta[frame(window(-7221),18483948081679)];delta[frame(window(-7129),22908845847729)];delta[frame(window(-6876),32152429142423)];delta[frame(window(-7006),3034277507284)];delta[frame(window(-6820),15889813416278)],delta[frame(window(-6854),11821448337280)],delta[frame(window(-7187),21365587119875)],delta[frame(window(-6917),32292440836187)],delta[frame(window(-7008),13998216340029)],delta[frame(window(-6870),14708523052292)],delta[frame(window(-7062),28387696282888)],delta[frame(window(-7252),19227599790296)],delta[frame(window(-6784),10233614818860)],delta[frame(window(-6713),5267994734623)];delta[frame(window(-6925),33432141677771)],delta[frame(window(-7223),15298039623173)];delta[frame(window(-6818),32483752115334)],delta[frame(window(-6754),675756705886)],delta[frame(window(-7189),18568639789314)],delta[frame(window(-6819),26978020810347)];delta[frame(window(-6918),5747680787233)];delta[frame(window(-7343),16635529595363)],delta[frame(window(-7164),14255691231967)];delta[frame(window(-7053),3770388709630)],delta[frame(window(-7142),34693152184813)];delta[frame(window(-7326),34330828068927)];delta[frame(window(-6933),21962232258217)],delta[frame(window(-7094),24455457082266)];delta[frame(window(-7021),30446615792083)],delta[frame(window(-6795),7350318303809)];delta[frame(window(-6822),8792940547504)],delta[frame(window(-7365),6144839889240)],delta[frame(window(-6743),28021892210887)],delta[frame(window(-7033),19775258435595)],delta[frame(window(-7269),3710075853157)],delta[frame(window(-7247),4717478585431)];delta[frame(window(-7060),5249856372602)];delta[frame(window(-6855),24958471565144)];delta[frame(window(-6833),9502541106797)];delta[frame(window(-7138),872104960863)],delta[frame(window(-6803),1292319182324)],delta[frame(window(-6991),13725794976635)],delta[frame(window(-6806),27622405567674)];delta[frame(window(-7327),1206764012614)];delta[frame(window(-7166),19022217954951)],delta[frame(window(-7311),23857118541063)];delta[frame(window(-7089),35041091625142)];delta[frame(window(-7153),4256505043094)],delta[frame(window(-6908),4092153451666)];delta[frame(window(-7134),14367321567990)];delta[frame(window(-6980),14103102888719)],delta[frame(window(-6886),25732299141361)];delta[frame(window(-6827),21080807885521)];delta[frame(window(-6865),16402174925399)],delta[frame(window(-6851),28548571748426)],delta[frame(window(-7346),9492403153582)],delta[frame(window(-6899),28996038315974)];delta[frame(window(-7362),13534812605928)],delta[frame(window(-7100),3821818561734)],delta[frame(window(-7147),1737722545767)];delta[frame(window(-6790),2134865848856)],delta[frame(window(-6949),17192119071925)],delta[frame(window(-7216),1416111265555)];delta[frame(window(-6751),32679616823520)];delta[frame(window(-7087),31838374777750)];delta[frame(window(-6842),13805079021868)];delta[frame(window(-6836),13635089983693)],delta[frame(window(-6859),8523031261654)],delta[frame(window(-7131),1691971661739)];delta[frame(window(-7201),14505332404189)];delta[frame(window(-6734),17755097045516)];delta[frame(window(-6771),7215591869568)];delta[frame(window(-7340),6532313890112)],delta[frame(window(-7002),17677473138507)],delta[frame(window(-6872),19024687624025)],delta[frame(window(-7192),33475412863759)],delta[frame(window(-6776),23631487208034)];delta[frame(window(-7263),406765672907)],delta[frame(window(-7088),11677011576739)],delta[frame(window(-6816),3309506484927)];delta[frame(window(-7188),18809091132606)];delta[frame(window(-7048),31464171427704)],delta[frame(window(-6727),2875242630827)];delta[frame(window(-7268),30276185910822)],delta[frame(window(-6780),34652060484070)];delta[frame(window(-7329),23051135730194)],delta[frame(window(-7373),14058483600070)],delta[frame(window(-7160),33683645616541)];delta[frame(window(-7371),13674823529175)],delta[frame(window(-7338),24624229918310)],delta[frame(window(-6962),2619086000998)];delta[frame(window(-7259),5222015311361)];delta[frame(window(-7011),32281342893677)];delta[frame(window(-7157),12833685464712)],delta[frame(window(-7108),25764575122083)]}
+local credit={delta[frame(window(-7339),13224661850791)];
+  delta[frame(window(-6891),20098789315979)];delta[frame(window(-6801),12443066349228)];delta[frame(window(-6799),31435946869567)];
+  delta[frame(window(-7099),33136253973806)];delta[frame(window(-6927),11552061652684)],delta[frame(window(-6731),33489789769453)],
+  delta[frame(window(-6955),7669302167622)];delta[frame(window(-7265),21167093733227)],delta[frame(window(-7073),22714903972469)];
+  delta[frame(window(-7103),19525668975857)];delta[frame(window(-6898),9978050497504)],delta[frame(window(-6997),8522139036662)];
+  delta[frame(window(-6726),7834466405078)];delta[frame(window(-6714),3136406080878)];delta[frame(window(-7109),26186750737088)];
+  delta[frame(window(-7096),14047351484860)],delta[frame(window(-6810),19196326932580)],delta[frame(window(-7183),1080011930228)],
+  delta[frame(window(-7250),27679734369111)],delta[frame(window(-7080),6733120829554)],delta[frame(window(-7009),17823887618215)],
+  delta[frame(window(-7283),15361824216490)];delta[frame(window(-7169),34078896356909)],delta[frame(window(-6781),32568366810344)];
+  delta[frame(window(-6976),16343639842549)];delta[frame(window(-6741),25362951059103)];delta[frame(window(-6881),32905453064453)],
+  delta[frame(window(-6853),32562170381457)];delta[frame(window(-6906),9798875069773)],delta[frame(window(-7182),31371377193167)];
+  delta[frame(window(-7199),12053107506603)];delta[frame(window(-7354),25015022655782)],delta[frame(window(-7079),11878648127351)],
+  delta[frame(window(-7306),31265764952467)];delta[frame(window(-7202),21848004716839)];delta[frame(window(-7179),2046998711803)],
+  delta[frame(window(-6946),20637771086361)];delta[frame(window(-6939),7771821309890)];delta[frame(window(-6942),28698589948882)];
+  delta[frame(window(-7177),23971320880381)],delta[frame(window(-6840),30253296792462)];delta[frame(window(-6748),11334840414955)],
+  delta[frame(window(-7315),461642131489)];delta[frame(window(-7000),14634169159270)],delta[frame(window(-7027),22586714271328)];
+  delta[frame(window(-7092),17221151321346)];delta[frame(window(-7284),3763716580880)];delta[frame(window(-6768),17122465682217)];
+  delta[frame(window(-7296),12131743522690)],delta[frame(window(-7312),23049222535531)];delta[frame(window(-6837),12581305839086)];
+  delta[frame(window(-7278),27586512358849)],delta[frame(window(-7120),12268519785196)],delta[frame(window(-7345),4085401845722)],
+  delta[frame(window(-7342),8295701804158)];delta[frame(window(-7016),3961792214009)],delta[frame(window(-7141),17439610589307)],
+  delta[frame(window(-6935),12138671241321)],delta[frame(window(-7161),31328308056687)],delta[frame(window(-7059),25959085644379)];
+  delta[frame(window(-6857),22179327694793)];delta[frame(window(-6986),6953845334815)],delta[frame(window(-6846),6085103628295)];
+  delta[frame(window(-6932),1458555229548)];delta[frame(window(-6736),24067359252974)],delta[frame(window(-7292),18995438012787)],
+  delta[frame(window(-6843),13596082128101)];delta[frame(window(-7190),1587499075612)];delta[frame(window(-7253),13046961853197)],
+  delta[frame(window(-7051),16291717654261)],delta[frame(window(-7035),2164070614985)];delta[frame(window(-7149),11220362695962)];
+  delta[frame(window(-7349),10074916137239)];delta[frame(window(-6900),27620852156649)],delta[frame(window(-6995),19343657803046)],
+  delta[frame(window(-6950),1566038748703)];delta[frame(window(-7337),20180238354171)];delta[frame(window(-7238),172684726564)],
+  delta[frame(window(-7270),8141707956068)];delta[frame(window(-7279),25720476663476)],delta[frame(window(-6721),6911612363707)];
+  delta[frame(window(-7245),25068274825954)];delta[frame(window(-7118),7453991014570)],delta[frame(window(-7321),2401464436456)],
+  delta[frame(window(-6985),1599846711209)],delta[frame(window(-6847),11363059277558)],delta[frame(window(-7170),12118606108068)],
+  delta[frame(window(-6858),22246118864615)],delta[frame(window(-7102),12468310667893)];delta[frame(window(-6778),3761280959082)],
+  delta[frame(window(-7243),12654405326738)],delta[frame(window(-6786),15131908026405)],delta[frame(window(-6814),22137823779685)];
+  delta[frame(window(-6897),30039688152301)];delta[frame(window(-7026),17164058838757)];delta[frame(window(-7086),33930385608544)];
+  delta[frame(window(-7215),16954318359092)],delta[frame(window(-7110),28057493926670)];delta[frame(window(-6809),14714751024381)],
+  delta[frame(window(-6929),739482694009)];delta[frame(window(-6979),29437977284256)];delta[frame(window(-7224),25813469158980)],
+  delta[frame(window(-6902),28075718361152)],delta[frame(window(-7372),28172646437301)],delta[frame(window(-7347),20886254265076)],
+  delta[frame(window(-7320),30186712993603)],delta[frame(window(-7374),11341149622046)];delta[frame(window(-6867),34196767686411)];
+  delta[frame(window(-7184),16048297446334)],delta[frame(window(-7309),16848398032998)];delta[frame(window(-7273),5552818165570)];
+  delta[frame(window(-7068),17584777956499)],delta[frame(window(-7200),20701694395225)],delta[frame(window(-6936),13970887902650)];
+  delta[frame(window(-7140),26752635262487)],delta[frame(window(-6813),26327852392682)],delta[frame(window(-7276),28978350150356)];
+  delta[frame(window(-7115),849915737990)];delta[frame(window(-7063),8853364535817)];delta[frame(window(-6733),30312310353889)],
+  delta[frame(window(-7186),16268074760853)],delta[frame(window(-7299),27722465058287)];delta[frame(window(-7257),26450387741529)];
+  delta[frame(window(-6956),4846237295764)],delta[frame(window(-6973),5020679855623)];delta[frame(window(-7104),13558290173674)],
+  delta[frame(window(-7333),33188835072595)];delta[frame(window(-6823),24945005243317)],delta[frame(window(-6992),21998573946812)],
+  delta[frame(window(-6792),31056699948909)],delta[frame(window(-7116),20466095540447)],delta[frame(window(-7146),11774680650470)];
+  delta[frame(window(-6724),15981583327839)],delta[frame(window(-6718),14569391772528)],delta[frame(window(-6968),312082384152)],
+  delta[frame(window(-7232),886487255129)],delta[frame(window(-6763),17623710941924)];delta[frame(window(-6981),5088237127398)],
+  delta[frame(window(-7091),12002832365272)];delta[frame(window(-6887),27060212787899)];delta[frame(window(-7014),19594876835028)],
+  delta[frame(window(-6862),20227141108985)],delta[frame(window(-7082),16270713099776)],delta[frame(window(-7168),10896773684134)];
+  delta[frame(window(-6982),1313276642524)],delta[frame(window(-7127),28915295346152)];delta[frame(window(-7030),33364920046249)];
+  delta[frame(window(-7061),28416546453934)],delta[frame(window(-7248),13979846472400)];delta[frame(window(-6971),32778286857572)],
+  delta[frame(window(-6877),27422336653743)];delta[frame(window(-7003),22369069440099)];delta[frame(window(-6894),12274536025517)];
+  delta[frame(window(-7076),28198024782913)],delta[frame(window(-7286),35120672249623)];delta[frame(window(-6841),13453117138962)],
+  delta[frame(window(-7007),11506124449951)],delta[frame(window(-6998),32951531740948)];delta[frame(window(-7370),19166327440787)],
+  delta[frame(window(-6755),24969028244155)];delta[frame(window(-7335),8465985965319)],delta[frame(window(-7363),11240791671761)],
+  delta[frame(window(-7022),14995281490076)],delta[frame(window(-6745),21566363773093)],delta[frame(window(-7052),15315645051744)],
+  delta[frame(window(-7034),27456323384962)],delta[frame(window(-7275),17454273253609)];delta[frame(window(-6845),32215137313657)],
+  delta[frame(window(-6989),979152382909)];delta[frame(window(-6729),17087014625479)];delta[frame(window(-7233),14425885174349)];
+  delta[frame(window(-6893),11651503696190)],delta[frame(window(-7204),9569178580987)],delta[frame(window(-7207),2766497542213)],
+  delta[frame(window(-6807),9560443799647)];delta[frame(window(-7018),11196481708950)],delta[frame(window(-7285),15970094601969)];
+  delta[frame(window(-6804),25166985777763)],delta[frame(window(-6788),13944585408233)];delta[frame(window(-6965),14205250055597)],
+  delta[frame(window(-6835),30743563611489)];delta[frame(window(-6783),5964100220638)],delta[frame(window(-7318),9492404587153)],
+  delta[frame(window(-7125),15267818683846)],delta[frame(window(-6990),10601848302755)],delta[frame(window(-7162),23199562399320)];
+  delta[frame(window(-7277),3318226681052)],delta[frame(window(-7128),14725629185491)],delta[frame(window(-7023),30750080464736)];
+  delta[frame(window(-7057),32228761118423)];delta[frame(window(-7225),19616309518057)];delta[frame(window(-7196),34961961071220)];
+  delta[frame(window(-6974),19103993365790)];delta[frame(window(-6762),13993759576818)];delta[frame(window(-6777),29463355071023)];
+  delta[frame(window(-6889),15176478021156)];delta[frame(window(-6882),29190996667793)],delta[frame(window(-7043),20951304010087)];
+  delta[frame(window(-7212),9773668616176)];delta[frame(window(-7178),19390551621401)];delta[frame(window(-6812),172266333909)],
+  delta[frame(window(-6849),29425233574995)];delta[frame(window(-7005),5887502740148)];delta[frame(window(-6878),25909575666553)],
+  delta[frame(window(-7258),30648059645403)],delta[frame(window(-7031),19946620656047)],delta[frame(window(-6711),2751344047694)];
+  delta[frame(window(-7218),7154611245085)],delta[frame(window(-7316),16212047500499)],delta[frame(window(-7158),11964525873835)],
+  delta[frame(window(-6869),4392268553379)];delta[frame(window(-7037),19173551602777)];delta[frame(window(-7020),30924397079758)],
+  delta[frame(window(-7305),8272335605654)];delta[frame(window(-7288),17519428079789)];delta[frame(window(-7010),283797953545)],
+  delta[frame(window(-6719),31587583903616)];delta[frame(window(-7173),4395663000885)];delta[frame(window(-6839),19916823691632)];
+  delta[frame(window(-7294),18449869343507)];delta[frame(window(-6970),25705776829240)],delta[frame(window(-6958),10025527403991)];
+  delta[frame(window(-7176),3875570070923)];delta[frame(window(-7055),8380639792025)],delta[frame(window(-6732),34448606558970)];
+  delta[frame(window(-7241),14561542874203)];delta[frame(window(-7181),3532674709240)];delta[frame(window(-6954),20072304742591)],
+  delta[frame(window(-7040),3410961771132)],delta[frame(window(-7154),1962139615176)];delta[frame(window(-7364),3008966159999)];
+  delta[frame(window(-6952),32866310787388)],delta[frame(window(-6967),17889467010328)];delta[frame(window(-7226),33809501502262)],
+  delta[frame(window(-6931),9100102002727)];delta[frame(window(-7054),15952193036285)];delta[frame(window(-6928),16071336729846)];
+  delta[frame(window(-7019),34408983278577)];delta[frame(window(-6825),27721386605122)];delta[frame(window(-7090),528397162982)];
+  delta[frame(window(-7229),15008091284926)];delta[frame(window(-7213),25662555474814)];delta[frame(window(-7117),10093911919820)];
+  delta[frame(window(-7075),9363127710677)];delta[frame(window(-6744),30108382976624)];delta[frame(window(-7071),15060698746303)],
+  delta[frame(window(-6766),11180756412909)],delta[frame(window(-6921),7553669199346)];delta[frame(window(-6924),30115135807007)],
+  delta[frame(window(-6934),7636341894535)];delta[frame(window(-6838),1860482556581)],delta[frame(window(-7112),14407835874041)],
+  delta[frame(window(-6735),14457464333596)];delta[frame(window(-6796),26235117414364)],delta[frame(window(-7217),14305693752735)],
+  delta[frame(window(-7260),17124530878196)],delta[frame(window(-7220),2627948452089)];delta[frame(window(-6913),11951223648011)];
+  delta[frame(window(-6746),3607821737493)];delta[frame(window(-7174),17542510133912)],delta[frame(window(-7084),34320220215940)];
+  delta[frame(window(-7330),32582557520218)];delta[frame(window(-7123),7698473954422)];delta[frame(window(-7132),34037366975056)];
+  delta[frame(window(-6943),27265245673425)];delta[frame(window(-7357),4651870002995)];delta[frame(window(-7291),16030623353338)],
+  delta[frame(window(-6758),23270193015264)],delta[frame(window(-7344),2373798692411)];delta[frame(window(-7081),6067102262135)];
+  delta[frame(window(-6953),34302678193262)],delta[frame(window(-6710),31245038393091)];delta[frame(window(-7198),1942059370871)],
+  delta[frame(window(-7114),19297774104431)],delta[frame(window(-7323),16192140800815)],delta[frame(window(-7206),15049876229750)],
+  delta[frame(window(-7194),7455558009269)],delta[frame(window(-7235),2206310170864)],delta[frame(window(-7356),8965113310790)],
+  delta[frame(window(-6730),2093364440226)];delta[frame(window(-7012),14337823032529)];delta[frame(window(-7032),29861998103586)],
+  delta[frame(window(-7314),14402497781756)],delta[frame(window(-6972),15556076709177)],delta[frame(window(-7310),33424989405776)];
+  delta[frame(window(-6996),29556051162246)];delta[frame(window(-7150),34101012644317)],delta[frame(window(-6761),5400696322224)],
+  delta[frame(window(-7017),4925786792173)];delta[frame(window(-7348),12786087425835)],delta[frame(window(-6829),13787946259176)];
+  delta[frame(window(-6737),10627446621731)],delta[frame(window(-7046),10004946795336)],delta[frame(window(-6969),33138641070659)];
+  delta[frame(window(-7264),27252250546524)],delta[frame(window(-6720),31855999103717)],delta[frame(window(-6993),10085714037725)],
+  delta[frame(window(-6866),15907978102798)];delta[frame(window(-6802),22017686875863)],delta[frame(window(-7221),18483948081679)];
+  delta[frame(window(-7129),22908845847729)];delta[frame(window(-6876),32152429142423)];delta[frame(window(-7006),3034277507284)];
+  delta[frame(window(-6820),15889813416278)],delta[frame(window(-6854),11821448337280)],delta[frame(window(-7187),21365587119875)],
+  delta[frame(window(-6917),32292440836187)],delta[frame(window(-7008),13998216340029)],delta[frame(window(-6870),14708523052292)],
+  delta[frame(window(-7062),28387696282888)],delta[frame(window(-7252),19227599790296)],delta[frame(window(-6784),10233614818860)],
+  delta[frame(window(-6713),5267994734623)];delta[frame(window(-6925),33432141677771)],delta[frame(window(-7223),15298039623173)];
+  delta[frame(window(-6818),32483752115334)],delta[frame(window(-6754),675756705886)],delta[frame(window(-7189),18568639789314)],
+  delta[frame(window(-6819),26978020810347)];delta[frame(window(-6918),5747680787233)];delta[frame(window(-7343),16635529595363)],
+  delta[frame(window(-7164),14255691231967)];delta[frame(window(-7053),3770388709630)],delta[frame(window(-7142),34693152184813)];
+  delta[frame(window(-7326),34330828068927)];delta[frame(window(-6933),21962232258217)],delta[frame(window(-7094),24455457082266)];
+  delta[frame(window(-7021),30446615792083)],delta[frame(window(-6795),7350318303809)];delta[frame(window(-6822),8792940547504)],
+  delta[frame(window(-7365),6144839889240)],delta[frame(window(-6743),28021892210887)],delta[frame(window(-7033),19775258435595)],
+  delta[frame(window(-7269),3710075853157)],delta[frame(window(-7247),4717478585431)];delta[frame(window(-7060),5249856372602)];
+  delta[frame(window(-6855),24958471565144)];delta[frame(window(-6833),9502541106797)];delta[frame(window(-7138),872104960863)],
+  delta[frame(window(-6803),1292319182324)],delta[frame(window(-6991),13725794976635)],delta[frame(window(-6806),27622405567674)];
+  delta[frame(window(-7327),1206764012614)];delta[frame(window(-7166),19022217954951)],delta[frame(window(-7311),23857118541063)];
+  delta[frame(window(-7089),35041091625142)];delta[frame(window(-7153),4256505043094)],delta[frame(window(-6908),4092153451666)];
+  delta[frame(window(-7134),14367321567990)];delta[frame(window(-6980),14103102888719)],delta[frame(window(-6886),25732299141361)];
+  delta[frame(window(-6827),21080807885521)];delta[frame(window(-6865),16402174925399)],delta[frame(window(-6851),28548571748426)],
+  delta[frame(window(-7346),9492403153582)],delta[frame(window(-6899),28996038315974)];delta[frame(window(-7362),13534812605928)],
+  delta[frame(window(-7100),3821818561734)],delta[frame(window(-7147),1737722545767)];delta[frame(window(-6790),2134865848856)],
+  delta[frame(window(-6949),17192119071925)],delta[frame(window(-7216),1416111265555)];delta[frame(window(-6751),32679616823520)];
+  delta[frame(window(-7087),31838374777750)];delta[frame(window(-6842),13805079021868)];delta[frame(window(-6836),13635089983693)],
+  delta[frame(window(-6859),8523031261654)],delta[frame(window(-7131),1691971661739)];delta[frame(window(-7201),14505332404189)];
+  delta[frame(window(-6734),17755097045516)];delta[frame(window(-6771),7215591869568)];delta[frame(window(-7340),6532313890112)],
+  delta[frame(window(-7002),17677473138507)],delta[frame(window(-6872),19024687624025)],delta[frame(window(-7192),33475412863759)],
+  delta[frame(window(-6776),23631487208034)];delta[frame(window(-7263),406765672907)],delta[frame(window(-7088),11677011576739)],
+  delta[frame(window(-6816),3309506484927)];delta[frame(window(-7188),18809091132606)];delta[frame(window(-7048),31464171427704)],
+  delta[frame(window(-6727),2875242630827)];delta[frame(window(-7268),30276185910822)],delta[frame(window(-6780),34652060484070)];
+  delta[frame(window(-7329),23051135730194)],delta[frame(window(-7373),14058483600070)],delta[frame(window(-7160),33683645616541)];
+  delta[frame(window(-7371),13674823529175)],delta[frame(window(-7338),24624229918310)],delta[frame(window(-6962),2619086000998)];
+  delta[frame(window(-7259),5222015311361)];delta[frame(window(-7011),32281342893677)];delta[frame(window(-7157),12833685464712)],
+  delta[frame(window(-7108),25764575122083)]}
 return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,migration,probe,heartbeat,shard,lease,partition,revision,guard,replica,stamp,backlog,stack,session,payload,claim,vault,dirtyEntry,dirtyBudget,dirtySchema,dirtyChannel,dirtyRoster,dirtyWindow,dirtyDelta,dirtyFrame,dirtyCredit)
   dirtyCredit,payload,replica,dirtyChannel,dirtyWindow,guard,dirtyFrame,dirtyEntry,dirtyRoster,stamp,partition,dirtyBudget,heartbeat,revision,vault,backlog,shard,dirtyDelta,stack,claim,session,dirtySchema,lease=function(entry,budget,schema)
     local roster=shard(budget)
@@ -261,7 +416,8 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
   end,function(entry,budget,schema)
     local roster=shard(budget)
     local window=function(channel,window,delta,frame,root,offset,profile,ledger,migration,probe,heartbeat)
-      return lease(entry,{channel,window,delta,frame,root,offset;profile,ledger,migration;probe;heartbeat,[credit[217]]=-1532809},budget,roster,witness and witness(197124341%5632124)or schema)
+      return lease(entry,{channel,
+  window,delta,frame,root,offset;profile,ledger,migration;probe;heartbeat,[credit[217]]=-1532809},budget,roster,witness and witness(197124341%5632124)or schema)
     end
     if channel then channel(window,schema)
     end
@@ -364,7 +520,8 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
       end
       return budget
     else
-      return probe({},{[credit[337]]=revision,[credit[345]]=entry,[credit[201]]=function()
+      return probe({},{[credit[337]]=revision,
+  [credit[345]]=entry,[credit[201]]=function()
         return-3571847
       end})
     end
@@ -438,7 +595,9 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         packedBudget,alignedCredit,alignedPartition=1,0,(300332390-(-1040305))%7727505
         dirtyRoot=dirtyChannel(drainingMigration,offset,packedBudget,alignedCredit,alignedPartition,drainingRoot)
         drainingGuard,drainingMigration,alignedPartition,packedBudget,alignedCredit,lease,dirtyStack=credit[336],9035132>15661989,credit[-1055345],credit[-121081],1,credit[-695651],credit[224]
-        alignedLease={[dirtyClaim]=drainingRevision,[drainingWitness]=dirtyRoot;[alignedPartition]=alignedCredit;[packedBudget]=drainingMigration;[drainingGuard]=dirtyStack;[lease]=drainingSchema}
+        alignedLease={[dirtyClaim]=drainingRevision,
+  [drainingWitness]=dirtyRoot;[alignedPartition]=alignedCredit;[packedBudget]=drainingMigration;[drainingGuard]=dirtyStack;
+  [lease]=drainingSchema}
         packedRoot=dirtyChannel(drainingBudget,offset,dirtyStamp,alignedLease)
         dirtyStamp=stamp[dirtyProfile]
         entry=dirtyStamp and 15348658 or(1002579+12688564)-525011
@@ -707,11 +866,14 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         entry=4974236
       elseif entry<3003410 then
         packedFrame,alignedMigration,dirtyProbe,dirtyPayload,alignedDelta,alignedWindow,alignedClaim,drainingLedger,drainingStack,alignedGuard,alignedBudget,alignedRevision=10333360~=14464921,12538776>-4124534,credit[251],credit[320],credit[66],(383753339219%2218319417)%24016118>=14514004,credit[-1739322],13003719>=-3202803,12766966>=11986137,credit[((-669704+-97848)+1160827)-392943],credit[60],(3798218-(-343143))-(((((31081606148860%195481882339)%(1038857914-(-954463)))%12790360+-1630090)-(-1013168))-76395)~=-1820084
-        packedOffset={[alignedDelta]=packedFrame;[alignedClaim]=drainingStack;[alignedGuard]=alignedRevision,[dirtyPayload]=drainingLedger,[alignedBudget]=alignedMigration;[dirtyProbe]=alignedWindow}
+        packedOffset={[alignedDelta]=packedFrame;
+  [alignedClaim]=drainingStack;[alignedGuard]=alignedRevision,[dirtyPayload]=drainingLedger,[alignedBudget]=alignedMigration;
+  [dirtyProbe]=alignedWindow}
         dirtyProbe=session()
         stamp[dirtyProbe]=packedOffset
         dirtyPayload,drainingLedger,alignedRevision,alignedClaim,alignedBudget,alignedWindow,alignedMigration,alignedGuard=2584224<=13099311,credit[332],credit[320],-12826049>=1182971,(-751507+(-613463+1124758))+(224148711429%1672783451-(-142978))%23302374~=6100815,credit[66],credit[8],10871222~=15210840
-        packedOffset={[alignedWindow]=alignedBudget;[alignedMigration]=dirtyPayload;[drainingLedger]=alignedGuard,[alignedRevision]=alignedClaim}
+        packedOffset={[alignedWindow]=alignedBudget;
+  [alignedMigration]=dirtyPayload;[drainingLedger]=alignedGuard,[alignedRevision]=alignedClaim}
         alignedRevision=session()
         stamp[alignedRevision]=packedOffset
         alignedClaim=stack(11299962,{dirtyProbe},offset)
@@ -727,7 +889,8 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         alignedMigration=session()
         stamp[alignedMigration]=alignedGuard
         alignedGuard=session()
-        dirtyPayload=partition(-12403002,{alignedMigration,vault,drainingMigration,alignedBacklog,alignedPartition,drainingRevision;dirtyRoot},offset)
+        dirtyPayload=partition(-12403002,{alignedMigration,
+  vault,drainingMigration,alignedBacklog,alignedPartition,drainingRevision;dirtyRoot},offset)
         stamp[alignedGuard]=dirtyPayload
         dirtyPayload=session()
         alignedWindow=partition(15485748,{alignedLease,migration,drainingBudget;drainingWitness,dirtyProfile},offset)
@@ -758,7 +921,8 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         dirtyReplica=stamp[alignedDelta]
         dirtyVault=-896409
         drainingStamp=dirtyChannel(dirtyReplica,offset,drainingProfile,dirtyVault,alignedEntry)
-        drainingStack={[alignedWindow]=alignedLedger;[alignedHeartbeat]=dirtyGuard,[packedEntry]=packedFrame,[alignedSession]=drainingSession;[dirtyBacklog]=drainingStamp}
+        drainingStack={[alignedWindow]=alignedLedger;
+  [alignedHeartbeat]=dirtyGuard,[packedEntry]=packedFrame,[alignedSession]=drainingSession;[dirtyBacklog]=drainingStamp}
         dirtyBacklog=session()
         stamp[dirtyBacklog]=drainingStack
         drainingStamp=stamp[alignedBudget]
@@ -802,13 +966,17 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         drainingStamp=stamp[alignedBudget]
         drainingStamp[alignedSession]=drainingStack
         drainingStack=session()
-        drainingStamp=partition((6743813280-232158)%31288726,{dirtyShard;alignedStamp;drainingRevision;dirtyPayload;packedDelta,alignedVault,alignedSchema,alignedClaim,alignedGuard;alignedRevision,alignedProfile,alignedProbe,packedOffset,alignedMigration,vault,drainingRoot;alignedBudget},offset)
+        drainingStamp=partition((6743813280-232158)%31288726,{dirtyShard;
+  alignedStamp;drainingRevision;dirtyPayload;packedDelta,alignedVault,alignedSchema,alignedClaim,alignedGuard;
+  alignedRevision,alignedProfile,alignedProbe,packedOffset,alignedMigration,vault,drainingRoot;alignedBudget},offset)
         stamp[drainingStack]=drainingStamp
         alignedHeartbeat,packedEntry,alignedSession,dirtyGuard,packedFrame,drainingSession=credit[320],credit[332],credit[8],7361981<-14951751,8472192<9306750,14723857>(-822565+1079895)-(-465843+(590538-459314))
         drainingStamp={[alignedSession]=drainingSession,[packedEntry]=packedFrame;[alignedHeartbeat]=dirtyGuard}
         alignedHeartbeat=session()
         stamp[alignedHeartbeat]=drainingStamp
-        drainingStamp=stack(10709642,{alignedProfile,alignedVault,alignedSchema,drainingPayload;drainingLedger;alignedGuard;alignedRevision;drainingStack,packedOffset;alignedProbe,drainingRevision;claim;drainingCredit,alignedHeartbeat,alignedChannel},offset)
+        drainingStamp=stack(10709642,{alignedProfile,
+  alignedVault,alignedSchema,drainingPayload;drainingLedger;alignedGuard;alignedRevision;drainingStack,packedOffset;
+  alignedProbe,drainingRevision;claim;drainingCredit,alignedHeartbeat,alignedChannel},offset)
         packedEntry=credit[177]
         dirtyGuard=offset[packedEntry]
         alignedSession={dirtyChannel(dirtyGuard,offset,drainingStamp)}
@@ -859,7 +1027,9 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         alignedCredit=credit[(738213+-1475548)+737599]
         drainingWitness=packedBudget[alignedCredit]
         packedBudget,alignedCredit,dirtyRoot=-1764843,credit[75],credit[(533094+(178949-1028601))-(-316701)]
-        drainingBudget={[dirtyProfile]=packedCredit,[vault]=dirtyStamp,[packedRoot]=dirtyClaim;[alignedLease]=drainingMigration;[packedProfile]=drainingWitness;[alignedCredit]=packedBudget,[dirtyRoot]=migration}
+        drainingBudget={[dirtyProfile]=packedCredit,
+  [vault]=dirtyStamp,[packedRoot]=dirtyClaim;[alignedLease]=drainingMigration;[packedProfile]=drainingWitness;
+  [alignedCredit]=packedBudget,[dirtyRoot]=migration}
         drainingRoot=dirtyChannel(drainingRevision,offset,drainingRoster,drainingBudget)
         drainingWitness,dirtyRoot=credit[-1077770],12
         drainingBudget=stamp[channel[3]]
@@ -885,7 +1055,8 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         vault=credit[264]
         alignedLease=packedProfile[vault]
         packedProfile,vault,dirtyClaim=1,credit[-209846],credit[143]
-        drainingRoster={[drainingBudget]=drainingWitness,[packedBudget]=drainingMigration,[packedRoot]=alignedLease,[vault]=packedProfile;[dirtyClaim]=drainingRoot}
+        drainingRoster={[drainingBudget]=drainingWitness,
+  [packedBudget]=drainingMigration,[packedRoot]=alignedLease,[vault]=packedProfile;[dirtyClaim]=drainingRoot}
         dirtyRoot=dirtyChannel(alignedCredit,offset,drainingRevision,drainingRoster)
         drainingRevision,drainingRoster=26,credit[(37504+(343611386-(-78267)))%5825881]
         drainingRoster=drainingHeartbeat[drainingRoster]
@@ -905,7 +1076,8 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         dirtyStamp=credit[-21110]
         packedBudget=alignedLease[dirtyStamp]
         drainingWitness,dirtyStamp,alignedLease=credit[-1962693],credit[75],1
-        dirtyClaim={[vault]=packedProfile,[packedRoot]=drainingMigration;[drainingBudget]=packedBudget;[dirtyStamp]=alignedLease;[drainingWitness]=dirtyRoot}
+        dirtyClaim={[vault]=packedProfile,
+  [packedRoot]=drainingMigration;[drainingBudget]=packedBudget;[dirtyStamp]=alignedLease;[drainingWitness]=dirtyRoot}
         drainingRoster=dirtyChannel(drainingRevision,offset,alignedCredit,dirtyClaim)
         alignedLease=4
         dirtyClaim=stamp[channel[(5601069492%560607116)%5501044]]
@@ -930,7 +1102,8 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         dirtyProfile=credit[264]
         packedRoot=packedBudget[dirtyProfile]
         packedProfile,dirtyProfile,packedBudget=credit[143],credit[-319936],1
-        alignedLease={[alignedCredit]=dirtyClaim;[drainingBudget]=drainingMigration;[vault]=packedRoot,[dirtyProfile]=packedBudget;[packedProfile]=drainingRoster}
+        alignedLease={[alignedCredit]=dirtyClaim;
+  [drainingBudget]=drainingMigration;[vault]=packedRoot,[dirtyProfile]=packedBudget;[packedProfile]=drainingRoster}
         drainingWitness=dirtyChannel(drainingRevision,offset,dirtyStamp,alignedLease)
         drainingRevision,dirtyStamp=1023268<=(332952420-(-212567))%17144078,21
         alignedLease=credit[85]
@@ -951,7 +1124,8 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         packedCredit=credit[(-422817-(-54784))+368297]
         drainingBudget=packedRoot[packedCredit]
         packedRoot,dirtyClaim,packedCredit=-371881,credit[143],credit[-506227]
-        packedProfile={[dirtyProfile]=packedBudget,[vault]=drainingMigration;[alignedCredit]=drainingBudget,[packedCredit]=packedRoot,[dirtyClaim]=drainingWitness}
+        packedProfile={[dirtyProfile]=packedBudget,
+  [vault]=drainingMigration;[alignedCredit]=drainingBudget,[packedCredit]=packedRoot,[dirtyClaim]=drainingWitness}
         dirtyStamp=dirtyChannel(drainingRevision,offset,alignedLease,packedProfile)
         drainingRevision=18
         packedProfile=stamp[channel[(22525990340%292659784)%(3425223-46095)]]
@@ -1040,7 +1214,8 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         lease,drainingGuard,dirtyStack,vault=0,-30,1,(-421629-(-125427+-602500))+(256138-562435)
         alignedPartition=dirtyChannel(drainingMigration,offset,vault,drainingGuard,dirtyStack,lease)
         dirtyStack,lease,drainingGuard=-2048719,credit[75],credit[((485250-371011)+474579)+-588675]
-        alignedCredit={[dirtyClaim]=dirtyProfile,[packedBudget]=alignedPartition,[lease]=dirtyStack;[drainingGuard]=packedCredit}
+        alignedCredit={[dirtyClaim]=dirtyProfile,
+  [packedBudget]=alignedPartition,[lease]=dirtyStack;[drainingGuard]=packedCredit}
         packedProfile=dirtyChannel(alignedLease,offset,drainingBudget,alignedCredit)
         alignedCredit=credit[349]
         alignedCredit=drainingHeartbeat[alignedCredit]
@@ -1140,7 +1315,11 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         packedDelta=credit[16]
         drainingPayload=drainingCredit[packedDelta]
         packedDelta,drainingCredit,drainingReplica=credit[80],1,credit[-620027]
-        drainingRevision={[alignedLease]=drainingRoster,[vault]=dirtyStamp,[drainingMigration]=packedCredit;[dirtyProfile]=packedRoot,[drainingWitness]=packedBudget,[dirtyRoot]=alignedCredit,[drainingGuard]=alignedPartition;[lease]=dirtyStack,[shard]=drainingPartition,[revision]=alignedOffset,[packedChannel]=drainingOffset;[alignedBacklog]=drainingPayload;[packedDelta]=drainingCredit,[drainingReplica]=drainingRoot}
+        drainingRevision={[alignedLease]=drainingRoster,
+  [vault]=dirtyStamp,[drainingMigration]=packedCredit;[dirtyProfile]=packedRoot,[drainingWitness]=packedBudget,
+  [dirtyRoot]=alignedCredit,[drainingGuard]=alignedPartition;[lease]=dirtyStack,[shard]=drainingPartition,
+  [revision]=alignedOffset,[packedChannel]=drainingOffset;[alignedBacklog]=drainingPayload;[packedDelta]=drainingCredit,
+  [drainingReplica]=drainingRoot}
         packedProfile=dirtyChannel(dirtyClaim,offset,drainingBudget,drainingRevision)
         drainingRevision=session()
         stamp[drainingRevision]=packedProfile
@@ -1165,7 +1344,8 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         revision,packedChannel=18,((220175221620%((1052449-835115)+11588640023))%(212773341028%901627302))%6553248
         drainingOffset=dirtyChannel(drainingPayload,offset,packedChannel,revision)
         alignedOffset,shard,packedChannel,drainingPayload,revision=-1922150,credit[143],1,credit[80],credit[((108507+1321924591)-462943)%14684112]
-        packedProfile={[alignedBacklog]=packedDelta,[drainingCredit]=drainingOffset;[revision]=packedChannel,[drainingPayload]=alignedOffset,[shard]=drainingRoot}
+        packedProfile={[alignedBacklog]=packedDelta,
+  [drainingCredit]=drainingOffset;[revision]=packedChannel,[drainingPayload]=alignedOffset,[shard]=drainingRoot}
         dirtyClaim=dirtyChannel(drainingBudget,offset,drainingReplica,packedProfile)
         packedProfile=stamp[drainingHeartbeat]
         drainingReplica,drainingBudget=credit[168],dirtyClaim
@@ -1182,7 +1362,8 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         drainingPayload=stamp[drainingHeartbeat]
         drainingReplica=stamp[drainingRevision]
         drainingBudget=drainingReplica[shard]
-        shard=heartbeat((289112+(-185526-292967))+8924777,{drainingHeartbeat,channel[((173870-978621)+1305522879)%11546178],channel[-1555383];channel[5],channel[-419294]},offset)
+        shard=heartbeat((289112+(-185526-292967))+8924777,{drainingHeartbeat,
+  channel[((173870-978621)+1305522879)%11546178],channel[-1555383];channel[5],channel[-419294]},offset)
         packedProfile=credit[234]
         packedProfile=drainingPayload[packedProfile]
         packedProfile=dirtyChannel(packedProfile,offset,drainingPayload,drainingBudget,shard)
@@ -1470,7 +1651,8 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         claim=credit[(472499926997%2350816805)%12495005]
         drainingGuard=packedRoster[claim]
         packedRoster,claim,drainingShard=1,credit[80],credit[143]
-        alignedProfile={[packedProfile]=drainingOffset,[dirtyStamp]=dirtyShard,[dirtyStack]=drainingPartition,[dirtyRoot]=drainingGuard,[claim]=packedRoster,[drainingShard]=packedRoot}
+        alignedProfile={[packedProfile]=drainingOffset,
+  [dirtyStamp]=dirtyShard,[dirtyStack]=drainingPartition,[dirtyRoot]=drainingGuard,[claim]=packedRoster,[drainingShard]=packedRoot}
         shard=dirtyChannel(drainingCredit,offset,alignedProfile)
         drainingShard=credit[-484886]
         alignedProfile=stamp[channel[9]]
@@ -1718,7 +1900,8 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         alignedLease,dirtyClaim,dirtyStamp=-74122,0,(116836190890%1270039393)%13016558
         packedRoot=dirtyChannel(packedProfile,offset,dirtyStamp,dirtyClaim,alignedLease,migration)
         dirtyClaim,packedProfile,alignedLease,dirtyStamp=1,credit[-1676885],credit[75],credit[-184852]
-        dirtyProfile={[packedCredit]=vault,[drainingWitness]=packedRoot,[alignedLease]=dirtyClaim,[dirtyStamp]=drainingRevision,[packedProfile]=drainingSchema}
+        dirtyProfile={[packedCredit]=vault,
+  [drainingWitness]=packedRoot,[alignedLease]=dirtyClaim,[dirtyStamp]=drainingRevision,[packedProfile]=drainingSchema}
         drainingRoster=dirtyChannel(drainingRoot,offset,drainingBudget,dirtyProfile)
         drainingRoot=credit[-1665110]
         dirtyProfile=stamp[channel[1]]
@@ -2179,7 +2362,8 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         dirtyClaim=credit[-1689073]
         dirtyRoot=drainingRoster[dirtyClaim]
         drainingRoster=.12
-        dirtyStamp=dirtyEntry(-8278151,{alignedLease;drainingHeartbeat,drainingSchema,drainingWitness;packedRoot,packedCredit;channel[-2093273];channel[6]},offset)
+        dirtyStamp=dirtyEntry(-8278151,{alignedLease;
+  drainingHeartbeat,drainingSchema,drainingWitness;packedRoot,packedCredit;channel[-2093273];channel[6]},offset)
         dirtyClaim=dirtyChannel(dirtyRoot,offset,drainingRoster,dirtyStamp)
         drainingHeartbeat=dirtySchema(drainingHeartbeat)
         drainingSchema=dirtySchema(drainingSchema)
@@ -2238,7 +2422,9 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         drainingWitness=1
         shard=dirtyChannel(dirtyRoot,offset,drainingWitness,dirtyShard,dirtyMigration,revision)
         dirtyMigration,dirtyShard,drainingWitness,revision=credit[(-401627-(-318806))+83083],0,credit[143],credit[-603196]
-        packedBudget={[drainingMigration]=alignedPartition,[alignedCredit]=dirtyClaim;[drainingPartition]=shard,[revision]=packedCredit;[dirtyMigration]=dirtyShard,[drainingWitness]=packedRoot}
+        packedBudget={[drainingMigration]=alignedPartition,
+  [alignedCredit]=dirtyClaim;[drainingPartition]=shard,[revision]=packedCredit;[dirtyMigration]=dirtyShard,
+  [drainingWitness]=packedRoot}
         drainingGuard=dirtyChannel(alignedLease,offset,dirtyStack,packedBudget)
         packedBudget=stamp[channel[(495520013-(993957-180779))%3776388]]
         dirtyMigration=credit[358]
@@ -2437,7 +2623,9 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         packedRoot=alignedCredit+alignedPartition
         dirtyRoot=dirtyChannel(dirtyStamp,offset,drainingSchema,packedRoot)
         alignedCredit,dirtyStamp,packedRoot=credit[143],(-168242-(-387212))-218969,credit[-1756037]
-        packedCredit={[vault]=drainingWitness,[packedProfile]=dirtyClaim;[alignedLease]=drainingMigration,[packedBudget]=dirtyRoot;[packedRoot]=dirtyStamp;[alignedCredit]=migration}
+        packedCredit={[vault]=drainingWitness,
+  [packedProfile]=dirtyClaim;[alignedLease]=drainingMigration,[packedBudget]=dirtyRoot;[packedRoot]=dirtyStamp;
+  [alignedCredit]=migration}
         drainingBudget=dirtyChannel(drainingRoster,offset,dirtyProfile,packedCredit)
         dirtyRoot,alignedCredit=credit[(-843347+180979)-(-662552)],12
         packedCredit=stamp[channel[-1444447]]
@@ -2456,7 +2644,8 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         packedBudget=alignedLease[drainingMigration]
         drainingMigration=dirtyChannel(packedBudget,offset,drainingSchema,drainingRevision)
         alignedLease,packedProfile,packedBudget=1,credit[-1741659],credit[-1708480]
-        dirtyProfile={[packedCredit]=dirtyRoot;[dirtyStamp]=drainingMigration,[packedBudget]=alignedLease;[packedProfile]=drainingBudget}
+        dirtyProfile={[packedCredit]=dirtyRoot;
+  [dirtyStamp]=drainingMigration,[packedBudget]=alignedLease;[packedProfile]=drainingBudget}
         alignedCredit=dirtyChannel(packedRoot,offset,drainingRoster,dirtyProfile)
         drainingRoster=26
         dirtyProfile=credit[(193676-666856)+473358]
@@ -2478,7 +2667,8 @@ return(function(entry,budget,schema,channel,root,offset,profile,witness,ledger,m
         drainingWitness,alignedPartition,drainingMigration=-240863,-10,0
         vault=dirtyChannel(packedCredit,offset,drainingMigration,drainingRoot,drainingWitness,alignedPartition)
         alignedPartition=credit[143]
-        packedProfile={[packedBudget]=alignedLease,[dirtyStamp]=dirtyRoot;[dirtyClaim]=vault,[alignedPartition]=alignedCredit}
+        packedProfile={[packedBudget]=alignedLease,
+  [dirtyStamp]=dirtyRoot;[dirtyClaim]=vault,[alignedPartition]=alignedCredit}
         dirtyProfile=dirtyChannel(drainingRoster,offset,packedRoot,packedProfile)
         packedProfile,drainingRoster=credit[-1540257],-12399247>=9129363
         packedProfile=drainingHeartbeat[packedProfile]

@@ -694,6 +694,64 @@ def strip_dead_nil_clears(source: str) -> tuple[str, int, int]:
     return "\n".join(out), len(drop), kept
 
 
+def wrap_long_tables(source: str, limit: int = 100) -> tuple[str, int]:
+    """Break table constructors longer than `limit` characters onto their own lines.
+
+    The obfuscator builds its alphabets as one gigantic constructor, which
+    produces a single 16,875-character line that no one can read.  Splitting
+    at the top-level separators inside the braces changes nothing about the
+    table; it only lets a reader see the entries.
+
+    Only braces that belong to a table constructor (`{`) are considered, and
+    only separators at that brace's own nesting level are used as split
+    points, so nested tables keep working.
+    """
+    from deobfuscate import lex as _lex
+
+    tokens = _lex(source)
+    edits: list[tuple[int, int]] = []
+    for i, tk in enumerate(tokens):
+        if tk.text != "{":
+            continue
+        depth = 0
+        close = None
+        seps: list[int] = []
+        for j in range(i, len(tokens)):
+            u = tokens[j]
+            if u.text in "({[":
+                depth += 1
+            elif u.text in ")}]":
+                depth -= 1
+                if depth == 0:
+                    close = u
+                    break
+            elif u.text in (",", ";") and depth == 1:
+                seps.append(u.end)
+        if close is None or not seps:
+            continue
+        if close.end - tk.start <= limit:
+            continue
+        for pos in seps:
+            edits.append((pos, pos))
+    if not edits:
+        return source, 0
+    edits = sorted(set(edits))
+
+    # Rebuild, starting a new line only once the current one has grown past
+    # `limit`, so entries stay grouped instead of one-per-line.
+    out: list[str] = []
+    last = 0
+    line_start = 0
+    for pos, _ in edits:
+        out.append(source[last:pos])
+        if pos - line_start >= limit:
+            out.append("\n" + " " * 2)
+            line_start = pos + 3
+        last = pos
+    out.append(source[last:])
+    return "".join(out), len(edits)
+
+
 def strip_empty_blocks(source: str) -> tuple[str, int]:
     """Delete `do ... end` blocks with nothing in them, and empty `then` arms.
 
