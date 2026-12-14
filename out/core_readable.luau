@@ -422,318 +422,304 @@ end,function(entry,schema,channel,root,offset)
 local witness={}
 local migration,probe,shard,lease,revision,claim,vault,dirtyRoot,dirtyOffset,dirtyProfile,dirtyWitness,dirtyLedger,dirtyMigration,dirtyProbe,dirtyHeartbeat,dirtyShard,dirtyLease,dirtyPartition,dirtyRevision,dirtyGuard,dirtyReplica,dirtyStamp,dirtyBacklog,dirtyStack,dirtySession,dirtyPayload,dirtyClaim,dirtyVault,drainingEntry,drainingBudget,drainingSchema,drainingChannel,drainingRoster,drainingWindow,drainingDelta,drainingFrame,drainingCredit,drainingRoot,drainingOffset,drainingProfile,drainingWitness,drainingLedger,drainingMigration,drainingProbe,drainingHeartbeat,drainingShard,drainingLease,drainingPartition,drainingRevision,drainingGuard,drainingReplica,drainingStamp,drainingBacklog,drainingStack,drainingSession,drainingPayload,drainingClaim,drainingVault,alignedEntry,alignedBudget,alignedSchema,alignedChannel,alignedRoster,alignedWindow,alignedDelta,alignedFrame,alignedCredit,alignedRoot,alignedOffset,alignedProfile,alignedWitness,alignedLedger,alignedMigration,alignedProbe,alignedHeartbeat,alignedShard,alignedLease,alignedPartition,alignedRevision,alignedGuard,alignedReplica,alignedStamp,alignedBacklog,alignedStack,alignedSession,alignedPayload,alignedClaim,alignedVault,packedEntry,packedBudget,packedSchema,packedChannel,packedRoster,packedWindow,packedDelta,packedFrame,packedCredit,packedRoot,packedOffset,packedProfile
 while entry
-  do if 8157657>entry then
-      if 3874202>entry then
-        
-          if entry>1888174 then
-            
-              if entry<(-686163+2018272536)%19370990 then
-                  if(3755463.5-218088)-1011956>entry then
-                if entry>2159306 then
-                    if entry>2397314.5 then
-  if 2483237.5>entry then
-    if entry<(514966+-1283796)+3174973 then
-      vault,entry=.94,4835965
-                      dirtyStamp=vault
-                    elseif 2444951>entry then
+  do-- flattened dispatch: 178 reachable case(s), 90 unreachable case(s) removed
+if entry<-2221890 then
+  entry=packedCredit and 797328 or 13640541
+    elseif entry<1888174 then
+  drainingWitness=credit[299]dirtyStamp=offset[drainingWitness]drainingWitness=nil
+    drainingWitness=credit[378]
+    packedCredit=dirtyStamp[drainingWitness]dirtyStamp,drainingWitness=nil,nil
+    packedRoot=credit[61]drainingRoot=drainingRevision[packedRoot]packedRoot=nil
+    vault=credit[-220649]packedRoot=dirtyProfile[vault]vault=nil
+    dirtyStamp=drainingRoot/packedRoot
+    packedRoot,drainingRoot=nil,nil
+    vault=credit[(1097393-530789)+-566340]packedRoot=drainingRevision[vault]vault=nil
+    packedProfile=credit[264]vault=dirtyProfile[packedProfile]packedProfile=nil
+    drainingRoot=packedRoot/vault
+    vault,packedRoot=nil,nil
+    packedRoot=1
+    drainingWitness=dirtyChannel(packedCredit,offset,dirtyStamp,drainingRoot,packedRoot)packedCredit,dirtyStamp,drainingRoot,packedRoot=nil,nil,nil,nil
+    drainingRoot=credit[275]packedRoot=drainingHeartbeat[drainingRoot]drainingRoot=nil
+    drainingRoot,vault=credit[-203688],credit[299]packedCredit=offset[vault]vault=nil
+    vault=credit[-1638285]dirtyStamp=packedCredit[vault]packedCredit,vault=nil,nil
+    packedCredit=.55
+    vault=dirtyChannel(dirtyStamp,offset,drainingWitness,packedCredit)dirtyStamp,packedCredit=nil,nil
+    packedRoot[drainingRoot]=vault
+    packedRoot,drainingRoot,vault=nil,nil,nil
+    drainingHeartbeat=nil
+    drainingSchema=nil
+    drainingRevision=nil
+    dirtyProfile=nil
+    drainingRoster=nil
+    drainingWitness=nil
+    entry=nil
+    drainingBacklog=replica()
+  elseif entry<2082540 then
+  dirtyRoot,dirtyStamp=credit[161],credit[(249184-16823)-((-277202+154309649%1685571)+-413189)]drainingBudget=stamp[channel[-459485]]packedBudget=offset[dirtyRoot]drainingWitness,dirtyClaim=credit[(372109+1847192582)%14663211],credit[-245179]dirtyRoot=nil
+  dirtyRoot=credit[256]drainingMigration=packedBudget[dirtyRoot]packedBudget,dirtyRoot=nil,nil
+  packedBudget,alignedCredit,alignedPartition=1,0,(300332390-(-1040305))%7727505
+  dirtyRoot=dirtyChannel(drainingMigration,offset,packedBudget,alignedCredit,alignedPartition,drainingRoot)drainingMigration,packedBudget,alignedCredit,alignedPartition=nil,nil,nil,nil
+  drainingGuard,drainingMigration,alignedPartition,packedBudget,alignedCredit,lease,dirtyStack=credit[336],9035132>15661989,credit[-1055345],credit[-121081],1,credit[-695651],credit[224]alignedLease={[dirtyClaim]=drainingRevision,[drainingWitness]=dirtyRoot;[alignedPartition]=alignedCredit;[packedBudget]=drainingMigration;[drainingGuard]=dirtyStack;[lease]=drainingSchema}dirtyClaim,dirtyRoot,drainingWitness,alignedCredit,alignedPartition,drainingMigration,packedBudget,dirtyStack,drainingGuard,lease=nil,nil,nil,nil,nil,nil,nil,nil,nil,nil
+  packedRoot=dirtyChannel(drainingBudget,offset,dirtyStamp,alignedLease)drainingBudget,dirtyStamp,alignedLease=nil,nil,nil
+  dirtyStamp=stamp[dirtyProfile]entry=dirtyStamp and 15348658 or(1002579+12688564)-525011
+  dirtyStamp=nil
+elseif entry<2159306 then
+  do
+  end
+vault=credit[358]drainingWitness=offset[vault]vault=nil
+vault=credit[-1750428]packedCredit=drainingWitness[vault]drainingWitness,vault=nil,nil
+drainingWitness=0
+vault=dirtyChannel(packedCredit,offset,drainingWitness,drainingSchema)packedCredit,drainingWitness=nil,nil
+dirtyProfile,entry=vault,1172528
+elseif entry<2397314 then
+  drainingMigration=credit[-329241]drainingMigration=migration[drainingMigration]drainingMigration=dirtyChannel(drainingMigration,offset,migration)drainingMigration=nil
+drainingMigration=credit[254]drainingMigration=migration[drainingMigration]do 
     
-      drainingMigration=stamp[dirtyProfile]dirtyClaim=not drainingMigration
-                    drainingMigration=nil
-                    entry=dirtyClaim and 8018501 or 2973596
-                    dirtyClaim=nil
-                  else 
+  end
+drainingMigration=dirtyChannel(drainingMigration,offset,migration)
+drainingMigration=nil
+drainingBudget=credit[200]dirtyRoot=migration[drainingBudget]drainingBudget=nil
+drainingBudget=credit[220]
+drainingRevision=dirtyRoot[drainingBudget]dirtyRoot,drainingBudget=nil,nil
+entry=drainingRevision and 6300500 or 15225261
+drainingRevision=nil
+elseif entry<2406140 then
+  vault,entry=.94,4835965
+dirtyStamp=vault
+elseif 2444951>entry then
+      
+        drainingMigration=stamp[dirtyProfile]dirtyClaim=not drainingMigration
+drainingMigration=nil
+entry=dirtyClaim and 8018501 or 2973596
+dirtyClaim=nil
+elseif entry<2483237 then
   entry=nil
-                  drainingBacklog=replica(drainingSchema)
-                end
-            else  if(755467-(-215034))+1533295>entry then
+drainingBacklog=replica(drainingSchema)
+elseif entry<2503800 then
   lease=credit[(60842488%667279-(-166173))-285877]
-              dirtyStack=offset[lease]drainingMigration=packedRoot
-              lease=nil
-              lease=credit[-1307836]drainingGuard=dirtyStack[lease]dirtyStack,lease=nil,nil
-              shard=delta[frame(window(-6922),7773466300240)]drainingPartition=offset[shard]shard=nil
-              shard=credit[256]dirtyStack=drainingPartition[shard]drainingPartition,shard=nil,nil
-              dirtyMigration=credit[161]dirtyShard=offset[dirtyMigration]
-              dirtyMigration=nil
-              dirtyMigration=credit[(557436491-(-70034))%6408119]
-              drainingPartition=dirtyShard[dirtyMigration]dirtyShard,dirtyMigration=nil,nil
-              do 
-    
-end
-              drainingPayload=(161434+-1157445)-(-1640280-(689003+(289550+-1622798)))revision=alignedLease[drainingMigration]
-              dirtyShard=revision/drainingPayload
-              drainingPayload,revision=nil,nil
-              drainingOffset=1
-              alignedOffset=drainingMigration+drainingOffset
-              drainingOffset=nil
-              drainingPayload=alignedLease[alignedOffset]alignedOffset=nil
-              alignedOffset=(1929700008-(476999-(-480769+584225218%16691038)))%(359886+10122620)revision=drainingPayload/alignedOffset
-              alignedOffset,drainingPayload=nil,nil
-              dirtyMigration=dirtyChannel(drainingPartition,offset,dirtyShard,revision)drainingPartition,dirtyShard,revision=nil,nil,nil
-              drainingPartition=credit[-316523]
-              dirtyShard=offset[drainingPartition]drainingPartition=nil
-              drainingPartition=credit[172]revision=dirtyShard[drainingPartition]dirtyShard,drainingPartition=nil,nil
-              drainingOffset=(17599776306%400208411-(-130105))%1670704
-              alignedOffset=drainingMigration+drainingOffset
-              drainingOffset=nil
-              drainingPayload=alignedLease[alignedOffset]alignedOffset=nil
-              alignedOffset=-124178
-              dirtyShard=drainingPayload/alignedOffset
-              alignedOffset,drainingPayload=nil,nil
-              drainingCredit=3
-              drainingOffset=drainingMigration+drainingCredit
-              drainingCredit=nil
-              alignedOffset=alignedLease[drainingOffset]drainingOffset=nil
-              drainingOffset=((606860-((-40381-650538)+197861))-832217)-267677
-              drainingPayload=alignedOffset/drainingOffset
-              drainingOffset,alignedOffset=nil,nil
-              drainingPartition=dirtyChannel(revision,offset,dirtyShard,drainingPayload)revision,dirtyShard,drainingPayload=nil,nil,nil
-              do
-end
-              revision=credit[161]do
-end
-              dirtyShard=offset[revision]revision=nil
-              revision=credit[-1277694]drainingPayload=dirtyShard[revision]
-              dirtyShard,revision=nil,nil
-              drainingCredit=4
-              drainingOffset=drainingMigration+drainingCredit
-              drainingCredit=nil
-              alignedOffset=alignedLease[drainingOffset]drainingOffset=nil
-              drainingOffset=(-1039351+748202)-(-104296-(271935+-85058))
-              dirtyShard=alignedOffset/drainingOffset
-              drainingOffset,alignedOffset=nil,nil
-              packedChannel=5
-              drainingCredit=drainingMigration+packedChannel
-              packedChannel=nil
-              drainingOffset=alignedLease[drainingCredit]
-              drainingCredit=nil
-              drainingCredit=-166480
-              do
-end
-              alignedOffset=drainingOffset/drainingCredit
-              drainingCredit,drainingOffset=nil,nil
-              revision=replica(dirtyChannel(drainingPayload,offset,dirtyShard,alignedOffset))drainingPayload,dirtyShard,alignedOffset=nil,nil,nil
-              shard=replica(dirtyChannel(dirtyStack,offset,dirtyMigration,drainingPartition,dirtyWindow(revision)))do
-end
-              dirtyStack,dirtyMigration,drainingPartition,revision=nil,nil,nil,nil
-              lease=dirtyChannel(drainingGuard,offset,packedBudget,dirtyWindow(shard))drainingGuard,lease,shard=nil,nil,nil
-              drainingMigration=nil
-              entry=-14094290
-            else drainingMigration=stamp[drainingHeartbeat]dirtyClaim=credit[-731874]drainingRoster=drainingMigration[dirtyClaim]drainingMigration,dirtyClaim=nil,nil
-            dirtyClaim=credit[336]drainingMigration=stamp[drainingSchema]drainingRoster[dirtyClaim]=drainingMigration
-            drainingRoster,dirtyClaim,drainingMigration=nil,nil,nil
-            dirtyClaim=stamp[drainingHeartbeat]drainingRoster=credit[352]
-            drainingMigration=dirtyClaim[drainingRoster]dirtyClaim,drainingRoster=nil,nil
-            drainingRoster=credit[147]
-            dirtyClaim=stamp[drainingWitness]drainingMigration[drainingRoster]=dirtyClaim
-            drainingMigration,drainingRoster,dirtyClaim=nil,nil,nil
-            drainingRoster=credit[114]dirtyClaim=stamp[drainingHeartbeat]drainingMigration=stamp[packedRoot]dirtyStamp=stamp[packedCredit]alignedLease=-7495195>=9209680
-            drainingRoster=dirtyClaim[drainingRoster]
-            drainingRoster=dirtyChannel(drainingRoster,offset,dirtyClaim,drainingMigration,dirtyStamp,alignedLease)
-            drainingRoster,dirtyClaim,drainingMigration,dirtyStamp,alignedLease=nil,nil,nil,nil,nil
-            entry=nil
-            drainingBacklog=replica()
-          end
-      end
-  else 
-     drainingMigration=credit[-329241]drainingMigration=migration[drainingMigration]drainingMigration=dirtyChannel(drainingMigration,offset,migration)drainingMigration=nil
-  drainingMigration=credit[254]drainingMigration=migration[drainingMigration]do 
-  
-end
-  drainingMigration=dirtyChannel(drainingMigration,offset,migration)
-  drainingMigration=nil
-  drainingBudget=credit[200]dirtyRoot=migration[drainingBudget]drainingBudget=nil
-  drainingBudget=credit[220]
-  drainingRevision=dirtyRoot[drainingBudget]dirtyRoot,drainingBudget=nil,nil
-  entry=drainingRevision and 6300500 or 15225261
-  drainingRevision=nil
-end
-else  if entry>(2124671.5-51678)-(-9552)then
-   do
-end
-  vault=credit[358]drainingWitness=offset[vault]vault=nil
-  vault=credit[-1750428]packedCredit=drainingWitness[vault]drainingWitness,vault=nil,nil
-  drainingWitness=0
-  vault=dirtyChannel(packedCredit,offset,drainingWitness,drainingSchema)packedCredit,drainingWitness=nil,nil
-  dirtyProfile,entry=vault,1172528
-else   dirtyRoot,dirtyStamp=credit[161],credit[(249184-16823)-((-277202+154309649%1685571)+-413189)]drainingBudget=stamp[channel[-459485]]packedBudget=offset[dirtyRoot]drainingWitness,dirtyClaim=credit[(372109+1847192582)%14663211],credit[-245179]dirtyRoot=nil
-dirtyRoot=credit[256]drainingMigration=packedBudget[dirtyRoot]packedBudget,dirtyRoot=nil,nil
-packedBudget,alignedCredit,alignedPartition=1,0,(300332390-(-1040305))%7727505
-dirtyRoot=dirtyChannel(drainingMigration,offset,packedBudget,alignedCredit,alignedPartition,drainingRoot)drainingMigration,packedBudget,alignedCredit,alignedPartition=nil,nil,nil,nil
-drainingGuard,drainingMigration,alignedPartition,packedBudget,alignedCredit,lease,dirtyStack=credit[336],9035132>15661989,credit[-1055345],credit[-121081],1,credit[-695651],credit[224]alignedLease={[dirtyClaim]=drainingRevision,[drainingWitness]=dirtyRoot;[alignedPartition]=alignedCredit;[packedBudget]=drainingMigration;[drainingGuard]=dirtyStack;[lease]=drainingSchema}dirtyClaim,dirtyRoot,drainingWitness,alignedCredit,alignedPartition,drainingMigration,packedBudget,dirtyStack,drainingGuard,lease=nil,nil,nil,nil,nil,nil,nil,nil,nil,nil
-packedRoot=dirtyChannel(drainingBudget,offset,dirtyStamp,alignedLease)drainingBudget,dirtyStamp,alignedLease=nil,nil,nil
-dirtyStamp=stamp[dirtyProfile]entry=dirtyStamp and 15348658 or(1002579+12688564)-525011
-dirtyStamp=nil
-end
-end
-else if(-1029611+1917949285)%18951734>entry then
-  if entry<2619699 then
-    if(-38098+-767506)+3358763>entry then
-      if 2547863.5>entry then
-        
-          if((330291+-544872)+2553781328)%13569294>entry then
-            drainingSchema=nil
-          drainingBudget=nil
-          entry=-3393507
-        elseif entry<2545842.5 then
-          drainingRoot=credit[177]drainingHeartbeat=offset[drainingRoot]drainingRoot=nil
-        drainingRoster=partition(3586416,{channel[((172016-(335716-(-135641)))+8599)-(337176-627922)]},offset)drainingBudget={dirtyChannel(drainingHeartbeat,offset,drainingRoster)}drainingRevision,drainingRoot=drainingBudget[2],drainingBudget[1]drainingBudget,drainingHeartbeat,drainingRoster=nil,nil,nil
-        drainingRoster=drainingRoot
-        entry=drainingRoot and 11854922 or 12978491
-      else entry=drainingRevision
-      drainingRevision=nil
-      drainingHeartbeat=drainingSchema
-      drainingSchema=nil
-      entry=1597211
-    end
-else if 2549490>entry then
+dirtyStack=offset[lease]drainingMigration=packedRoot
+lease=nil
+lease=credit[-1307836]drainingGuard=dirtyStack[lease]dirtyStack,lease=nil,nil
+shard=delta[frame(window(-6922),7773466300240)]drainingPartition=offset[shard]shard=nil
+shard=credit[256]dirtyStack=drainingPartition[shard]drainingPartition,shard=nil,nil
+dirtyMigration=credit[161]dirtyShard=offset[dirtyMigration]
+dirtyMigration=nil
+dirtyMigration=credit[(557436491-(-70034))%6408119]
+drainingPartition=dirtyShard[dirtyMigration]dirtyShard,dirtyMigration=nil,nil
+do 
+      
+  end
+drainingPayload=(161434+-1157445)-(-1640280-(689003+(289550+-1622798)))revision=alignedLease[drainingMigration]
+dirtyShard=revision/drainingPayload
+drainingPayload,revision=nil,nil
+drainingOffset=1
+alignedOffset=drainingMigration+drainingOffset
+drainingOffset=nil
+drainingPayload=alignedLease[alignedOffset]alignedOffset=nil
+alignedOffset=(1929700008-(476999-(-480769+584225218%16691038)))%(359886+10122620)revision=drainingPayload/alignedOffset
+alignedOffset,drainingPayload=nil,nil
+dirtyMigration=dirtyChannel(drainingPartition,offset,dirtyShard,revision)drainingPartition,dirtyShard,revision=nil,nil,nil
+drainingPartition=credit[-316523]
+dirtyShard=offset[drainingPartition]drainingPartition=nil
+drainingPartition=credit[172]revision=dirtyShard[drainingPartition]dirtyShard,drainingPartition=nil,nil
+drainingOffset=(17599776306%400208411-(-130105))%1670704
+alignedOffset=drainingMigration+drainingOffset
+drainingOffset=nil
+drainingPayload=alignedLease[alignedOffset]alignedOffset=nil
+alignedOffset=-124178
+dirtyShard=drainingPayload/alignedOffset
+alignedOffset,drainingPayload=nil,nil
+drainingCredit=3
+drainingOffset=drainingMigration+drainingCredit
+drainingCredit=nil
+alignedOffset=alignedLease[drainingOffset]drainingOffset=nil
+drainingOffset=((606860-((-40381-650538)+197861))-832217)-267677
+drainingPayload=alignedOffset/drainingOffset
+drainingOffset,alignedOffset=nil,nil
+drainingPartition=dirtyChannel(revision,offset,dirtyShard,drainingPayload)revision,dirtyShard,drainingPayload=nil,nil,nil
+do
+  end
+revision=credit[161]do
+  end
+dirtyShard=offset[revision]revision=nil
+revision=credit[-1277694]drainingPayload=dirtyShard[revision]
+dirtyShard,revision=nil,nil
+drainingCredit=4
+drainingOffset=drainingMigration+drainingCredit
+drainingCredit=nil
+alignedOffset=alignedLease[drainingOffset]drainingOffset=nil
+drainingOffset=(-1039351+748202)-(-104296-(271935+-85058))
+dirtyShard=alignedOffset/drainingOffset
+drainingOffset,alignedOffset=nil,nil
+packedChannel=5
+drainingCredit=drainingMigration+packedChannel
+packedChannel=nil
+drainingOffset=alignedLease[drainingCredit]
+drainingCredit=nil
+drainingCredit=-166480
+do
+  end
+alignedOffset=drainingOffset/drainingCredit
+drainingCredit,drainingOffset=nil,nil
+revision=replica(dirtyChannel(drainingPayload,offset,dirtyShard,alignedOffset))drainingPayload,dirtyShard,alignedOffset=nil,nil,nil
+shard=replica(dirtyChannel(dirtyStack,offset,dirtyMigration,drainingPartition,dirtyWindow(revision)))do
+  end
+dirtyStack,dirtyMigration,drainingPartition,revision=nil,nil,nil,nil
+lease=dirtyChannel(drainingGuard,offset,packedBudget,dirtyWindow(shard))drainingGuard,lease,shard=nil,nil,nil
+drainingMigration=nil
+entry=-14094290
+elseif entry<2525420 then
+  drainingMigration=stamp[drainingHeartbeat]dirtyClaim=credit[-731874]drainingRoster=drainingMigration[dirtyClaim]drainingMigration,dirtyClaim=nil,nil
+dirtyClaim=credit[336]drainingMigration=stamp[drainingSchema]drainingRoster[dirtyClaim]=drainingMigration
+drainingRoster,dirtyClaim,drainingMigration=nil,nil,nil
+dirtyClaim=stamp[drainingHeartbeat]drainingRoster=credit[352]
+drainingMigration=dirtyClaim[drainingRoster]dirtyClaim,drainingRoster=nil,nil
+drainingRoster=credit[147]
+dirtyClaim=stamp[drainingWitness]drainingMigration[drainingRoster]=dirtyClaim
+drainingMigration,drainingRoster,dirtyClaim=nil,nil,nil
+drainingRoster=credit[114]dirtyClaim=stamp[drainingHeartbeat]drainingMigration=stamp[packedRoot]dirtyStamp=stamp[packedCredit]alignedLease=-7495195>=9209680
+drainingRoster=dirtyClaim[drainingRoster]
+drainingRoster=dirtyChannel(drainingRoster,offset,dirtyClaim,drainingMigration,dirtyStamp,alignedLease)
+drainingRoster,dirtyClaim,drainingMigration,dirtyStamp,alignedLease=nil,nil,nil,nil,nil
+entry=nil
+drainingBacklog=replica()
+elseif entry<2539480 then
+  drainingSchema=nil
+drainingBudget=nil
+entry=-3393507
+elseif entry<2545842.5 then
+            drainingRoot=credit[177]drainingHeartbeat=offset[drainingRoot]drainingRoot=nil
+drainingRoster=partition(3586416,{channel[((172016-(335716-(-135641)))+8599)-(337176-627922)]},offset)drainingBudget={dirtyChannel(drainingHeartbeat,offset,drainingRoster)}drainingRevision,drainingRoot=drainingBudget[2],drainingBudget[1]drainingBudget,drainingHeartbeat,drainingRoster=nil,nil,nil
+drainingRoster=drainingRoot
+entry=drainingRoot and 11854922 or 12978491
+elseif entry<2547863 then
+  entry=drainingRevision
+drainingRevision=nil
+drainingHeartbeat=drainingSchema
+drainingSchema=nil
+entry=1597211
+elseif entry<2549490 then
   drainingSchema=credit[(2816085521-151159)%11446887]drainingRoot=drainingHeartbeat[drainingSchema]drainingSchema=nil
-  drainingSchema=credit[284]drainingSchema=drainingRoot[drainingSchema]drainingSchema=dirtyChannel(drainingSchema,offset,drainingRoot)drainingSchema,drainingRoot=nil,nil
-  entry=4904812
-else migration=credit[30]drainingSchema=offset[migration]migration=nil
+drainingSchema=credit[284]drainingSchema=drainingRoot[drainingSchema]drainingSchema=dirtyChannel(drainingSchema,offset,drainingRoot)drainingSchema,drainingRoot=nil,nil
+entry=4904812
+elseif entry<2553160 then
+  migration=credit[30]drainingSchema=offset[migration]migration=nil
 migration=credit[129]drainingHeartbeat=drainingSchema[migration]drainingSchema,migration=nil,nil
 drainingRevision=stamp[channel[2]]drainingRoot=credit[-730894]drainingSchema=drainingRevision[drainingRoot]drainingRevision,drainingRoot=nil,nil
 drainingRoot=stamp[channel[1]]migration=dirtyChannel(drainingHeartbeat,offset,drainingSchema,drainingRoot)drainingHeartbeat,migration,drainingSchema,drainingRoot=nil,nil,nil,nil
 drainingBacklog=replica()entry=nil
-end
-end
-else if entry<2591250.5 then
-  if 2564026>entry then
-    
-      entry=drainingRoot
-    drainingRoot=nil
-    migration=not drainingRevision
-    drainingRevision=nil
-    entry,drainingSchema=migration and 5596606 or 13342750,migration
-    migration=nil
-  elseif entry<2580811.5 then
-
-  entry=drainingSchema and(569192+2975595246)%11945389 or-15912436
-else dirtyProfile=credit[-744325]drainingBudget=offset[dirtyProfile]dirtyProfile=nil
+elseif entry<2564026 then
+  entry=drainingRoot
+drainingRoot=nil
+migration=not drainingRevision
+drainingRevision=nil
+entry,drainingSchema=migration and 5596606 or 13342750,migration
+migration=nil
+elseif entry<2580811.5 then
+  
+    entry=drainingSchema and(569192+2975595246)%11945389 or-15912436
+elseif entry<2591250 then
+  dirtyProfile=credit[-744325]drainingBudget=offset[dirtyProfile]dirtyProfile=nil
 dirtyProfile=dirtyChannel(drainingBudget,offset,drainingRoot)drainingBudget=nil
 drainingBudget=credit[-1842641]migration=dirtyProfile==drainingBudget
 drainingBudget,dirtyProfile=nil,nil
 drainingRoster=migration
 migration=nil
 entry=11500442
-end
-else if 2605107>entry then
+elseif entry<2605107 then
   drainingRevision=dirtyChannel(drainingSchema,offset,migration)drainingSchema,migration=nil,nil
-  migration,dirtyProfile=drainingRevision,credit[395]drainingBudget=offset[dirtyProfile]drainingSchema=credit[-76996]dirtyProfile=nil
-  dirtyProfile=delta[frame(window(-7234),28208573777745)]drainingRoster=drainingBudget[dirtyProfile]drainingBudget,dirtyProfile=nil,nil
-  packedCredit=stamp[channel[1]]vault=credit[(-450407+872408)-421852]drainingBudget=packedCredit[vault]packedCredit,vault=nil,nil
-  packedCredit=credit[-1564736]vault=drainingRevision[packedCredit]packedCredit=nil
-  dirtyProfile=dirtyChannel(drainingRoster,offset,drainingBudget,vault)drainingRoster,drainingBudget,vault=nil,nil,nil
-  entry=dirtyProfile and 11957954 or 3525052
-  dirtyProfile=nil
-  else
+migration,dirtyProfile=drainingRevision,credit[395]drainingBudget=offset[dirtyProfile]drainingSchema=credit[-76996]dirtyProfile=nil
+dirtyProfile=delta[frame(window(-7234),28208573777745)]drainingRoster=drainingBudget[dirtyProfile]drainingBudget,dirtyProfile=nil,nil
+packedCredit=stamp[channel[1]]vault=credit[(-450407+872408)-421852]drainingBudget=packedCredit[vault]packedCredit,vault=nil,nil
+packedCredit=credit[-1564736]vault=drainingRevision[packedCredit]packedCredit=nil
+dirtyProfile=dirtyChannel(drainingRoster,offset,drainingBudget,vault)drainingRoster,drainingBudget,vault=nil,nil,nil
+entry=dirtyProfile and 11957954 or 3525052
+dirtyProfile=nil
+elseif entry<2619699 then
   entry,alignedProbe=-13069506,.2
-  drainingWitness=alignedProbe
-end
-end
-end
-else 
-  if entry<2718251.5 then
-    
-       if entry<2628076 then
+drainingWitness=alignedProbe
+elseif entry<2628076 then
   alignedStamp=credit[(-1013098-(-815767))-((99701-(-745553))-2115435013%8291734)]alignedStamp=drainingHeartbeat[alignedStamp]alignedStamp=dirtyChannel(alignedStamp,offset,drainingHeartbeat,packedRoot)alignedStamp=nil
-    entry=(134625522393%1704205658)%14821700
-  elseif entry<-3468351 then
-packedProfile=nil
-  drainingBacklog=replica(packedProfile)packedProfile=nil
-  entry=nil
-else drainingWitness,dirtyProfile,alignedPartition=nil,nil,nil
+entry=(134625522393%1704205658)%14821700
+elseif entry<-3468351 then
+  packedProfile=nil
+drainingBacklog=replica(packedProfile)packedProfile=nil
+entry=nil
+elseif entry<2718251 then
+  drainingWitness,dirtyProfile,alignedPartition=nil,nil,nil
 entry=nil
 drainingBacklog=replica(drainingBudget)
-end
-else 
-  if entry<2756332 then
-    
-      if entry<2741226.5 then
-        drainingRoot=nil
-    vault=nil
-    entry=(756478-289221)+15059020
-  elseif 2746151>entry then
-      drainingSchema,entry=nil,(384898+9564213)-(-711426)drainingRoot=drainingSchema
-else if not(SESSION_TTL==alignedShard and SESSION_TTL~=alignedShard)then
-      packedCredit[vault]=drainingWitness
-  packedCredit,vault,drainingWitness=nil,nil,nil
-end
-drainingRevision=nil
-dirtyProfile=nil
-entry=1582465
-end
-else if 2779911.5>entry then
-  drainingRoster=credit[185]drainingRoot=drainingSchema==drainingRoster
-  drainingRoster=nil
-  entry,migration=drainingRoot and 11756670 or 3651624,drainingRoot
+elseif entry<2741226 then
   drainingRoot=nil
-else drainingHeartbeat=schema[-1640289]drainingRevision=stamp[channel[1]]drainingRoot=dirtyChannel(drainingRevision,offset,drainingHeartbeat)drainingRevision=nil
+vault=nil
+entry=(756478-289221)+15059020
+elseif 2746151>entry then
+        drainingSchema,entry=nil,(384898+9564213)-(-711426)drainingRoot=drainingSchema
+elseif entry<2756332 then
+  packedCredit[vault]=drainingWitness
+packedCredit,vault,drainingWitness=nil,nil,nil
+elseif entry<2779911 then
+  drainingRoster=credit[185]drainingRoot=drainingSchema==drainingRoster
+drainingRoster=nil
+entry,migration=drainingRoot and 11756670 or 3651624,drainingRoot
+drainingRoot=nil
+elseif entry<2794540 then
+  drainingHeartbeat=schema[-1640289]drainingRevision=stamp[channel[1]]drainingRoot=dirtyChannel(drainingRevision,offset,drainingHeartbeat)drainingRevision=nil
 drainingRevision=.32
 migration=drainingRoot>drainingRevision
 drainingRevision,drainingRoot=nil,nil
 entry=migration and 14159041 or 12192656
 migration=nil
-end
-end
-end
-end
-else 
-   if entry<(-510983+539705118021%(73992+2133182662))%(12232437.5-(-104849+((-564385-(-724439))+-83426)))then
-  if entry<2812832 then
-    if 2800634.5>entry then
-      drainingRoster=credit[102]drainingRoot=offset[drainingRoster]drainingRoster=nil
-      drainingSchema=drainingRoot
-      drainingRoot=nil
-      entry=7525409
-    elseif entry<(2210107293-(1018173175%14326290+-1954098))%9317492.5 then
-    entry=drainingRoster and 6115969 or 7016734
-    drainingRoster=nil
-  else migration=credit[72]drainingRoster=stamp[channel[-1200729]]drainingHeartbeat=stamp[channel[-505262]]drainingSchema=drainingHeartbeat[migration]drainingHeartbeat,migration=nil,nil
-  drainingRevision=credit[-971840]drainingRevision=drainingRoster[drainingRevision]migration=credit[31]drainingRevision=dirtyChannel(drainingRevision,offset,drainingRoster,drainingSchema,migration)drainingRevision,drainingRoster,drainingSchema,migration=nil,nil,nil,nil
-  drainingBudget=credit[-836184]migration=stamp[channel[1]]drainingRoot=stamp[channel[1]]drainingHeartbeat=drainingRoot[drainingBudget]drainingRoot,drainingBudget=nil,nil
-  drainingBudget=credit[(((-1084264-(-592666))+-891165)-(-894284))-(-24949+-463750)]drainingRevision=drainingHeartbeat[drainingBudget]drainingHeartbeat,drainingBudget=nil,nil
-  entry=drainingRevision and(-742478+1648785)+-886162 or 293811
-  drainingRevision=nil
-end
-else if((-806472+1590124)+1777250.5)-(-259853)>entry then
-  
-    drainingSchema=not drainingHeartbeat
-  entry=drainingSchema and 6474174 or 14470451
-  drainingSchema=nil
-else migration,drainingRevision,drainingHeartbeat,drainingSchema=schema[3],credit[203],schema[((-1110439-(-440133))+(656147-(-181266+758277)))-(-591171)],schema[(755162+(257071+-1091301))+79070]drainingRevision=drainingSchema[drainingRevision]drainingBudget=credit[395]drainingRevision=dirtyChannel(drainingRevision,offset,drainingSchema,migration)drainingRoster=offset[drainingBudget]drainingBudget=nil
+elseif entry<2800634 then
+  drainingRoster=credit[102]drainingRoot=offset[drainingRoster]drainingRoster=nil
+drainingSchema=drainingRoot
+drainingRoot=nil
+entry=7525409
+elseif entry<(2210107293-(1018173175%14326290+-1954098))%9317492.5 then
+      entry=drainingRoster and 6115969 or 7016734
+drainingRoster=nil
+elseif entry<2812832 then
+  migration=credit[72]drainingRoster=stamp[channel[-1200729]]drainingHeartbeat=stamp[channel[-505262]]drainingSchema=drainingHeartbeat[migration]drainingHeartbeat,migration=nil,nil
+drainingRevision=credit[-971840]drainingRevision=drainingRoster[drainingRevision]migration=credit[31]drainingRevision=dirtyChannel(drainingRevision,offset,drainingRoster,drainingSchema,migration)drainingRevision,drainingRoster,drainingSchema,migration=nil,nil,nil,nil
+drainingBudget=credit[-836184]migration=stamp[channel[1]]drainingRoot=stamp[channel[1]]drainingHeartbeat=drainingRoot[drainingBudget]drainingRoot,drainingBudget=nil,nil
+drainingBudget=credit[(((-1084264-(-592666))+-891165)-(-894284))-(-24949+-463750)]drainingRevision=drainingHeartbeat[drainingBudget]drainingHeartbeat,drainingBudget=nil,nil
+entry=drainingRevision and(-742478+1648785)+-886162 or 293811
+drainingRevision=nil
+elseif entry<2820760 then
+  drainingSchema=not drainingHeartbeat
+entry=drainingSchema and 6474174 or 14470451
+drainingSchema=nil
+elseif entry<2836400 then
+  migration,drainingRevision,drainingHeartbeat,drainingSchema=schema[3],credit[203],schema[((-1110439-(-440133))+(656147-(-181266+758277)))-(-591171)],schema[(755162+(257071+-1091301))+79070]drainingRevision=drainingSchema[drainingRevision]drainingBudget=credit[395]drainingRevision=dirtyChannel(drainingRevision,offset,drainingSchema,migration)drainingRoster=offset[drainingBudget]drainingBudget=nil
 drainingBudget=credit[-108650]drainingRoot=drainingRoster[drainingBudget]drainingRoster,drainingBudget=nil,nil
 dirtyProfile=credit[194]drainingRoster=drainingHeartbeat[dirtyProfile]dirtyProfile=nil
 drainingBudget=dirtyChannel(drainingRoot,offset,drainingRoster,drainingRevision)drainingRoot,drainingBudget,drainingRoster=nil,nil,nil
 drainingBacklog=replica(drainingRevision)entry=nil
-end
-end
-else if(985558-255388)+2147192>entry then
-  if 2849860>entry then
-    packedProfile,dirtyProfile,migration=nil,nil,nil
-    dirtyProfile=credit[122]migration=offset[dirtyProfile]dirtyProfile=nil
-    alignedLease=stamp[drainingHeartbeat]packedCredit=credit[-637888]dirtyClaim=alignedLease[packedCredit]alignedLease,packedCredit=nil,nil
-    dirtyStamp,entry=dirtyClaim,dirtyClaim and 7116243 or 6561710
-    dirtyClaim=nil
-  elseif entry<2860295 then
-  drainingRevision=stamp[channel[(-566044-(-750957))+(-895872-(-710962))]]drainingRoster=dirtyChannel(drainingRevision,offset,drainingSchema,drainingRoot)drainingRevision,drainingRoster=nil,nil
-  drainingRoster=stamp[channel[4]]drainingBudget=stamp[channel[5]]dirtyProfile=replica(dirtyChannel(drainingBudget,offset,drainingRoot))drainingBudget=nil
-  drainingRevision=dirtyChannel(drainingRoster,offset,dirtyWindow(dirtyProfile))drainingRoster,drainingRevision,dirtyProfile=nil,nil,nil
-  drainingBudget=credit[-1333364]dirtyProfile=stamp[channel[-1922146]]drainingRoster=drainingRoot[drainingBudget]drainingBudget=nil
-  drainingRevision=replica(dirtyChannel(dirtyProfile,offset,drainingRoster))dirtyProfile,drainingRoster=nil,nil
-  drainingBacklog=replica(dirtyWindow(drainingRevision))drainingRevision=nil
-  entry=nil
-else 
+elseif entry<2849860 then
+  packedProfile,dirtyProfile,migration=nil,nil,nil
+dirtyProfile=credit[122]migration=offset[dirtyProfile]dirtyProfile=nil
+alignedLease=stamp[drainingHeartbeat]packedCredit=credit[-637888]dirtyClaim=alignedLease[packedCredit]alignedLease,packedCredit=nil,nil
+dirtyStamp,entry=dirtyClaim,dirtyClaim and 7116243 or 6561710
+dirtyClaim=nil
+elseif entry<2860295 then
+    drainingRevision=stamp[channel[(-566044-(-750957))+(-895872-(-710962))]]drainingRoster=dirtyChannel(drainingRevision,offset,drainingSchema,drainingRoot)drainingRevision,drainingRoster=nil,nil
+drainingRoster=stamp[channel[4]]drainingBudget=stamp[channel[5]]dirtyProfile=replica(dirtyChannel(drainingBudget,offset,drainingRoot))drainingBudget=nil
+drainingRevision=dirtyChannel(drainingRoster,offset,dirtyWindow(dirtyProfile))drainingRoster,drainingRevision,dirtyProfile=nil,nil,nil
+drainingBudget=credit[-1333364]dirtyProfile=stamp[channel[-1922146]]drainingRoster=drainingRoot[drainingBudget]drainingBudget=nil
+drainingRevision=replica(dirtyChannel(dirtyProfile,offset,drainingRoster))dirtyProfile,drainingRoster=nil,nil
+drainingBacklog=replica(dirtyWindow(drainingRevision))drainingRevision=nil
+entry=nil
+elseif entry<2877360 then
   drainingHeartbeat=dirtySchema(drainingHeartbeat)drainingHeartbeat=nil
 drainingRoot=nil
 drainingBacklog=replica()entry=nil
-end
-else 
-  if entry<2889553.5 then
-    dirtyClaim=stamp[channel[3]]packedRoot=credit[35]dirtyStamp=dirtyClaim[packedRoot]dirtyClaim,packedRoot=nil,nil
-  drainingWitness=dirtyStamp
-  dirtyStamp=nil
-  entry=4974236
-else packedFrame,alignedDelta,packedOffset=nil,nil,nil
+elseif entry<2889553 then
+  dirtyClaim=stamp[channel[3]]packedRoot=credit[35]dirtyStamp=dirtyClaim[packedRoot]dirtyClaim,packedRoot=nil,nil
+drainingWitness=dirtyStamp
+dirtyStamp=nil
+entry=4974236
+elseif entry<3003410 then
+  packedFrame,alignedDelta,packedOffset=nil,nil,nil
 packedFrame,alignedMigration,dirtyProbe,dirtyPayload,alignedDelta,alignedWindow,alignedClaim,drainingLedger,drainingStack,alignedGuard,alignedBudget,alignedRevision=10333360~=14464921,12538776>-4124534,credit[251],credit[320],credit[66],(383753339219%2218319417)%24016118>=14514004,credit[-1739322],13003719>=-3202803,12766966>=11986137,credit[((-669704+-97848)+1160827)-392943],credit[60],(3798218-(-343143))-(((((31081606148860%195481882339)%(1038857914-(-954463)))%12790360+-1630090)-(-1013168))-76395)~=-1820084
 packedOffset={[alignedDelta]=packedFrame;[alignedClaim]=drainingStack;[alignedGuard]=alignedRevision,[dirtyPayload]=drainingLedger,[alignedBudget]=alignedMigration;[dirtyProbe]=alignedWindow}packedFrame,alignedDelta,drainingStack,alignedClaim,alignedRevision,alignedGuard,drainingLedger,dirtyPayload,alignedMigration,alignedBudget,alignedWindow,dirtyProbe=nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil
 dirtyProbe=session()stamp[dirtyProbe]=packedOffset
@@ -805,176 +791,164 @@ alignedSession={dirtyChannel(dirtyGuard,offset,drainingStamp)}packedEntry,packed
 dirtyGuard=not packedEntry
 entry=dirtyGuard and((-533709+(1155828043082-585927))%5867146673)%24587790 or-1140259
 dirtyGuard=nil
-end
-end
-end
-end
-end
-else  if entry<3632631 then
-  if entry<3483512.5 then
-    
-      if 3440487>entry then
-        if 3423778>entry then
-          if 3387503>entry then
-            drainingRoster=stamp[channel[-1551330]]dirtyProfile=dirtyChannel(drainingRoster,offset)drainingRoster,dirtyProfile=nil,nil
-          dirtyProfile=stamp[channel[9]]drainingRoster=dirtyChannel(dirtyProfile,offset,drainingRoot)dirtyProfile=nil
-          vault=credit[-1020395]dirtyProfile=drainingRoot[vault]vault=nil
-          migration=dirtyProfile
-          dirtyProfile=nil
-          drainingHeartbeat=drainingRoster
-          drainingRoster=nil
-          drainingRoot=nil
-          entry=6859312
-        elseif(4360634.5-(-17941))-(-449963+(1648009-223852))>entry then
-          drainingHeartbeat=schema[-1843315]drainingSchema=stamp[channel[1]]migration=dirtyChannel(drainingSchema,offset,drainingHeartbeat)drainingSchema=nil
-        drainingSchema,dirtyStamp=-1010826,credit[-119155]dirtyProfile=credit[221]drainingRevision=stamp[channel[-1285656]]packedCredit,drainingRoster=credit[219],credit[360]packedProfile=offset[dirtyStamp]vault=credit[29]dirtyStamp=nil
-        dirtyStamp=credit[-324870]drainingWitness=packedProfile[dirtyStamp]packedProfile,dirtyStamp=nil,nil
-        packedRoot,packedProfile=0.5,-1184748.5
-        dirtyStamp=dirtyChannel(drainingWitness,offset,packedProfile,packedRoot)drainingWitness,packedProfile,packedRoot=nil,nil,nil
-        packedRoot,dirtyClaim=credit[-566078],credit[161]drainingWitness=offset[dirtyClaim]dirtyClaim=nil
-        dirtyClaim=credit[172]packedProfile=drainingWitness[dirtyClaim]drainingWitness,dirtyClaim=nil,nil
-        alignedLease,drainingWitness=0.5,-1563658.5
-        dirtyClaim=dirtyChannel(packedProfile,offset,drainingWitness,alignedLease)packedProfile,drainingWitness,alignedLease=nil,nil,nil
-        alignedLease,drainingMigration=credit[-821483],credit[161]packedProfile=offset[drainingMigration]drainingMigration=nil
-        drainingMigration=credit[-1050304]drainingWitness=packedProfile[drainingMigration]packedProfile,drainingMigration=nil,nil
-        packedProfile=0
-        drainingMigration=dirtyChannel(drainingWitness,offset,drainingSchema,packedProfile)drainingWitness,packedProfile=nil,nil
-        alignedCredit=credit[184]dirtyRoot=offset[alignedCredit]packedProfile=credit[244]alignedCredit=nil
-        alignedCredit=credit[244]packedBudget=dirtyRoot[alignedCredit]dirtyRoot,alignedCredit=nil,nil
-        alignedCredit=credit[(738213+-1475548)+737599]drainingWitness=packedBudget[alignedCredit]packedBudget,alignedCredit=nil,nil
-        packedBudget,alignedCredit,dirtyRoot=-1764843,credit[75],credit[(533094+(178949-1028601))-(-316701)]drainingBudget={[dirtyProfile]=packedCredit,[vault]=dirtyStamp,[packedRoot]=dirtyClaim;[alignedLease]=drainingMigration;[packedProfile]=drainingWitness;[alignedCredit]=packedBudget,[dirtyRoot]=migration}packedCredit,dirtyProfile,dirtyStamp,vault,dirtyClaim,packedRoot,drainingMigration,alignedLease,drainingWitness,packedProfile,packedBudget,alignedCredit,dirtyRoot=nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil
-        drainingRoot=dirtyChannel(drainingRevision,offset,drainingRoster,drainingBudget)drainingRevision,drainingRoster,drainingBudget=nil,nil,nil
-        drainingWitness,dirtyRoot=credit[-1077770],12
-        drainingBudget=stamp[channel[3]]packedProfile=offset[drainingWitness]drainingRevision=credit[297]drainingWitness=nil
-        drainingWitness=credit[-416466]packedBudget=packedProfile[drainingWitness]packedProfile,drainingWitness=nil,nil
-        drainingWitness=credit[62]alignedCredit=packedBudget[drainingWitness]packedBudget,drainingWitness=nil,nil
-        drainingRoster=dirtyChannel(drainingBudget,offset,drainingRoot,drainingRevision,dirtyRoot,alignedCredit)drainingBudget,drainingRoster,drainingRevision,dirtyRoot,alignedCredit=nil,nil,nil,nil,nil
-        alignedCredit=stamp[channel[2]]drainingRevision,drainingBudget,drainingWitness,packedBudget,drainingMigration=credit[(1751572857%9619275+-666795)-197652],credit[221],credit[44],credit[(661420-477475)+((-1435395-(-730728))-(-520827))],credit[-2076009]alignedLease=offset[drainingMigration]drainingMigration=nil
-        drainingMigration=credit[-101934]packedProfile=alignedLease[drainingMigration]alignedLease,drainingMigration=nil,nil
-        packedRoot,alignedLease=0,-731695
-        drainingMigration=dirtyChannel(packedProfile,offset,alignedLease,packedRoot)packedProfile,alignedLease,packedRoot=nil,nil,nil
-        vault=credit[-12398]dirtyClaim=offset[vault]packedRoot=credit[244]vault=nil
-        vault=credit[244]packedProfile=dirtyClaim[vault]dirtyClaim,vault=nil,nil
-        vault=credit[264]alignedLease=packedProfile[vault]packedProfile,vault=nil,nil
-        packedProfile,vault,dirtyClaim=1,credit[-209846],credit[143]drainingRoster={[drainingBudget]=drainingWitness,[packedBudget]=drainingMigration,[packedRoot]=alignedLease,[vault]=packedProfile;[dirtyClaim]=drainingRoot}drainingWitness,drainingBudget,drainingMigration,packedBudget,alignedLease,packedRoot,packedProfile,vault,dirtyClaim=nil,nil,nil,nil,nil,nil,nil,nil,nil
-        dirtyRoot=dirtyChannel(alignedCredit,offset,drainingRevision,drainingRoster)alignedCredit,drainingRevision,drainingRoster=nil,nil,nil
-        drainingRevision,drainingRoster=26,credit[(37504+(343611386-(-78267)))%5825881]drainingRoster=drainingHeartbeat[drainingRoster]drainingRoster=dirtyChannel(drainingRoster,offset,drainingHeartbeat,dirtyRoot,drainingRevision)drainingRoster,drainingRevision=nil,nil
-        vault,drainingMigration,packedProfile=credit[-1169963],credit[161],delta[frame(window(-6947),9544886719451)]drainingRevision=stamp[channel[-2005852]]packedRoot,alignedCredit=credit[(-59275+503591)+-444211],credit[360]packedBudget=offset[drainingMigration]drainingMigration=nil
-        drainingMigration=credit[172]alignedLease=packedBudget[drainingMigration]packedBudget,drainingMigration=nil,nil
-        drainingBudget,packedBudget=0,-783009
-        drainingMigration=dirtyChannel(alignedLease,offset,packedBudget,drainingBudget)alignedLease,packedBudget,drainingBudget=nil,nil,nil
-        drainingBudget,dirtyStamp=credit[244],credit[184]drainingWitness=offset[dirtyStamp]dirtyStamp=nil
-        dirtyStamp=credit[-1862982]alignedLease=drainingWitness[dirtyStamp]drainingWitness,dirtyStamp=nil,nil
-        dirtyStamp=credit[-21110]packedBudget=alignedLease[dirtyStamp]alignedLease,dirtyStamp=nil,nil
-        drainingWitness,dirtyStamp,alignedLease=credit[-1962693],credit[75],1
-        dirtyClaim={[vault]=packedProfile,[packedRoot]=drainingMigration;[drainingBudget]=packedBudget;[dirtyStamp]=alignedLease;[drainingWitness]=dirtyRoot}packedProfile,vault,drainingMigration,packedRoot,packedBudget,drainingBudget,alignedLease,dirtyStamp,drainingWitness=nil,nil,nil,nil,nil,nil,nil,nil,nil
-        drainingRoster=dirtyChannel(drainingRevision,offset,alignedCredit,dirtyClaim)drainingRevision,alignedCredit,dirtyClaim=nil,nil,nil
-        alignedLease=4
-        dirtyClaim=stamp[channel[(5601069492%560607116)%5501044]]dirtyStamp=-606524
-        drainingWitness,drainingRevision=(2178866570-737011)%16134293,-1393252
-        alignedCredit=dirtyChannel(dirtyClaim,offset,drainingRoster,drainingRevision,drainingWitness,dirtyStamp,alignedLease)dirtyClaim,alignedCredit,drainingRevision,drainingWitness,dirtyStamp,alignedLease=nil,nil,nil,nil,nil,nil
-        drainingRevision,drainingWitness=(201524160956%1515323175)%12724592,credit[(-584455+1914686687)%(989503277%21223969)]alignedLease=stamp[channel[-658923]]dirtyStamp=dirtyChannel(alignedLease,offset,drainingRoster,drainingWitness,drainingRevision)alignedLease,dirtyStamp,drainingWitness,drainingRevision=nil,nil,nil,nil
-        drainingRevision=stamp[channel[2]]dirtyStamp,drainingBudget,alignedCredit,drainingMigration,dirtyClaim=credit[-1136390],credit[105],credit[221],credit[-1075757],delta[frame(window(-7197),560632628588)]packedRoot=offset[drainingMigration]drainingMigration=nil
-        drainingMigration=credit[172]packedBudget=packedRoot[drainingMigration]packedRoot,drainingMigration=nil,nil
-        vault,packedRoot=0,1
-        drainingMigration=dirtyChannel(packedBudget,offset,packedRoot,vault)packedBudget,packedRoot,vault=nil,nil,nil
-        dirtyProfile=credit[184]packedProfile=offset[dirtyProfile]vault=credit[244]dirtyProfile=nil
-        dirtyProfile=credit[244]packedBudget=packedProfile[dirtyProfile]packedProfile,dirtyProfile=nil,nil
-        dirtyProfile=credit[264]packedRoot=packedBudget[dirtyProfile]packedBudget,dirtyProfile=nil,nil
-        packedProfile,dirtyProfile,packedBudget=credit[143],credit[-319936],1
-        alignedLease={[alignedCredit]=dirtyClaim;[drainingBudget]=drainingMigration;[vault]=packedRoot,[dirtyProfile]=packedBudget;[packedProfile]=drainingRoster}dirtyClaim,alignedCredit,drainingMigration,drainingBudget,packedRoot,vault,packedBudget,dirtyProfile,packedProfile=nil,nil,nil,nil,nil,nil,nil,nil,nil
-        drainingWitness=dirtyChannel(drainingRevision,offset,dirtyStamp,alignedLease)drainingRevision,dirtyStamp,alignedLease=nil,nil,nil
-        drainingRevision,dirtyStamp=1023268<=(332952420-(-212567))%17144078,21
-        alignedLease=credit[85]alignedLease=drainingHeartbeat[alignedLease]alignedLease=dirtyChannel(alignedLease,offset,drainingHeartbeat,drainingWitness,dirtyStamp,drainingRevision)alignedLease,dirtyStamp,drainingRevision=nil,nil,nil
-        drainingMigration,packedBudget,dirtyProfile,vault,alignedLease=credit[161],credit[285],credit[221],credit[-795525],credit[360]drainingRevision=stamp[channel[-1298434]]drainingBudget=offset[drainingMigration]drainingMigration=nil
-        drainingMigration=credit[(-736596-(-94027+((342561+-431012)-271634)))-(-282656)]packedRoot=drainingBudget[drainingMigration]drainingBudget,drainingMigration=nil,nil
-        drainingBudget,alignedCredit=1,(89505-682305)+592800
-        drainingMigration=dirtyChannel(packedRoot,offset,drainingBudget,alignedCredit)packedRoot,drainingBudget,alignedCredit=nil,nil,nil
-        packedCredit=credit[-201676]dirtyClaim=offset[packedCredit]alignedCredit=credit[244]packedCredit=nil
-        packedCredit=credit[244]packedRoot=dirtyClaim[packedCredit]dirtyClaim,packedCredit=nil,nil
-        packedCredit=credit[(-422817-(-54784))+368297]drainingBudget=packedRoot[packedCredit]packedRoot,packedCredit=nil,nil
-        packedRoot,dirtyClaim,packedCredit=-371881,credit[143],credit[-506227]packedProfile={[dirtyProfile]=packedBudget,[vault]=drainingMigration;[alignedCredit]=drainingBudget,[packedCredit]=packedRoot,[dirtyClaim]=drainingWitness}packedBudget,dirtyProfile,drainingMigration,vault,drainingBudget,alignedCredit,packedRoot,packedCredit,dirtyClaim=nil,nil,nil,nil,nil,nil,nil,nil,nil
-        dirtyStamp=dirtyChannel(drainingRevision,offset,alignedLease,packedProfile)drainingRevision,alignedLease,packedProfile=nil,nil,nil
-        drainingRevision=18
-        packedProfile=stamp[channel[(22525990340%292659784)%(3425223-46095)]]packedRoot,dirtyClaim,packedCredit=18,-386566,14
-        alignedLease=dirtyChannel(packedProfile,offset,dirtyStamp,drainingRevision,dirtyClaim,packedCredit,packedRoot)packedProfile,alignedLease,drainingRevision,dirtyClaim,packedCredit,packedRoot=nil,nil,nil,nil,nil,nil
-        drainingRevision=(((470923+-219869)+-1060017)+1071955)-262978
-        packedRoot=stamp[channel[-1662295]]dirtyClaim=credit[297]packedCredit=dirtyChannel(packedRoot,offset,dirtyStamp,dirtyClaim,drainingRevision)packedRoot,packedCredit,dirtyClaim,drainingRevision=nil,nil,nil,nil
-        drainingRevision,dirtyClaim=credit[323],56
-        drainingRevision=drainingHeartbeat[drainingRevision]packedCredit=1
-        drainingRevision=dirtyChannel(drainingRevision,offset,drainingHeartbeat,dirtyStamp,dirtyClaim,packedCredit)dirtyClaim,packedCredit=nil,nil
-        packedRoot,alignedLease,packedCredit,dirtyClaim=credit[-1130964],56,drainingHeartbeat,credit[164]packedRoot=drainingHeartbeat[packedRoot]packedProfile=244
-        packedRoot=dirtyChannel(packedRoot,offset,drainingHeartbeat,drainingRevision,alignedLease,packedProfile)alignedLease,packedProfile=nil,nil
-        packedCredit[dirtyClaim]=packedRoot
-        packedCredit,dirtyClaim,packedRoot=nil,nil,nil
-        dirtyClaim,packedRoot=(-60651+888533721)%10452624,credit[180]packedRoot=drainingHeartbeat[packedRoot]packedRoot=dirtyChannel(packedRoot,offset,drainingHeartbeat,drainingRevision,dirtyClaim)dirtyClaim=nil
-        alignedCredit=credit[309]packedCredit,dirtyClaim=credit[29],packedRoot
-        alignedLease=offset[alignedCredit]alignedCredit=nil
-        alignedCredit=credit[256]packedProfile=alignedLease[alignedCredit]alignedLease,alignedCredit=nil,nil
-        alignedLease,drainingBudget=-1330019,0
-        alignedCredit=dirtyChannel(packedProfile,offset,alignedLease,drainingBudget)packedProfile,alignedLease,drainingBudget=nil,nil,nil
-        dirtyClaim[packedCredit]=alignedCredit
-        dirtyClaim,packedCredit,alignedCredit=nil,nil,nil
-        alignedLease=credit[-343447]drainingBudget=offset[alignedLease]alignedCredit,packedCredit=packedRoot,credit[-1102286]alignedLease=nil
-        alignedLease=credit[-407624]dirtyClaim=drainingBudget[alignedLease]drainingBudget,alignedLease=nil,nil
-        drainingBudget,packedProfile=-1255051,0
-        alignedLease=dirtyChannel(dirtyClaim,offset,drainingBudget,packedProfile)dirtyClaim,drainingBudget,packedProfile=nil,nil,nil
-        alignedCredit[packedCredit]=alignedLease
-        alignedCredit,packedCredit,alignedLease=nil,nil,nil
-        packedProfile,alignedCredit=42,credit[-1721247]alignedLease=stamp[channel[((603016+((3488796566-(-944515))%15369877+(-96824+-1598551)))+-507953)-(-1819097-(-997782))]]alignedCredit=drainingHeartbeat[alignedCredit]drainingBudget=-492060
-        alignedCredit=dirtyChannel(alignedCredit,offset,drainingHeartbeat,dirtyStamp,packedProfile,drainingBudget)packedProfile,drainingBudget=nil,nil
-        packedProfile,drainingBudget=-11835,-301716
-        packedCredit=dirtyChannel(alignedLease,offset,drainingHeartbeat,alignedCredit,drainingBudget,packedProfile)alignedLease,packedCredit,alignedCredit,drainingBudget,packedProfile=nil,nil,nil,nil,nil
-        drainingBudget,packedCredit,alignedCredit=credit[323],(858604+126127445)%3848062,48
-        drainingBudget=drainingHeartbeat[drainingBudget]drainingBudget=dirtyChannel(drainingBudget,offset,drainingHeartbeat,dirtyStamp,alignedCredit,packedCredit)alignedCredit,packedCredit=nil,nil
-        packedCredit,packedProfile=((-877418-(-116421))-(-692433))-((-404303-(-386154))-50463),credit[(408036324-705869)%5579866]packedProfile=drainingHeartbeat[packedProfile]packedProfile=dirtyChannel(packedProfile,offset,drainingHeartbeat,drainingBudget,packedCredit)packedProfile,drainingBudget,packedCredit=nil,nil,nil
-        packedCredit=stamp[channel[6]]dirtyClaim=stamp[channel[-1341807]]alignedLease=44
-        alignedCredit=alignedLease+dirtyClaim
-        dirtyClaim,alignedLease=nil,nil
-        packedProfile,alignedLease=credit[-2086861],4
-        packedProfile=drainingHeartbeat[packedProfile]packedProfile=dirtyChannel(packedProfile,offset,drainingHeartbeat,dirtyStamp,alignedCredit,alignedLease)alignedCredit,alignedLease=nil,nil
-        alignedCredit=-1750940
-        dirtyClaim=stamp[channel[7]]alignedLease=alignedCredit+dirtyClaim
-        dirtyClaim,alignedCredit=nil,nil
-        drainingBudget=dirtyChannel(packedCredit,offset,drainingHeartbeat,packedProfile,alignedLease)packedCredit,drainingBudget,packedProfile,alignedLease=nil,nil,nil,nil
-        packedProfile,drainingBudget=credit[323],34
-        packedProfile=drainingHeartbeat[packedProfile]packedCredit=5
-        packedProfile=dirtyChannel(packedProfile,offset,drainingHeartbeat,dirtyStamp,drainingBudget,packedCredit)drainingBudget,packedCredit=nil,nil
-        packedCredit,alignedLease=(1004724+-1551262)+546551,credit[-1471620]alignedLease=drainingHeartbeat[alignedLease]alignedLease=dirtyChannel(alignedLease,offset,drainingHeartbeat,packedProfile,packedCredit)alignedLease,packedProfile,packedCredit=nil,nil,nil
-        packedCredit=credit[-840401]packedCredit=drainingHeartbeat[packedCredit]alignedLease,packedProfile=2,40
-        packedCredit=dirtyChannel(packedCredit,offset,drainingHeartbeat,drainingRoster,packedProfile,alignedLease)packedProfile,alignedLease=nil,nil
-        alignedLease=stamp[channel[2]]drainingBudget,dirtyProfile=credit[360],credit[161]drainingMigration=offset[dirtyProfile]dirtyClaim=credit[34]dirtyProfile=nil
-        dirtyProfile=credit[294]vault=drainingMigration[dirtyProfile]drainingMigration,dirtyProfile=nil,nil
-        drainingMigration,packedBudget=15,0
-        dirtyProfile=dirtyChannel(vault,offset,drainingMigration,packedBudget)vault,drainingMigration,packedBudget=nil,nil,nil
-        alignedPartition=credit[161]vault=offset[alignedPartition]packedBudget=credit[-1774447]alignedPartition=nil
-        alignedPartition=credit[256]drainingMigration=vault[alignedPartition]vault,alignedPartition=nil,nil
-        lease,drainingGuard,dirtyStack,vault=0,-30,1,(-421629-(-125427+-602500))+(256138-562435)alignedPartition=dirtyChannel(drainingMigration,offset,vault,drainingGuard,dirtyStack,lease)drainingMigration,vault,drainingGuard,dirtyStack,lease=nil,nil,nil,nil,nil
-        dirtyStack,lease,drainingGuard=-2048719,credit[75],credit[((485250-371011)+474579)+-588675]alignedCredit={[dirtyClaim]=dirtyProfile,[packedBudget]=alignedPartition,[lease]=dirtyStack;[drainingGuard]=packedCredit}dirtyProfile,dirtyClaim,alignedPartition,packedBudget,dirtyStack,lease,drainingGuard=nil,nil,nil,nil,nil,nil,nil
-        packedProfile=dirtyChannel(alignedLease,offset,drainingBudget,alignedCredit)alignedLease,drainingBudget,alignedCredit=nil,nil,nil
-        alignedCredit=credit[349]alignedCredit=drainingHeartbeat[alignedCredit]alignedCredit=dirtyChannel(alignedCredit,offset,drainingHeartbeat,packedProfile)alignedCredit=nil
-        alignedLease=credit[200]drainingBudget=drainingHeartbeat[alignedLease]alignedLease=nil
-        alignedLease=credit[389]alignedCredit=drainingBudget[alignedLease]drainingBudget,alignedLease=nil,nil
-        entry=alignedCredit and-11248085 or 5087271
-        alignedCredit=nil
-      else drainingMigration=.14
-      packedRoot,entry=drainingMigration,-2505412
-    end
-else 
-    if entry<3432556.5 then
-      drainingSchema,entry=nil,5765927
-  drainingHeartbeat=drainingSchema
-else drainingRevision=stamp[channel[2]]drainingRoot,dirtyProfile=entry,credit[(614241+1095970949)%5652500]drainingSchema=offset[dirtyProfile]dirtyProfile=nil
+elseif entry<3387503 then
+  drainingRoster=stamp[channel[-1551330]]dirtyProfile=dirtyChannel(drainingRoster,offset)drainingRoster,dirtyProfile=nil,nil
+dirtyProfile=stamp[channel[9]]drainingRoster=dirtyChannel(dirtyProfile,offset,drainingRoot)dirtyProfile=nil
+vault=credit[-1020395]dirtyProfile=drainingRoot[vault]vault=nil
+migration=dirtyProfile
+dirtyProfile=nil
+drainingHeartbeat=drainingRoster
+drainingRoster=nil
+drainingRoot=nil
+entry=6859312
+elseif(4360634.5-(-17941))-(-449963+(1648009-223852))>entry then
+            drainingHeartbeat=schema[-1843315]drainingSchema=stamp[channel[1]]migration=dirtyChannel(drainingSchema,offset,drainingHeartbeat)drainingSchema=nil
+drainingSchema,dirtyStamp=-1010826,credit[-119155]dirtyProfile=credit[221]drainingRevision=stamp[channel[-1285656]]packedCredit,drainingRoster=credit[219],credit[360]packedProfile=offset[dirtyStamp]vault=credit[29]dirtyStamp=nil
+dirtyStamp=credit[-324870]drainingWitness=packedProfile[dirtyStamp]packedProfile,dirtyStamp=nil,nil
+packedRoot,packedProfile=0.5,-1184748.5
+dirtyStamp=dirtyChannel(drainingWitness,offset,packedProfile,packedRoot)drainingWitness,packedProfile,packedRoot=nil,nil,nil
+packedRoot,dirtyClaim=credit[-566078],credit[161]drainingWitness=offset[dirtyClaim]dirtyClaim=nil
+dirtyClaim=credit[172]packedProfile=drainingWitness[dirtyClaim]drainingWitness,dirtyClaim=nil,nil
+alignedLease,drainingWitness=0.5,-1563658.5
+dirtyClaim=dirtyChannel(packedProfile,offset,drainingWitness,alignedLease)packedProfile,drainingWitness,alignedLease=nil,nil,nil
+alignedLease,drainingMigration=credit[-821483],credit[161]packedProfile=offset[drainingMigration]drainingMigration=nil
+drainingMigration=credit[-1050304]drainingWitness=packedProfile[drainingMigration]packedProfile,drainingMigration=nil,nil
+packedProfile=0
+drainingMigration=dirtyChannel(drainingWitness,offset,drainingSchema,packedProfile)drainingWitness,packedProfile=nil,nil
+alignedCredit=credit[184]dirtyRoot=offset[alignedCredit]packedProfile=credit[244]alignedCredit=nil
+alignedCredit=credit[244]packedBudget=dirtyRoot[alignedCredit]dirtyRoot,alignedCredit=nil,nil
+alignedCredit=credit[(738213+-1475548)+737599]drainingWitness=packedBudget[alignedCredit]packedBudget,alignedCredit=nil,nil
+packedBudget,alignedCredit,dirtyRoot=-1764843,credit[75],credit[(533094+(178949-1028601))-(-316701)]drainingBudget={[dirtyProfile]=packedCredit,[vault]=dirtyStamp,[packedRoot]=dirtyClaim;[alignedLease]=drainingMigration;[packedProfile]=drainingWitness;[alignedCredit]=packedBudget,[dirtyRoot]=migration}packedCredit,dirtyProfile,dirtyStamp,vault,dirtyClaim,packedRoot,drainingMigration,alignedLease,drainingWitness,packedProfile,packedBudget,alignedCredit,dirtyRoot=nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil
+drainingRoot=dirtyChannel(drainingRevision,offset,drainingRoster,drainingBudget)drainingRevision,drainingRoster,drainingBudget=nil,nil,nil
+drainingWitness,dirtyRoot=credit[-1077770],12
+drainingBudget=stamp[channel[3]]packedProfile=offset[drainingWitness]drainingRevision=credit[297]drainingWitness=nil
+drainingWitness=credit[-416466]packedBudget=packedProfile[drainingWitness]packedProfile,drainingWitness=nil,nil
+drainingWitness=credit[62]alignedCredit=packedBudget[drainingWitness]packedBudget,drainingWitness=nil,nil
+drainingRoster=dirtyChannel(drainingBudget,offset,drainingRoot,drainingRevision,dirtyRoot,alignedCredit)drainingBudget,drainingRoster,drainingRevision,dirtyRoot,alignedCredit=nil,nil,nil,nil,nil
+alignedCredit=stamp[channel[2]]drainingRevision,drainingBudget,drainingWitness,packedBudget,drainingMigration=credit[(1751572857%9619275+-666795)-197652],credit[221],credit[44],credit[(661420-477475)+((-1435395-(-730728))-(-520827))],credit[-2076009]alignedLease=offset[drainingMigration]drainingMigration=nil
+drainingMigration=credit[-101934]packedProfile=alignedLease[drainingMigration]alignedLease,drainingMigration=nil,nil
+packedRoot,alignedLease=0,-731695
+drainingMigration=dirtyChannel(packedProfile,offset,alignedLease,packedRoot)packedProfile,alignedLease,packedRoot=nil,nil,nil
+vault=credit[-12398]dirtyClaim=offset[vault]packedRoot=credit[244]vault=nil
+vault=credit[244]packedProfile=dirtyClaim[vault]dirtyClaim,vault=nil,nil
+vault=credit[264]alignedLease=packedProfile[vault]packedProfile,vault=nil,nil
+packedProfile,vault,dirtyClaim=1,credit[-209846],credit[143]drainingRoster={[drainingBudget]=drainingWitness,[packedBudget]=drainingMigration,[packedRoot]=alignedLease,[vault]=packedProfile;[dirtyClaim]=drainingRoot}drainingWitness,drainingBudget,drainingMigration,packedBudget,alignedLease,packedRoot,packedProfile,vault,dirtyClaim=nil,nil,nil,nil,nil,nil,nil,nil,nil
+dirtyRoot=dirtyChannel(alignedCredit,offset,drainingRevision,drainingRoster)alignedCredit,drainingRevision,drainingRoster=nil,nil,nil
+drainingRevision,drainingRoster=26,credit[(37504+(343611386-(-78267)))%5825881]drainingRoster=drainingHeartbeat[drainingRoster]drainingRoster=dirtyChannel(drainingRoster,offset,drainingHeartbeat,dirtyRoot,drainingRevision)drainingRoster,drainingRevision=nil,nil
+vault,drainingMigration,packedProfile=credit[-1169963],credit[161],delta[frame(window(-6947),9544886719451)]drainingRevision=stamp[channel[-2005852]]packedRoot,alignedCredit=credit[(-59275+503591)+-444211],credit[360]packedBudget=offset[drainingMigration]drainingMigration=nil
+drainingMigration=credit[172]alignedLease=packedBudget[drainingMigration]packedBudget,drainingMigration=nil,nil
+drainingBudget,packedBudget=0,-783009
+drainingMigration=dirtyChannel(alignedLease,offset,packedBudget,drainingBudget)alignedLease,packedBudget,drainingBudget=nil,nil,nil
+drainingBudget,dirtyStamp=credit[244],credit[184]drainingWitness=offset[dirtyStamp]dirtyStamp=nil
+dirtyStamp=credit[-1862982]alignedLease=drainingWitness[dirtyStamp]drainingWitness,dirtyStamp=nil,nil
+dirtyStamp=credit[-21110]packedBudget=alignedLease[dirtyStamp]alignedLease,dirtyStamp=nil,nil
+drainingWitness,dirtyStamp,alignedLease=credit[-1962693],credit[75],1
+dirtyClaim={[vault]=packedProfile,[packedRoot]=drainingMigration;[drainingBudget]=packedBudget;[dirtyStamp]=alignedLease;[drainingWitness]=dirtyRoot}packedProfile,vault,drainingMigration,packedRoot,packedBudget,drainingBudget,alignedLease,dirtyStamp,drainingWitness=nil,nil,nil,nil,nil,nil,nil,nil,nil
+drainingRoster=dirtyChannel(drainingRevision,offset,alignedCredit,dirtyClaim)drainingRevision,alignedCredit,dirtyClaim=nil,nil,nil
+alignedLease=4
+dirtyClaim=stamp[channel[(5601069492%560607116)%5501044]]dirtyStamp=-606524
+drainingWitness,drainingRevision=(2178866570-737011)%16134293,-1393252
+alignedCredit=dirtyChannel(dirtyClaim,offset,drainingRoster,drainingRevision,drainingWitness,dirtyStamp,alignedLease)dirtyClaim,alignedCredit,drainingRevision,drainingWitness,dirtyStamp,alignedLease=nil,nil,nil,nil,nil,nil
+drainingRevision,drainingWitness=(201524160956%1515323175)%12724592,credit[(-584455+1914686687)%(989503277%21223969)]alignedLease=stamp[channel[-658923]]dirtyStamp=dirtyChannel(alignedLease,offset,drainingRoster,drainingWitness,drainingRevision)alignedLease,dirtyStamp,drainingWitness,drainingRevision=nil,nil,nil,nil
+drainingRevision=stamp[channel[2]]dirtyStamp,drainingBudget,alignedCredit,drainingMigration,dirtyClaim=credit[-1136390],credit[105],credit[221],credit[-1075757],delta[frame(window(-7197),560632628588)]packedRoot=offset[drainingMigration]drainingMigration=nil
+drainingMigration=credit[172]packedBudget=packedRoot[drainingMigration]packedRoot,drainingMigration=nil,nil
+vault,packedRoot=0,1
+drainingMigration=dirtyChannel(packedBudget,offset,packedRoot,vault)packedBudget,packedRoot,vault=nil,nil,nil
+dirtyProfile=credit[184]packedProfile=offset[dirtyProfile]vault=credit[244]dirtyProfile=nil
+dirtyProfile=credit[244]packedBudget=packedProfile[dirtyProfile]packedProfile,dirtyProfile=nil,nil
+dirtyProfile=credit[264]packedRoot=packedBudget[dirtyProfile]packedBudget,dirtyProfile=nil,nil
+packedProfile,dirtyProfile,packedBudget=credit[143],credit[-319936],1
+alignedLease={[alignedCredit]=dirtyClaim;[drainingBudget]=drainingMigration;[vault]=packedRoot,[dirtyProfile]=packedBudget;[packedProfile]=drainingRoster}dirtyClaim,alignedCredit,drainingMigration,drainingBudget,packedRoot,vault,packedBudget,dirtyProfile,packedProfile=nil,nil,nil,nil,nil,nil,nil,nil,nil
+drainingWitness=dirtyChannel(drainingRevision,offset,dirtyStamp,alignedLease)drainingRevision,dirtyStamp,alignedLease=nil,nil,nil
+drainingRevision,dirtyStamp=1023268<=(332952420-(-212567))%17144078,21
+alignedLease=credit[85]alignedLease=drainingHeartbeat[alignedLease]alignedLease=dirtyChannel(alignedLease,offset,drainingHeartbeat,drainingWitness,dirtyStamp,drainingRevision)alignedLease,dirtyStamp,drainingRevision=nil,nil,nil
+drainingMigration,packedBudget,dirtyProfile,vault,alignedLease=credit[161],credit[285],credit[221],credit[-795525],credit[360]drainingRevision=stamp[channel[-1298434]]drainingBudget=offset[drainingMigration]drainingMigration=nil
+drainingMigration=credit[(-736596-(-94027+((342561+-431012)-271634)))-(-282656)]packedRoot=drainingBudget[drainingMigration]drainingBudget,drainingMigration=nil,nil
+drainingBudget,alignedCredit=1,(89505-682305)+592800
+drainingMigration=dirtyChannel(packedRoot,offset,drainingBudget,alignedCredit)packedRoot,drainingBudget,alignedCredit=nil,nil,nil
+packedCredit=credit[-201676]dirtyClaim=offset[packedCredit]alignedCredit=credit[244]packedCredit=nil
+packedCredit=credit[244]packedRoot=dirtyClaim[packedCredit]dirtyClaim,packedCredit=nil,nil
+packedCredit=credit[(-422817-(-54784))+368297]drainingBudget=packedRoot[packedCredit]packedRoot,packedCredit=nil,nil
+packedRoot,dirtyClaim,packedCredit=-371881,credit[143],credit[-506227]packedProfile={[dirtyProfile]=packedBudget,[vault]=drainingMigration;[alignedCredit]=drainingBudget,[packedCredit]=packedRoot,[dirtyClaim]=drainingWitness}packedBudget,dirtyProfile,drainingMigration,vault,drainingBudget,alignedCredit,packedRoot,packedCredit,dirtyClaim=nil,nil,nil,nil,nil,nil,nil,nil,nil
+dirtyStamp=dirtyChannel(drainingRevision,offset,alignedLease,packedProfile)drainingRevision,alignedLease,packedProfile=nil,nil,nil
+drainingRevision=18
+packedProfile=stamp[channel[(22525990340%292659784)%(3425223-46095)]]packedRoot,dirtyClaim,packedCredit=18,-386566,14
+alignedLease=dirtyChannel(packedProfile,offset,dirtyStamp,drainingRevision,dirtyClaim,packedCredit,packedRoot)packedProfile,alignedLease,drainingRevision,dirtyClaim,packedCredit,packedRoot=nil,nil,nil,nil,nil,nil
+drainingRevision=(((470923+-219869)+-1060017)+1071955)-262978
+packedRoot=stamp[channel[-1662295]]dirtyClaim=credit[297]packedCredit=dirtyChannel(packedRoot,offset,dirtyStamp,dirtyClaim,drainingRevision)packedRoot,packedCredit,dirtyClaim,drainingRevision=nil,nil,nil,nil
+drainingRevision,dirtyClaim=credit[323],56
+drainingRevision=drainingHeartbeat[drainingRevision]packedCredit=1
+drainingRevision=dirtyChannel(drainingRevision,offset,drainingHeartbeat,dirtyStamp,dirtyClaim,packedCredit)dirtyClaim,packedCredit=nil,nil
+packedRoot,alignedLease,packedCredit,dirtyClaim=credit[-1130964],56,drainingHeartbeat,credit[164]packedRoot=drainingHeartbeat[packedRoot]packedProfile=244
+packedRoot=dirtyChannel(packedRoot,offset,drainingHeartbeat,drainingRevision,alignedLease,packedProfile)alignedLease,packedProfile=nil,nil
+packedCredit[dirtyClaim]=packedRoot
+packedCredit,dirtyClaim,packedRoot=nil,nil,nil
+dirtyClaim,packedRoot=(-60651+888533721)%10452624,credit[180]packedRoot=drainingHeartbeat[packedRoot]packedRoot=dirtyChannel(packedRoot,offset,drainingHeartbeat,drainingRevision,dirtyClaim)dirtyClaim=nil
+alignedCredit=credit[309]packedCredit,dirtyClaim=credit[29],packedRoot
+alignedLease=offset[alignedCredit]alignedCredit=nil
+alignedCredit=credit[256]packedProfile=alignedLease[alignedCredit]alignedLease,alignedCredit=nil,nil
+alignedLease,drainingBudget=-1330019,0
+alignedCredit=dirtyChannel(packedProfile,offset,alignedLease,drainingBudget)packedProfile,alignedLease,drainingBudget=nil,nil,nil
+dirtyClaim[packedCredit]=alignedCredit
+dirtyClaim,packedCredit,alignedCredit=nil,nil,nil
+alignedLease=credit[-343447]drainingBudget=offset[alignedLease]alignedCredit,packedCredit=packedRoot,credit[-1102286]alignedLease=nil
+alignedLease=credit[-407624]dirtyClaim=drainingBudget[alignedLease]drainingBudget,alignedLease=nil,nil
+drainingBudget,packedProfile=-1255051,0
+alignedLease=dirtyChannel(dirtyClaim,offset,drainingBudget,packedProfile)dirtyClaim,drainingBudget,packedProfile=nil,nil,nil
+alignedCredit[packedCredit]=alignedLease
+alignedCredit,packedCredit,alignedLease=nil,nil,nil
+packedProfile,alignedCredit=42,credit[-1721247]alignedLease=stamp[channel[((603016+((3488796566-(-944515))%15369877+(-96824+-1598551)))+-507953)-(-1819097-(-997782))]]alignedCredit=drainingHeartbeat[alignedCredit]drainingBudget=-492060
+alignedCredit=dirtyChannel(alignedCredit,offset,drainingHeartbeat,dirtyStamp,packedProfile,drainingBudget)packedProfile,drainingBudget=nil,nil
+packedProfile,drainingBudget=-11835,-301716
+packedCredit=dirtyChannel(alignedLease,offset,drainingHeartbeat,alignedCredit,drainingBudget,packedProfile)alignedLease,packedCredit,alignedCredit,drainingBudget,packedProfile=nil,nil,nil,nil,nil
+drainingBudget,packedCredit,alignedCredit=credit[323],(858604+126127445)%3848062,48
+drainingBudget=drainingHeartbeat[drainingBudget]drainingBudget=dirtyChannel(drainingBudget,offset,drainingHeartbeat,dirtyStamp,alignedCredit,packedCredit)alignedCredit,packedCredit=nil,nil
+packedCredit,packedProfile=((-877418-(-116421))-(-692433))-((-404303-(-386154))-50463),credit[(408036324-705869)%5579866]packedProfile=drainingHeartbeat[packedProfile]packedProfile=dirtyChannel(packedProfile,offset,drainingHeartbeat,drainingBudget,packedCredit)packedProfile,drainingBudget,packedCredit=nil,nil,nil
+packedCredit=stamp[channel[6]]dirtyClaim=stamp[channel[-1341807]]alignedLease=44
+alignedCredit=alignedLease+dirtyClaim
+dirtyClaim,alignedLease=nil,nil
+packedProfile,alignedLease=credit[-2086861],4
+packedProfile=drainingHeartbeat[packedProfile]packedProfile=dirtyChannel(packedProfile,offset,drainingHeartbeat,dirtyStamp,alignedCredit,alignedLease)alignedCredit,alignedLease=nil,nil
+alignedCredit=-1750940
+dirtyClaim=stamp[channel[7]]alignedLease=alignedCredit+dirtyClaim
+dirtyClaim,alignedCredit=nil,nil
+drainingBudget=dirtyChannel(packedCredit,offset,drainingHeartbeat,packedProfile,alignedLease)packedCredit,drainingBudget,packedProfile,alignedLease=nil,nil,nil,nil
+packedProfile,drainingBudget=credit[323],34
+packedProfile=drainingHeartbeat[packedProfile]packedCredit=5
+packedProfile=dirtyChannel(packedProfile,offset,drainingHeartbeat,dirtyStamp,drainingBudget,packedCredit)drainingBudget,packedCredit=nil,nil
+packedCredit,alignedLease=(1004724+-1551262)+546551,credit[-1471620]alignedLease=drainingHeartbeat[alignedLease]alignedLease=dirtyChannel(alignedLease,offset,drainingHeartbeat,packedProfile,packedCredit)alignedLease,packedProfile,packedCredit=nil,nil,nil
+packedCredit=credit[-840401]packedCredit=drainingHeartbeat[packedCredit]alignedLease,packedProfile=2,40
+packedCredit=dirtyChannel(packedCredit,offset,drainingHeartbeat,drainingRoster,packedProfile,alignedLease)packedProfile,alignedLease=nil,nil
+alignedLease=stamp[channel[2]]drainingBudget,dirtyProfile=credit[360],credit[161]drainingMigration=offset[dirtyProfile]dirtyClaim=credit[34]dirtyProfile=nil
+dirtyProfile=credit[294]vault=drainingMigration[dirtyProfile]drainingMigration,dirtyProfile=nil,nil
+drainingMigration,packedBudget=15,0
+dirtyProfile=dirtyChannel(vault,offset,drainingMigration,packedBudget)vault,drainingMigration,packedBudget=nil,nil,nil
+alignedPartition=credit[161]vault=offset[alignedPartition]packedBudget=credit[-1774447]alignedPartition=nil
+alignedPartition=credit[256]drainingMigration=vault[alignedPartition]vault,alignedPartition=nil,nil
+lease,drainingGuard,dirtyStack,vault=0,-30,1,(-421629-(-125427+-602500))+(256138-562435)alignedPartition=dirtyChannel(drainingMigration,offset,vault,drainingGuard,dirtyStack,lease)drainingMigration,vault,drainingGuard,dirtyStack,lease=nil,nil,nil,nil,nil
+dirtyStack,lease,drainingGuard=-2048719,credit[75],credit[((485250-371011)+474579)+-588675]alignedCredit={[dirtyClaim]=dirtyProfile,[packedBudget]=alignedPartition,[lease]=dirtyStack;[drainingGuard]=packedCredit}dirtyProfile,dirtyClaim,alignedPartition,packedBudget,dirtyStack,lease,drainingGuard=nil,nil,nil,nil,nil,nil,nil
+packedProfile=dirtyChannel(alignedLease,offset,drainingBudget,alignedCredit)alignedLease,drainingBudget,alignedCredit=nil,nil,nil
+alignedCredit=credit[349]alignedCredit=drainingHeartbeat[alignedCredit]alignedCredit=dirtyChannel(alignedCredit,offset,drainingHeartbeat,packedProfile)alignedCredit=nil
+alignedLease=credit[200]drainingBudget=drainingHeartbeat[alignedLease]alignedLease=nil
+alignedLease=credit[389]alignedCredit=drainingBudget[alignedLease]drainingBudget,alignedLease=nil,nil
+entry=alignedCredit and-11248085 or 5087271
+alignedCredit=nil
+elseif entry<3423778 then
+  drainingMigration=.14
+packedRoot,entry=drainingMigration,-2505412
+elseif entry<3432556 then
+  drainingSchema,entry=nil,5765927
+drainingHeartbeat=drainingSchema
+elseif entry<3440487 then
+  drainingRevision=stamp[channel[2]]drainingRoot,dirtyProfile=entry,credit[(614241+1095970949)%5652500]drainingSchema=offset[dirtyProfile]dirtyProfile=nil
 migration=dirtyChannel(drainingRevision,offset,drainingSchema)drainingRevision,drainingSchema=nil,nil
 entry,drainingRoster=migration and 9627497 or 14331425,migration
 migration=nil
-end
-end
-else  if entry<3447479.5 then
+elseif entry<3447479 then
   dirtyProfile,entry=drainingRevision,drainingRevision and 1791003 or(15843169-(-581372))-184869
 elseif(80055307161%1906367362.5)%8292929.5>entry then
-drainingBacklog=replica()entry=nil
-else 
+  drainingBacklog=replica()entry=nil
+elseif entry<3483512 then
   drainingBudget=.055
 drainingRoster=drainingHeartbeat+drainingBudget
 drainingBudget=nil
@@ -985,332 +959,193 @@ drainingRoster=2.4
 drainingRevision=drainingRoot^drainingRoster
 drainingRoster,drainingRoot=nil,nil
 entry,drainingSchema=1011631,drainingRevision
-end
-end
-else if entry<3569215.5 then
-  
-    if 3530377.5>entry then
-      
-        if entry<3502617.5 then
-          dirtyClaim=delta[frame(window(-7067),32263229087143)]dirtyClaim=alignedPartition[dirtyClaim]dirtyClaim=dirtyChannel(dirtyClaim,offset,alignedPartition,packedBudget)dirtyClaim=nil
-      dirtyClaim,packedRoot,dirtyStamp=alignedPartition,credit[-736537],drainingBudget
-      dirtyClaim[packedRoot]=dirtyStamp
-      dirtyClaim,packedRoot,dirtyStamp=nil,nil,nil
-      dirtyRoot=nil
-      packedProfile=nil
-      alignedLease=nil
-      packedBudget=nil
-      alignedPartition=nil
-      entry=6504534
-    elseif entry<3517972.5 then
-        drainingHeartbeat=nil
-    drainingSchema=nil
-    drainingBacklog=replica()entry=nil
-  else vault=credit[252]drainingRoot,entry=vault,1230788
-end
-else if entry<3543859 then
+elseif entry<3502617 then
+  dirtyClaim=delta[frame(window(-7067),32263229087143)]dirtyClaim=alignedPartition[dirtyClaim]dirtyClaim=dirtyChannel(dirtyClaim,offset,alignedPartition,packedBudget)dirtyClaim=nil
+dirtyClaim,packedRoot,dirtyStamp=alignedPartition,credit[-736537],drainingBudget
+dirtyClaim[packedRoot]=dirtyStamp
+dirtyClaim,packedRoot,dirtyStamp=nil,nil,nil
+dirtyRoot=nil
+packedProfile=nil
+alignedLease=nil
+packedBudget=nil
+alignedPartition=nil
+entry=6504534
+elseif entry<3517972.5 then
+          drainingHeartbeat=nil
+drainingSchema=nil
+drainingBacklog=replica()entry=nil
+elseif entry<3530377 then
+  vault=credit[252]drainingRoot,entry=vault,1230788
+elseif entry<3543859 then
   drainingSchema=stamp[channel[(338577-1048154)-(-709581)]]migration=credit[((307045+1246947091)-955452)%16617315]drainingRoster=stamp[channel[1]]drainingRevision=drainingRoster[migration]drainingRoster,migration=nil,nil
-  drainingRoot=credit[339]drainingRoster=stamp[channel[-1537273]]migration=drainingRoster[drainingRoot]drainingRoster,drainingRoot=nil,nil
-  dirtyProfile=stamp[channel[6]]vault=stamp[channel[7]]drainingBudget,drainingRoster,drainingWitness=credit[47],credit[139],credit[(344183+202228423591%3064205424)%12270743]packedCredit=vault[drainingWitness]vault,drainingWitness=nil,nil
-  drainingRoot={[drainingRoster]=dirtyProfile,[drainingBudget]=packedCredit}dirtyProfile,drainingRoster,packedCredit,drainingBudget=nil,nil,nil,nil
-  drainingHeartbeat=dirtyChannel(drainingSchema,offset,drainingRevision,migration,drainingRoot)drainingSchema,drainingHeartbeat,drainingRevision,migration,drainingRoot=nil,nil,nil,nil,nil
-  drainingRevision=credit[(359699085%((-76020+11105921)-755554)+(-577358+-12603))-(-493200)]migration=stamp[channel[-570843]]drainingRoot=migration[drainingRevision]migration,drainingRevision=nil,nil
-  entry=drainingRoot and 9991102 or(14488583-(-991276))-(-614665)drainingRoot=nil
-else dirtyShard=credit[184]shard=offset[dirtyShard]dirtyShard=nil
+drainingRoot=credit[339]drainingRoster=stamp[channel[-1537273]]migration=drainingRoster[drainingRoot]drainingRoster,drainingRoot=nil,nil
+dirtyProfile=stamp[channel[6]]vault=stamp[channel[7]]drainingBudget,drainingRoster,drainingWitness=credit[47],credit[139],credit[(344183+202228423591%3064205424)%12270743]packedCredit=vault[drainingWitness]vault,drainingWitness=nil,nil
+drainingRoot={[drainingRoster]=dirtyProfile,[drainingBudget]=packedCredit}dirtyProfile,drainingRoster,packedCredit,drainingBudget=nil,nil,nil,nil
+drainingHeartbeat=dirtyChannel(drainingSchema,offset,drainingRevision,migration,drainingRoot)drainingSchema,drainingHeartbeat,drainingRevision,migration,drainingRoot=nil,nil,nil,nil,nil
+drainingRevision=credit[(359699085%((-76020+11105921)-755554)+(-577358+-12603))-(-493200)]migration=stamp[channel[-570843]]drainingRoot=migration[drainingRevision]migration,drainingRevision=nil,nil
+entry=drainingRoot and 9991102 or(14488583-(-991276))-(-614665)drainingRoot=nil
+elseif entry<3569215 then
+  dirtyShard=credit[184]shard=offset[dirtyShard]dirtyShard=nil
 dirtyShard=credit[65]drainingPartition=shard[dirtyShard]shard,dirtyShard=nil,nil
 dirtyShard=credit[16]lease=drainingPartition[dirtyShard]drainingPartition,dirtyShard=nil,nil
 entry,dirtyRoot=1768072,lease
-end
-end
-else 
-  if(2072+2629638321)%17986491>entry then
-    if(844441+2526304)-(-226946)>entry then
-      drainingHeartbeat=stamp[channel[(1366512-913710)+(376558+-829359)]]migration=credit[-276676]drainingSchema=replica(dirtyChannel(drainingHeartbeat,offset,migration))drainingHeartbeat,migration=nil,nil
-    drainingBacklog=replica(dirtyWindow(drainingSchema))drainingSchema=nil
-    entry=nil
-  elseif 3610381>entry then
-    revision=credit[((899803+337393612)-(247228+-578847))%1560483]drainingPayload=stamp[channel[11]]drainingCredit=stamp[channel[(3612+1835342781)%(-50108+7420977)]]packedChannel=credit[90]drainingOffset=drainingCredit[packedChannel]drainingCredit,packedChannel=nil,nil
-  packedChannel=1945693<=7164548
-  alignedOffset=dirtyChannel(drainingPayload,offset,drainingOffset,packedChannel)drainingPayload,drainingOffset,packedChannel=nil,nil,nil
-  alignedBacklog=credit[184]drainingCredit=offset[alignedBacklog]packedChannel=credit[315]alignedBacklog=nil
-  alignedBacklog=credit[315]drainingPayload=drainingCredit[alignedBacklog]drainingCredit,alignedBacklog=nil,nil
-  alignedBacklog=credit[271]drainingOffset=drainingPayload[alignedBacklog]drainingPayload,alignedBacklog=nil,nil
-  packedDelta,alignedBacklog=credit[184],credit[65]drainingReplica=offset[packedDelta]packedDelta=nil
-  packedDelta=credit[65]drainingCredit=drainingReplica[packedDelta]drainingReplica,packedDelta=nil,nil
-  packedDelta=credit[16]drainingPayload=drainingCredit[packedDelta]drainingCredit,packedDelta=nil,nil
-  packedDelta,drainingCredit,drainingReplica=credit[80],1,credit[-620027]drainingRevision={[alignedLease]=drainingRoster,[vault]=dirtyStamp,[drainingMigration]=packedCredit;[dirtyProfile]=packedRoot,[drainingWitness]=packedBudget,[dirtyRoot]=alignedCredit,[drainingGuard]=alignedPartition;[lease]=dirtyStack,[shard]=drainingPartition,[revision]=alignedOffset,[packedChannel]=drainingOffset;[alignedBacklog]=drainingPayload;[packedDelta]=drainingCredit,[drainingReplica]=drainingRoot}drainingRoster,alignedLease,dirtyStamp,vault,packedCredit,drainingMigration,packedRoot,dirtyProfile,packedBudget,drainingWitness,alignedCredit,dirtyRoot,alignedPartition,drainingGuard,dirtyStack,lease,drainingPartition,shard,alignedOffset,revision,drainingOffset,packedChannel,drainingPayload,alignedBacklog,drainingCredit,packedDelta,drainingReplica=nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil
-  packedProfile=dirtyChannel(dirtyClaim,offset,drainingBudget,drainingRevision)dirtyClaim,drainingBudget,drainingRevision=nil,nil,nil
-  drainingRevision=session()stamp[drainingRevision]=packedProfile
-  packedProfile=nil
-  packedProfile=stamp[channel[(374181241%(2436445057%15605289)+584948642)%6887469]]alignedBacklog=credit[-2052850]dirtyClaim=stamp[drainingRevision]drainingCredit=offset[alignedBacklog]alignedBacklog=nil
-  alignedBacklog=credit[346]packedDelta=drainingCredit[alignedBacklog]drainingCredit,alignedBacklog=nil,nil
-  alignedBacklog=credit[123]drainingReplica=packedDelta[alignedBacklog]packedDelta,alignedBacklog=nil,nil
-  drainingBudget=dirtyChannel(packedProfile,offset,dirtyClaim,drainingReplica)packedProfile,drainingBudget,dirtyClaim,drainingReplica=nil,nil,nil,nil
-  drainingReplica=stamp[drainingHeartbeat]drainingBudget=stamp[drainingRevision]dirtyClaim=credit[213]drainingReplica[dirtyClaim]=drainingBudget
-  drainingReplica,dirtyClaim,drainingBudget=nil,nil,nil
-  drainingCredit,alignedBacklog,packedDelta,drainingReplica,drainingOffset=credit[105],credit[221],delta[frame(window(-6782),24828233137053)],credit[360],credit[-781533]drainingBudget=stamp[channel[1]]packedChannel=offset[drainingOffset]drainingOffset=nil
-  drainingOffset=credit[294]drainingPayload=packedChannel[drainingOffset]packedChannel,drainingOffset=nil,nil
-  revision,packedChannel=18,((220175221620%((1052449-835115)+11588640023))%(212773341028%901627302))%6553248
-  drainingOffset=dirtyChannel(drainingPayload,offset,packedChannel,revision)drainingPayload,packedChannel,revision=nil,nil,nil
-  alignedOffset,shard,packedChannel,drainingPayload,revision=-1922150,credit[143],1,credit[80],credit[((108507+1321924591)-462943)%14684112]packedProfile={[alignedBacklog]=packedDelta,[drainingCredit]=drainingOffset;[revision]=packedChannel,[drainingPayload]=alignedOffset,[shard]=drainingRoot}packedDelta,alignedBacklog,drainingOffset,drainingCredit,packedChannel,revision,alignedOffset,drainingPayload,shard=nil,nil,nil,nil,nil,nil,nil,nil,nil
-  dirtyClaim=dirtyChannel(drainingBudget,offset,drainingReplica,packedProfile)drainingBudget,drainingReplica,packedProfile=nil,nil,nil
-  packedProfile=stamp[drainingHeartbeat]drainingReplica,drainingBudget=credit[168],dirtyClaim
-  packedProfile[drainingReplica]=drainingBudget
-  packedProfile,drainingReplica,drainingBudget=nil,nil,nil
-  drainingBudget=stamp[drainingHeartbeat]drainingPayload=delta[frame(window(-7066),2209327924492)]shard=stamp[drainingRevision]packedProfile=shard[drainingPayload]shard,drainingPayload=nil,nil
-  drainingReplica=credit[(-1038616+1619936)+-581086]drainingPayload=dirtyCredit(11469237,{drainingHeartbeat;channel[(((1308040-(-775576))-1039882)+-356508)+-687212];channel[15]},offset)drainingReplica=drainingBudget[drainingReplica]drainingReplica=dirtyChannel(drainingReplica,offset,drainingBudget,packedProfile,drainingPayload)drainingReplica,drainingBudget,packedProfile,drainingPayload=nil,nil,nil,nil
-  shard=credit[(4757135484%20356404)%(-184175+7230744)]drainingPayload=stamp[drainingHeartbeat]drainingReplica=stamp[drainingRevision]drainingBudget=drainingReplica[shard]drainingReplica,shard=nil,nil
-  shard=heartbeat((289112+(-185526-292967))+8924777,{drainingHeartbeat,channel[((173870-978621)+1305522879)%11546178],channel[-1555383];channel[5],channel[-419294]},offset)packedProfile=credit[234]packedProfile=drainingPayload[packedProfile]packedProfile=dirtyChannel(packedProfile,offset,drainingPayload,drainingBudget,shard)packedProfile,drainingPayload,drainingBudget,shard=nil,nil,nil,nil
-  shard=stamp[drainingHeartbeat]drainingPayload=stamp[drainingRevision]drainingReplica,packedProfile=credit[(779568040-2904)%(((-134685+2467788902)-976202)%13736773)],credit[156]packedProfile=drainingPayload[packedProfile]packedProfile=dirtyChannel(packedProfile,offset,drainingPayload,drainingReplica)drainingPayload,drainingReplica=nil,nil
-  drainingBudget=credit[(-230396+1125392)+-894762]drainingBudget=shard[drainingBudget]drainingReplica=stack((939005+7218446)-(116002-255603),{drainingHeartbeat,drainingRevision},offset)drainingBudget=dirtyChannel(drainingBudget,offset,shard,packedProfile,drainingReplica)drainingBudget,shard,packedProfile,drainingReplica=nil,nil,nil,nil
-  drainingBacklog=replica(drainingRoot)entry=nil
-else 
-    packedCredit=stamp[drainingHeartbeat]
+elseif entry<3597690 then
+  drainingHeartbeat=stamp[channel[(1366512-913710)+(376558+-829359)]]migration=credit[-276676]drainingSchema=replica(dirtyChannel(drainingHeartbeat,offset,migration))drainingHeartbeat,migration=nil,nil
+drainingBacklog=replica(dirtyWindow(drainingSchema))drainingSchema=nil
+entry=nil
+elseif 3610381>entry then
+      revision=credit[((899803+337393612)-(247228+-578847))%1560483]drainingPayload=stamp[channel[11]]drainingCredit=stamp[channel[(3612+1835342781)%(-50108+7420977)]]packedChannel=credit[90]drainingOffset=drainingCredit[packedChannel]drainingCredit,packedChannel=nil,nil
+packedChannel=1945693<=7164548
+alignedOffset=dirtyChannel(drainingPayload,offset,drainingOffset,packedChannel)drainingPayload,drainingOffset,packedChannel=nil,nil,nil
+alignedBacklog=credit[184]drainingCredit=offset[alignedBacklog]packedChannel=credit[315]alignedBacklog=nil
+alignedBacklog=credit[315]drainingPayload=drainingCredit[alignedBacklog]drainingCredit,alignedBacklog=nil,nil
+alignedBacklog=credit[271]drainingOffset=drainingPayload[alignedBacklog]drainingPayload,alignedBacklog=nil,nil
+packedDelta,alignedBacklog=credit[184],credit[65]drainingReplica=offset[packedDelta]packedDelta=nil
+packedDelta=credit[65]drainingCredit=drainingReplica[packedDelta]drainingReplica,packedDelta=nil,nil
+packedDelta=credit[16]drainingPayload=drainingCredit[packedDelta]drainingCredit,packedDelta=nil,nil
+packedDelta,drainingCredit,drainingReplica=credit[80],1,credit[-620027]drainingRevision={[alignedLease]=drainingRoster,[vault]=dirtyStamp,[drainingMigration]=packedCredit;[dirtyProfile]=packedRoot,[drainingWitness]=packedBudget,[dirtyRoot]=alignedCredit,[drainingGuard]=alignedPartition;[lease]=dirtyStack,[shard]=drainingPartition,[revision]=alignedOffset,[packedChannel]=drainingOffset;[alignedBacklog]=drainingPayload;[packedDelta]=drainingCredit,[drainingReplica]=drainingRoot}drainingRoster,alignedLease,dirtyStamp,vault,packedCredit,drainingMigration,packedRoot,dirtyProfile,packedBudget,drainingWitness,alignedCredit,dirtyRoot,alignedPartition,drainingGuard,dirtyStack,lease,drainingPartition,shard,alignedOffset,revision,drainingOffset,packedChannel,drainingPayload,alignedBacklog,drainingCredit,packedDelta,drainingReplica=nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil
+packedProfile=dirtyChannel(dirtyClaim,offset,drainingBudget,drainingRevision)dirtyClaim,drainingBudget,drainingRevision=nil,nil,nil
+drainingRevision=session()stamp[drainingRevision]=packedProfile
+packedProfile=nil
+packedProfile=stamp[channel[(374181241%(2436445057%15605289)+584948642)%6887469]]alignedBacklog=credit[-2052850]dirtyClaim=stamp[drainingRevision]drainingCredit=offset[alignedBacklog]alignedBacklog=nil
+alignedBacklog=credit[346]packedDelta=drainingCredit[alignedBacklog]drainingCredit,alignedBacklog=nil,nil
+alignedBacklog=credit[123]drainingReplica=packedDelta[alignedBacklog]packedDelta,alignedBacklog=nil,nil
+drainingBudget=dirtyChannel(packedProfile,offset,dirtyClaim,drainingReplica)packedProfile,drainingBudget,dirtyClaim,drainingReplica=nil,nil,nil,nil
+drainingReplica=stamp[drainingHeartbeat]drainingBudget=stamp[drainingRevision]dirtyClaim=credit[213]drainingReplica[dirtyClaim]=drainingBudget
+drainingReplica,dirtyClaim,drainingBudget=nil,nil,nil
+drainingCredit,alignedBacklog,packedDelta,drainingReplica,drainingOffset=credit[105],credit[221],delta[frame(window(-6782),24828233137053)],credit[360],credit[-781533]drainingBudget=stamp[channel[1]]packedChannel=offset[drainingOffset]drainingOffset=nil
+drainingOffset=credit[294]drainingPayload=packedChannel[drainingOffset]packedChannel,drainingOffset=nil,nil
+revision,packedChannel=18,((220175221620%((1052449-835115)+11588640023))%(212773341028%901627302))%6553248
+drainingOffset=dirtyChannel(drainingPayload,offset,packedChannel,revision)drainingPayload,packedChannel,revision=nil,nil,nil
+alignedOffset,shard,packedChannel,drainingPayload,revision=-1922150,credit[143],1,credit[80],credit[((108507+1321924591)-462943)%14684112]packedProfile={[alignedBacklog]=packedDelta,[drainingCredit]=drainingOffset;[revision]=packedChannel,[drainingPayload]=alignedOffset,[shard]=drainingRoot}packedDelta,alignedBacklog,drainingOffset,drainingCredit,packedChannel,revision,alignedOffset,drainingPayload,shard=nil,nil,nil,nil,nil,nil,nil,nil,nil
+dirtyClaim=dirtyChannel(drainingBudget,offset,drainingReplica,packedProfile)drainingBudget,drainingReplica,packedProfile=nil,nil,nil
+packedProfile=stamp[drainingHeartbeat]drainingReplica,drainingBudget=credit[168],dirtyClaim
+packedProfile[drainingReplica]=drainingBudget
+packedProfile,drainingReplica,drainingBudget=nil,nil,nil
+drainingBudget=stamp[drainingHeartbeat]drainingPayload=delta[frame(window(-7066),2209327924492)]shard=stamp[drainingRevision]packedProfile=shard[drainingPayload]shard,drainingPayload=nil,nil
+drainingReplica=credit[(-1038616+1619936)+-581086]drainingPayload=dirtyCredit(11469237,{drainingHeartbeat;channel[(((1308040-(-775576))-1039882)+-356508)+-687212];channel[15]},offset)drainingReplica=drainingBudget[drainingReplica]drainingReplica=dirtyChannel(drainingReplica,offset,drainingBudget,packedProfile,drainingPayload)drainingReplica,drainingBudget,packedProfile,drainingPayload=nil,nil,nil,nil
+shard=credit[(4757135484%20356404)%(-184175+7230744)]drainingPayload=stamp[drainingHeartbeat]drainingReplica=stamp[drainingRevision]drainingBudget=drainingReplica[shard]drainingReplica,shard=nil,nil
+shard=heartbeat((289112+(-185526-292967))+8924777,{drainingHeartbeat,channel[((173870-978621)+1305522879)%11546178],channel[-1555383];channel[5],channel[-419294]},offset)packedProfile=credit[234]packedProfile=drainingPayload[packedProfile]packedProfile=dirtyChannel(packedProfile,offset,drainingPayload,drainingBudget,shard)packedProfile,drainingPayload,drainingBudget,shard=nil,nil,nil,nil
+shard=stamp[drainingHeartbeat]drainingPayload=stamp[drainingRevision]drainingReplica,packedProfile=credit[(779568040-2904)%(((-134685+2467788902)-976202)%13736773)],credit[156]packedProfile=drainingPayload[packedProfile]packedProfile=dirtyChannel(packedProfile,offset,drainingPayload,drainingReplica)drainingPayload,drainingReplica=nil,nil
+drainingBudget=credit[(-230396+1125392)+-894762]drainingBudget=shard[drainingBudget]drainingReplica=stack((939005+7218446)-(116002-255603),{drainingHeartbeat,drainingRevision},offset)drainingBudget=dirtyChannel(drainingBudget,offset,shard,packedProfile,drainingReplica)drainingBudget,shard,packedProfile,drainingReplica=nil,nil,nil,nil
+drainingBacklog=replica(drainingRoot)entry=nil
+elseif entry<3612710 then
+  packedCredit=stamp[drainingHeartbeat]
 dirtyProfile=credit[-136971]
 drainingBudget=packedCredit[dirtyProfile]packedCredit,dirtyProfile=nil,nil
 vault,dirtyProfile=.2,credit[-464297]packedCredit=stamp[channel[1]]dirtyProfile=drainingBudget[dirtyProfile]dirtyProfile=dirtyChannel(dirtyProfile,offset,drainingBudget,packedCredit,vault)drainingBudget,packedCredit,vault=nil,nil,nil
 drainingRoster,entry=dirtyProfile,12478537
-end
-else if(-999218+(-256946+5472117))-599732>entry then
+elseif entry<3616220 then
   alignedChannel,entry=(629303-1443907229%12659301)-(-117613),13038372
-  drainingWitness=alignedChannel
-else dirtyProfile,packedCredit=drainingRoster(drainingBudget,dirtyProfile)entry=dirtyProfile and 3781437 or 10764868
-end
-end
-end
-end
-else  if 3680485>entry then
-  
-    if entry<(84547-540273)+4115366 then
-      if 3649031>entry then
-        entry=dirtyMigration
-      dirtyMigration=nil
-      alignedCredit=drainingPartition
-      drainingPartition=nil
-      entry=14013878
-    elseif 3654419>entry then
-      drainingRoster=credit[(-1053246-(-742033))+311442]drainingRoot=drainingSchema==drainingRoster
-    drainingRoster=nil
-    migration=drainingRoot
-    drainingRoot=nil
-    entry=-13088444
-  else drainingRoot=stamp[channel[-1930618]]drainingBudget=credit[205]drainingRevision=drainingRoot[drainingBudget]drainingRoot,drainingBudget=nil,nil
-  migration=drainingRevision
-  drainingRevision=nil
-  entry=15377146
-end
-else if 3667877>entry then
+drainingWitness=alignedChannel
+elseif entry<3632631 then
+  dirtyProfile,packedCredit=drainingRoster(drainingBudget,dirtyProfile)entry=dirtyProfile and 3781437 or 10764868
+elseif entry<3649031 then
+  entry=dirtyMigration
+dirtyMigration=nil
+alignedCredit=drainingPartition
+drainingPartition=nil
+entry=14013878
+elseif 3654419>entry then
+        drainingRoster=credit[(-1053246-(-742033))+311442]drainingRoot=drainingSchema==drainingRoster
+drainingRoster=nil
+migration=drainingRoot
+drainingRoot=nil
+entry=-13088444
+elseif entry<3659640 then
+  drainingRoot=stamp[channel[-1930618]]drainingBudget=credit[205]drainingRevision=drainingRoot[drainingBudget]drainingRoot,drainingBudget=nil,nil
+migration=drainingRevision
+drainingRevision=nil
+entry=15377146
+elseif entry<3667877 then
   dirtyProfile=credit[393]drainingRoster=stamp[channel[-708177]]migration=drainingHeartbeat[dirtyProfile]dirtyProfile=nil
-  drainingBudget=stamp[channel[-1824534]]drainingRoot=credit[182]dirtyProfile=drainingBudget[drainingRoot]drainingBudget,drainingRoot=nil,nil
-  drainingWitness,drainingBudget=18,credit[105]drainingRoot={[drainingBudget]=drainingWitness}drainingWitness,drainingBudget=nil,nil
-  drainingRevision=dirtyChannel(drainingRoster,offset,migration,dirtyProfile,drainingRoot)drainingRoster,drainingRevision,migration,dirtyProfile,drainingRoot=nil,nil,nil,nil,nil
-  entry=1562698
-else 
+drainingBudget=stamp[channel[-1824534]]drainingRoot=credit[182]dirtyProfile=drainingBudget[drainingRoot]drainingBudget,drainingRoot=nil,nil
+drainingWitness,drainingBudget=18,credit[105]drainingRoot={[drainingBudget]=drainingWitness}drainingWitness,drainingBudget=nil,nil
+drainingRevision=dirtyChannel(drainingRoster,offset,migration,dirtyProfile,drainingRoot)drainingRoster,drainingRevision,migration,dirtyProfile,drainingRoot=nil,nil,nil,nil,nil
+entry=1562698
+elseif entry<3680485 then
   dirtyMigration=credit[184]shard=offset[dirtyMigration]
 dirtyMigration=nil
 dirtyMigration=credit[65]drainingPartition=shard[dirtyMigration]shard,dirtyMigration=nil,nil
 dirtyMigration=credit[126]dirtyShard=drainingPartition[dirtyMigration]drainingPartition,dirtyMigration=nil,nil
 entry,dirtyRoot=((58763750679524%263514594064)%3819047213)%14956152,dirtyShard
-end
-end
-else if entry<3705802.5 then
-  if 3691433>entry then
-    drainingRoster=credit[12]drainingBudget=stamp[channel[4]]packedCredit=credit[72]dirtyProfile=drainingBudget[packedCredit]drainingBudget,packedCredit=nil,nil
-    packedCredit=credit[12]migration=dirtyChannel(drainingSchema,offset,drainingHeartbeat,drainingRevision,drainingRoot,drainingRoster,dirtyProfile,packedCredit)drainingSchema,migration,drainingRevision,drainingRoot,drainingRoster,dirtyProfile,packedCredit=nil,nil,nil,nil,nil,nil,nil
-    drainingHeartbeat=nil
-    drainingBacklog=replica()entry=nil
-  elseif entry<-5237455.5 then
-  
-    drainingBudget=credit[184]drainingRoster=offset[drainingBudget]drainingBudget=nil
-  drainingBudget=credit[(911140627-(((95028+-805827)-(-246757))-(-474492)))%3573058]dirtyProfile=drainingRoster[drainingBudget]drainingRoster,drainingBudget=nil,nil
-  drainingBudget=credit[-229134]drainingRoot=dirtyProfile[drainingBudget]dirtyProfile,drainingBudget=nil,nil
-  drainingRevision=drainingSchema==drainingRoot
-  drainingRoot=nil
-  migration=drainingRevision
-  drainingRevision=nil
-  entry=14877530
-else 
+elseif entry<3691433 then
+  drainingRoster=credit[12]drainingBudget=stamp[channel[4]]packedCredit=credit[72]dirtyProfile=drainingBudget[packedCredit]drainingBudget,packedCredit=nil,nil
+packedCredit=credit[12]migration=dirtyChannel(drainingSchema,offset,drainingHeartbeat,drainingRevision,drainingRoot,drainingRoster,dirtyProfile,packedCredit)drainingSchema,migration,drainingRevision,drainingRoot,drainingRoster,dirtyProfile,packedCredit=nil,nil,nil,nil,nil,nil,nil
+drainingHeartbeat=nil
+drainingBacklog=replica()entry=nil
+elseif entry<-5237455.5 then
+    
+      drainingBudget=credit[184]drainingRoster=offset[drainingBudget]drainingBudget=nil
+drainingBudget=credit[(911140627-(((95028+-805827)-(-246757))-(-474492)))%3573058]dirtyProfile=drainingRoster[drainingBudget]drainingRoster,drainingBudget=nil,nil
+drainingBudget=credit[-229134]drainingRoot=dirtyProfile[drainingBudget]dirtyProfile,drainingBudget=nil,nil
+drainingRevision=drainingSchema==drainingRoot
+drainingRoot=nil
+migration=drainingRevision
+drainingRevision=nil
+entry=14877530
+elseif entry<3705802 then
   entry=dirtyStamp
 dirtyStamp=nil
 entry=drainingWitness and-12828491 or 7132710
 drainingWitness=nil
-end
-else if 3724070.5>entry then
-  
-    packedCredit=credit[30]drainingWitness=offset[packedCredit]packedCredit=nil
-  packedCredit=credit[-315669]
-  dirtyProfile=drainingWitness[packedCredit]drainingWitness,packedCredit=nil,nil
-  migration=dirtyCredit(16601942,{drainingHeartbeat},offset)drainingWitness=2.8
-  packedCredit=dirtyChannel(dirtyProfile,offset,drainingWitness,migration)dirtyProfile,packedCredit,drainingWitness,migration=nil,nil,nil,nil
-  entry=-15242679
-else 
+elseif entry<3724070 then
+  packedCredit=credit[30]drainingWitness=offset[packedCredit]packedCredit=nil
+packedCredit=credit[-315669]
+dirtyProfile=drainingWitness[packedCredit]drainingWitness,packedCredit=nil,nil
+migration=dirtyCredit(16601942,{drainingHeartbeat},offset)drainingWitness=2.8
+packedCredit=dirtyChannel(dirtyProfile,offset,drainingWitness,migration)dirtyProfile,packedCredit,drainingWitness,migration=nil,nil,nil,nil
+entry=-15242679
+elseif entry<3874202 then
   migration,drainingSchema=delta[frame(window(-7261),4758180774356)],credit[279]drainingSchema=drainingHeartbeat[drainingSchema]
 drainingSchema=dirtyChannel(drainingSchema,offset,drainingHeartbeat,migration)migration=nil
 entry=drainingSchema and 13379331 or 14515672
 drainingSchema=nil
-end
-end
-end
-end
-end
-else 
-    
-  if entry>-2221890.5 then
-        
-  drainingWitness=credit[299]dirtyStamp=offset[drainingWitness]drainingWitness=nil
-  drainingWitness=credit[378]
-  packedCredit=dirtyStamp[drainingWitness]dirtyStamp,drainingWitness=nil,nil
-  packedRoot=credit[61]drainingRoot=drainingRevision[packedRoot]packedRoot=nil
-  vault=credit[-220649]packedRoot=dirtyProfile[vault]vault=nil
-  dirtyStamp=drainingRoot/packedRoot
-  packedRoot,drainingRoot=nil,nil
-  vault=credit[(1097393-530789)+-566340]packedRoot=drainingRevision[vault]vault=nil
-  packedProfile=credit[264]vault=dirtyProfile[packedProfile]packedProfile=nil
-  drainingRoot=packedRoot/vault
-  vault,packedRoot=nil,nil
-  packedRoot=1
-  drainingWitness=dirtyChannel(packedCredit,offset,dirtyStamp,drainingRoot,packedRoot)packedCredit,dirtyStamp,drainingRoot,packedRoot=nil,nil,nil,nil
-  drainingRoot=credit[275]packedRoot=drainingHeartbeat[drainingRoot]drainingRoot=nil
-  drainingRoot,vault=credit[-203688],credit[299]packedCredit=offset[vault]vault=nil
-  vault=credit[-1638285]dirtyStamp=packedCredit[vault]packedCredit,vault=nil,nil
-  packedCredit=.55
-  vault=dirtyChannel(dirtyStamp,offset,drainingWitness,packedCredit)dirtyStamp,packedCredit=nil,nil
-  packedRoot[drainingRoot]=vault
-  packedRoot,drainingRoot,vault=nil,nil,nil
-  drainingHeartbeat=nil
-  drainingSchema=nil
-  drainingRevision=nil
-  dirtyProfile=nil
-  drainingRoster=nil
-  drainingWitness=nil
-  entry=nil
-  drainingBacklog=replica()
-else if entry>1617217.5 then
-  
-       drainingBudget=stamp[channel[2]]packedRoot=delta[frame(window(-6760),4531431291097)]drainingWitness=dirtyChannel(drainingBudget,offset,packedRoot)drainingBudget,packedRoot=nil,nil
-  packedRoot=stamp[channel[4]]packedCredit=packedRoot
-  packedRoot=nil
-  stamp[packedProfile]=drainingWitness
-  drainingWitness=nil
-  entry=(155452+-855342)+7744926
-else    entry=packedCredit and 797328 or 13640541
-end
-end
-end
-else 
-  if entry<5867226.5 then
-     if(4200876-585835)-(-748904)>entry then
-  
-    if entry<4094446 then
-      if entry<4008418.5 then
-        if-6034202>entry then
-           if entry<-5217036 then
-    
-      migration=11567861>=11086557
-            stamp[channel[-1385755]]=migration
-            migration=nil
-            drainingRoot=stamp[channel[-440732]]drainingBudget=delta[frame(window(-6831),10466934566913)]drainingRevision=drainingRoot[drainingBudget]drainingRoot,drainingBudget=nil,nil
-            drainingRoster=credit[((-2333491-(-766487))-(-452469+-382393))-((-266062+-513424)+47340)]dirtyProfile=stamp[channel[2]]drainingRoot=dirtyProfile[drainingRoster]dirtyProfile,drainingRoster=nil,nil
-            packedCredit=credit[29]dirtyProfile=stamp[channel[(-395453+208771)-(-186684)]]drainingRoster=dirtyProfile[packedCredit]dirtyProfile,packedCredit=nil,nil
-            drainingBudget=drainingRoot*drainingRoster
-            drainingRoster,drainingRoot=nil,nil
-            migration=drainingRevision+drainingBudget
-            drainingBudget,drainingRevision=nil,nil
-            drainingBudget=stamp[channel[3]]drainingRoot=dirtyChannel(drainingBudget,offset)drainingBudget=nil
-            drainingRevision=migration-drainingRoot
-            drainingRoot=nil
-            stamp[channel[4]]=drainingRevision
-            drainingRevision=nil
-            drainingRoot=stamp[channel[-993113]]drainingBudget=credit[205]drainingRevision=drainingRoot[drainingBudget]drainingRoot,drainingBudget=nil,nil
-            entry=drainingRevision and 3028569 or 8982883
-            drainingRevision=nil
-            elseif-5953430.5>entry then
-  drainingBudget=credit[(-87843+-223502)-(-311529)]drainingRoster=offset[drainingBudget]drainingBudget=nil
-            drainingBudget=credit[(-478109-(110032-388824))-(-199704)]dirtyProfile=drainingRoster[drainingBudget]drainingRoster,drainingBudget=nil,nil
-            drainingBudget=credit[-1376972]drainingRoot=dirtyProfile[drainingBudget]dirtyProfile,drainingBudget=nil,nil
-            drainingRevision=drainingSchema~=drainingRoot
-            drainingRoot=nil
-            migration=drainingRevision
-            drainingRevision=nil
-            entry=3197557
-          else drainingRoot,drainingRoster=dirtyProfile(drainingRevision,drainingRoot)entry=drainingRoot and 16282115 or(-869819-(1001075+-1589009))+16899932
-        end
-    else  if entry<-5992274.5 then
-  entry=migration
-      migration=nil
-      drainingHeartbeat=drainingSchema or migration
-      drainingSchema,migration=nil,nil
-      drainingSchema,drainingRoot=entry,credit[-613913]drainingRevision=offset[drainingRoot]drainingRoot=nil
-      drainingRoot=dirtyChannel(drainingRevision,offset,drainingHeartbeat)drainingRevision=nil
-      drainingRevision=credit[-2013989]drainingRoster=drainingRoot==drainingRevision
-      drainingRevision,drainingRoot=nil,nil
-      migration,entry=drainingRoster,drainingRoster and-6024544 or 10526985
-      drainingRoster=nil
-    elseif 3973368>entry then
-entry=dirtyMigration
-    dirtyMigration=nil
-    drainingMigration=dirtyRoot or dirtyMigration
-    alignedPartition,dirtyRoot,dirtyMigration=nil,nil,nil
-    dirtyMigration=session()stamp[dirtyMigration]=drainingMigration
-    drainingMigration=nil
-    drainingPartition=entry
-    drainingGuard=stamp[migration]dirtyRoot,dirtyShard=entry,credit[-106892]drainingPayload=offset[dirtyShard]dirtyShard=nil
-    lease=dirtyChannel(drainingGuard,offset,drainingPayload)drainingGuard,drainingPayload=nil,nil
-    alignedPartition,entry=lease,lease and 13433894 or(-817774+178899556)%27256550
-    lease=nil
-  else 
+elseif entry<4008418 then
   drainingRoot=stamp[channel[(1481001441%14800008+-2013694)+(1671466-658410)]]drainingBudget=stamp[channel[2]]
-  drainingRoster=dirtyChannel(drainingRoot,offset,drainingBudget,drainingHeartbeat)drainingRoot,drainingBudget=nil,nil
-  migration=drainingRoster
-  drainingRoster=nil
-  entry=16512287
-end
-end
-else if 4054254>entry then
-  if 4037844.5>entry then
-    if entry<4015894.5 then
-      
-        migration,drainingRevision=delta[frame(window(-6914),4594900312283)],credit[279]drainingRevision=drainingHeartbeat[drainingRevision]drainingRevision=dirtyChannel(drainingRevision,offset,drainingHeartbeat,migration)migration=nil
-      drainingSchema=drainingRevision
-      drainingRevision=nil
-      entry=8730686
-    elseif(710841+2765887.5)-(-553589)>entry then
-  vault=stamp[packedCredit]drainingWitness=stamp[packedProfile]drainingRoster=vault[drainingWitness]vault,drainingWitness=nil,nil
-    entry=drainingRoster and 5688199 or 3856251
-    drainingRoster=nil
-  else drainingRevision=credit[-161698]drainingRoot=offset[drainingRevision]drainingRevision=nil
-  dirtyProfile=credit[293]drainingRoster=drainingSchema[dirtyProfile]dirtyProfile=nil
-  dirtyProfile={dirtyChannel(drainingRoot,offset,drainingRoster)}drainingRevision,drainingBudget,migration=dirtyProfile[(-767667+(((1303515-895019)+-1283642)+1236017))-(-406797)],dirtyProfile[(-148261-1269572222%(642494450%14823165))+230091],dirtyProfile[2]dirtyProfile,drainingRoot,drainingRoster=nil,nil,nil
-  entry=-1778529
-end
-else if 4045543.5>entry then
+drainingRoster=dirtyChannel(drainingRoot,offset,drainingBudget,drainingHeartbeat)drainingRoot,drainingBudget=nil,nil
+migration=drainingRoster
+drainingRoster=nil
+entry=16512287
+elseif entry<4015894 then
+  migration,drainingRevision=delta[frame(window(-6914),4594900312283)],credit[279]drainingRevision=drainingHeartbeat[drainingRevision]drainingRevision=dirtyChannel(drainingRevision,offset,drainingHeartbeat,migration)migration=nil
+drainingSchema=drainingRevision
+drainingRevision=nil
+entry=8730686
+elseif(710841+2765887.5)-(-553589)>entry then
+    vault=stamp[packedCredit]drainingWitness=stamp[packedProfile]drainingRoster=vault[drainingWitness]vault,drainingWitness=nil,nil
+entry=drainingRoster and 5688199 or 3856251
+drainingRoster=nil
+elseif entry<4037844 then
+  drainingRevision=credit[-161698]drainingRoot=offset[drainingRevision]drainingRevision=nil
+dirtyProfile=credit[293]drainingRoster=drainingSchema[dirtyProfile]dirtyProfile=nil
+dirtyProfile={dirtyChannel(drainingRoot,offset,drainingRoster)}drainingRevision,drainingBudget,migration=dirtyProfile[(-767667+(((1303515-895019)+-1283642)+1236017))-(-406797)],dirtyProfile[(-148261-1269572222%(642494450%14823165))+230091],dirtyProfile[2]dirtyProfile,drainingRoot,drainingRoster=nil,nil,nil
+entry=-1778529
+elseif entry<4045543 then
   drainingRoot,drainingRoster=credit[(-583595+209233)+374607],4022740~=4013831
-  drainingRoot=drainingHeartbeat[drainingRoot]drainingRoot=dirtyChannel(drainingRoot,offset,drainingHeartbeat,drainingRoster)drainingRoot,drainingRoster=nil,nil
-  migration=credit[-996902]drainingRoot=offset[migration]migration=nil
-  migration=credit[129]drainingRoster=drainingRoot[migration]drainingRoot,migration=nil,nil
-  drainingBudget=credit[200]drainingSchema=drainingHeartbeat[drainingBudget]drainingBudget=nil
-  drainingBudget=credit[226]drainingRoot=drainingSchema[drainingBudget]drainingSchema,drainingBudget=nil,nil
-  migration=dirtyChannel(drainingRoster,offset,drainingRoot,drainingHeartbeat,drainingRevision)drainingRoster,migration,drainingRoot=nil,nil,nil
-  entry=13039857
-  else
+drainingRoot=drainingHeartbeat[drainingRoot]drainingRoot=dirtyChannel(drainingRoot,offset,drainingHeartbeat,drainingRoster)drainingRoot,drainingRoster=nil,nil
+migration=credit[-996902]drainingRoot=offset[migration]migration=nil
+migration=credit[129]drainingRoster=drainingRoot[migration]drainingRoot,migration=nil,nil
+drainingBudget=credit[200]drainingSchema=drainingHeartbeat[drainingBudget]drainingBudget=nil
+drainingBudget=credit[226]drainingRoot=drainingSchema[drainingBudget]drainingSchema,drainingBudget=nil,nil
+migration=dirtyChannel(drainingRoster,offset,drainingRoot,drainingHeartbeat,drainingRevision)drainingRoster,migration,drainingRoot=nil,nil,nil
+entry=13039857
+elseif entry<4054254 then
   dirtyMigration=credit[366]alignedCredit=offset[dirtyMigration]
-  dirtyMigration=nil
-  alignedPartition=alignedCredit
-  alignedCredit=nil
-  entry=7897474
-end
-end
-else  if entry<4056496 then
-  
-    drainingHeartbeat,drainingRevision=schema[(3485738204-(-778985))%(-690258+15783406)],credit[(1020816800-(-501253-((-628680+-1269598)-(-1014618))))%13426764]migration=offset[drainingRevision]drainingRevision=nil
-  drainingRevision=dirtyChannel(migration,offset,drainingHeartbeat)migration=nil
-  migration=credit[(735174+(376665172-(318212-583190)))%2261469]drainingSchema=drainingRevision==migration
-  migration,drainingRevision=nil,nil
-  drainingBacklog=replica(drainingSchema)drainingSchema=nil
-  entry=nil
+dirtyMigration=nil
+alignedPartition=alignedCredit
+alignedCredit=nil
+entry=7897474
+elseif entry<4056496 then
+  drainingHeartbeat,drainingRevision=schema[(3485738204-(-778985))%(-690258+15783406)],credit[(1020816800-(-501253-((-628680+-1269598)-(-1014618))))%13426764]migration=offset[drainingRevision]drainingRevision=nil
+drainingRevision=dirtyChannel(migration,offset,drainingHeartbeat)migration=nil
+migration=credit[(735174+(376665172-(318212-583190)))%2261469]drainingSchema=drainingRevision==migration
+migration,drainingRevision=nil,nil
+drainingBacklog=replica(drainingSchema)drainingSchema=nil
+entry=nil
 elseif 4058148>entry then
-
-  entry=dirtyClaim
+  
+    entry=dirtyClaim
 dirtyClaim=nil
 dirtyClaim,packedBudget=credit[(92951399-84514)%2653338],credit[184]drainingMigration=offset[packedBudget]packedBudget=nil
 packedBudget=credit[-707659]dirtyRoot=drainingMigration[packedBudget]drainingMigration,packedBudget=nil,nil
@@ -1321,141 +1156,106 @@ alignedPartition=credit[16]dirtyRoot=drainingMigration[alignedPartition]draining
 dirtyStack,alignedCredit,alignedPartition=credit[-1198409],entry,credit[((1005617-(-383510))-765042)-(78100+545880)]drainingGuard=drainingHeartbeat[dirtyStack]dirtyStack=nil
 drainingMigration,entry=drainingGuard,drainingGuard and 16329798 or 9742825
 drainingGuard=nil
-else dirtyProfile,packedCredit=drainingRoot(drainingBudget,dirtyProfile)entry=dirtyProfile and 816545 or 11545801
-end
-end
-end
-else 
-  if entry<4234951.5 then
-     
+elseif entry<4094446 then
+  dirtyProfile,packedCredit=drainingRoot(drainingBudget,dirtyProfile)entry=dirtyProfile and 816545 or 11545801
+elseif entry<4102559 then
+  drainingPayload=credit[76]revision=offset[drainingPayload]drainingPayload=nil
+drainingPayload=credit[289]dirtyShard=revision[drainingPayload]revision,drainingPayload=nil,nil
+drainingPartition=dirtyShard
+dirtyShard=nil
+entry=3646438
+elseif 4108505.5>entry then
    
-  if 4102559.5>entry then
-    drainingPayload=credit[76]revision=offset[drainingPayload]drainingPayload=nil
-    drainingPayload=credit[289]dirtyShard=revision[drainingPayload]revision,drainingPayload=nil,nil
-    drainingPartition=dirtyShard
-    dirtyShard=nil
-    entry=3646438
-  elseif 4108505.5>entry then
- 
-    packedRoot=0
-  packedProfile=dirtyChannel(packedCredit,offset,drainingSchema,drainingWitness,drainingRoster,dirtyProfile,packedRoot)packedCredit,drainingWitness,drainingRoster,dirtyProfile,packedRoot=nil,nil,nil,nil,nil
-  dirtyProfile=credit[290]
-  packedRoot=drainingHeartbeat[dirtyProfile]dirtyProfile=nil
-  drainingBudget=dirtyChannel(vault,offset,packedProfile,packedRoot)vault,drainingBudget,packedProfile,packedRoot=nil,nil,nil,nil
-  drainingBudget,packedRoot,packedProfile=migration,drainingHeartbeat,credit[19]packedRoot[packedProfile]=drainingBudget
-  packedRoot,packedProfile,drainingBudget=nil,nil,nil
-  drainingHeartbeat=nil
-  drainingSchema=nil
-  migration=nil
-  drainingRevision=nil
-  drainingBacklog=replica()entry=nil
-else vault,drainingRoot=dirtyProfile(drainingBudget,vault)entry=vault and(13359634-(129212-(-309834+1091843)))-966167 or 7159828
-end
-else
-  if entry<(733822772132%3136006732)%20450201.5 then
-     if 4252269>entry then
+      packedRoot=0
+packedProfile=dirtyChannel(packedCredit,offset,drainingSchema,drainingWitness,drainingRoster,dirtyProfile,packedRoot)packedCredit,drainingWitness,drainingRoster,dirtyProfile,packedRoot=nil,nil,nil,nil,nil
+dirtyProfile=credit[290]
+packedRoot=drainingHeartbeat[dirtyProfile]dirtyProfile=nil
+drainingBudget=dirtyChannel(vault,offset,packedProfile,packedRoot)vault,drainingBudget,packedProfile,packedRoot=nil,nil,nil,nil
+drainingBudget,packedRoot,packedProfile=migration,drainingHeartbeat,credit[19]packedRoot[packedProfile]=drainingBudget
+packedRoot,packedProfile,drainingBudget=nil,nil,nil
+drainingHeartbeat=nil
+drainingSchema=nil
+migration=nil
+drainingRevision=nil
+drainingBacklog=replica()entry=nil
+elseif entry<4234951 then
+  vault,drainingRoot=dirtyProfile(drainingBudget,vault)entry=vault and(13359634-(129212-(-309834+1091843)))-966167 or 7159828
+elseif entry<4252269 then
   drainingSchema=credit[122]drainingHeartbeat=offset[drainingSchema]drainingSchema=nil
-    drainingRoster=stamp[channel[(24713-(-28720))+-53432]]drainingBudget=credit[169]drainingRoot=drainingRoster[drainingBudget]drainingRoster,drainingBudget=nil,nil
-    drainingBudget={dirtyChannel(drainingHeartbeat,offset,drainingRoot)}drainingSchema,drainingRevision,migration=drainingBudget[((222529871321%1589582359)%9501048+-1148681)+399230],drainingBudget[3],drainingBudget[-1819198]drainingBudget,drainingHeartbeat,drainingRoot=nil,nil,nil
-    entry=(-28883+1433070348)%((12648206-715943)-(-233648))
-  elseif 4264706.5>entry then
-drainingHeartbeat,drainingRoster=schema[1],credit[-1049405]drainingSchema=stamp[channel[1]]drainingRoot=stamp[channel[2]]drainingRevision=drainingRoot[drainingRoster]drainingRoot,drainingRoster=nil,nil
-  drainingRoot=stamp[channel[3]]drainingBudget=delta[frame(window(-7355),26117971580640)]drainingRoster=drainingRoot[drainingBudget]drainingRoot,drainingBudget=nil,nil
-  dirtyProfile=stamp[channel[3]]packedCredit,drainingBudget=credit[368],delta[frame(window(-6770),15774055404191)]drainingRoot=dirtyProfile[packedCredit]dirtyProfile,packedCredit=nil,nil
-  packedCredit=credit[389]migration=dirtyChannel(drainingSchema,offset,drainingHeartbeat,drainingRevision,drainingRoster,drainingBudget,drainingRoot,packedCredit)drainingSchema,migration,drainingRevision,drainingRoster,drainingBudget,drainingRoot,packedCredit=nil,nil,nil,nil,nil,nil,nil
-  drainingHeartbeat=nil
-  entry=nil
-  drainingBacklog=replica()
-else packedCredit=dirtyStamp
+drainingRoster=stamp[channel[(24713-(-28720))+-53432]]drainingBudget=credit[169]drainingRoot=drainingRoster[drainingBudget]drainingRoster,drainingBudget=nil,nil
+drainingBudget={dirtyChannel(drainingHeartbeat,offset,drainingRoot)}drainingSchema,drainingRevision,migration=drainingBudget[((222529871321%1589582359)%9501048+-1148681)+399230],drainingBudget[3],drainingBudget[-1819198]drainingBudget,drainingHeartbeat,drainingRoot=nil,nil,nil
+entry=(-28883+1433070348)%((12648206-715943)-(-233648))
+elseif 4264706.5>entry then
+  drainingHeartbeat,drainingRoster=schema[1],credit[-1049405]drainingSchema=stamp[channel[1]]drainingRoot=stamp[channel[2]]drainingRevision=drainingRoot[drainingRoster]drainingRoot,drainingRoster=nil,nil
+drainingRoot=stamp[channel[3]]drainingBudget=delta[frame(window(-7355),26117971580640)]drainingRoster=drainingRoot[drainingBudget]drainingRoot,drainingBudget=nil,nil
+dirtyProfile=stamp[channel[3]]packedCredit,drainingBudget=credit[368],delta[frame(window(-6770),15774055404191)]drainingRoot=dirtyProfile[packedCredit]dirtyProfile,packedCredit=nil,nil
+packedCredit=credit[389]migration=dirtyChannel(drainingSchema,offset,drainingHeartbeat,drainingRevision,drainingRoster,drainingBudget,drainingRoot,packedCredit)drainingSchema,migration,drainingRevision,drainingRoster,drainingBudget,drainingRoot,packedCredit=nil,nil,nil,nil,nil,nil,nil
+drainingHeartbeat=nil
+entry=nil
+drainingBacklog=replica()
+elseif entry<4322820 then
+  packedCredit=dirtyStamp
 packedBudget=stamp[packedRoot]alignedLease=packedBudget[packedCredit]packedBudget=nil
 dirtyClaim=not alignedLease
 alignedLease=nil
 entry=dirtyClaim and(-1125482-(-239835))+5624628 or 2179849
 dirtyClaim=nil
-end
-else 
-  if entry<-4699694 then
-    if 4335686.5>entry then
-      dirtyStamp=credit[-92565]packedRoot=offset[dirtyStamp]dirtyStamp=nil
-    drainingMigration={dirtyChannel(packedRoot,offset,packedCredit)}dirtyStamp,dirtyClaim,alignedLease=drainingMigration[(-257322+1024280638)%4179687],drainingMigration[2],drainingMigration[3]drainingMigration,packedRoot=nil,nil
-    entry=(3695951230-41314)%18912166
-  elseif 4341940.5>entry then
-    drainingHeartbeat,drainingSchema,vault,packedCredit=schema[1],schema[2],credit[(551921796053%3100775606-838554)%12535265],credit[(-167872+310414526)%4630545]drainingRoot=stamp[channel[1]]drainingBudget,dirtyStamp,drainingWitness,drainingRevision=credit[325],1,credit[253],schema[(-252673-(-533272))-280595]packedProfile,migration=drainingRevision or dirtyStamp,schema[3]dirtyStamp=nil
-  drainingMigration,dirtyStamp=credit[-1987396],credit[99]alignedLease=offset[drainingMigration]drainingMigration=nil
-  drainingMigration=credit[99]dirtyClaim=alignedLease[drainingMigration]alignedLease,drainingMigration=nil,nil
-  drainingMigration=delta[frame(window(-7015),9722155905542)]packedRoot=dirtyClaim[drainingMigration]dirtyClaim,drainingMigration=nil,nil
-  drainingMigration=credit[((661834+-312729)+-1378237)-(416986+-1446261)]dirtyProfile={[packedCredit]=drainingSchema;[vault]=migration;[drainingWitness]=packedProfile;[dirtyStamp]=packedRoot;[drainingMigration]=drainingHeartbeat}packedCredit,vault,packedProfile,drainingWitness,packedRoot,dirtyStamp,drainingMigration=nil,nil,nil,nil,nil,nil,nil
-  drainingRoster=replica(dirtyChannel(drainingRoot,offset,drainingBudget,dirtyProfile))drainingRoot,drainingBudget,dirtyProfile=nil,nil,nil
-  drainingBacklog=replica(dirtyWindow(drainingRoster))drainingRoster=nil
-  entry=nil
-else entry=drainingRoster
-drainingRoster=nil
-entry=drainingBudget and 8203141 or-3431131
-drainingBudget=nil
-end
-else if 4356716.5>entry then
+elseif entry<4356716 then
   drainingBudget=nil
-  dirtyRoot=nil
-  entry=(-378024+869218223)%16356724
-else drainingBacklog=replica()entry=nil
-end
-end
-end
-end
-end
-else if 4658489.5>entry then
-  if 4520695.5>entry then
-      if entry<4366479.5 then
+dirtyRoot=nil
+entry=(-378024+869218223)%16356724
+elseif entry<4363940 then
+  drainingBacklog=replica()entry=nil
+elseif entry<4366479 then
   packedRoot=stamp[drainingHeartbeat]drainingRoster,drainingBudget=8032095<-17401461,credit[((367586-205552)+-1170003)-(-1008096)]drainingBudget=packedRoot[drainingBudget]drainingBudget=dirtyChannel(drainingBudget,offset,packedRoot,drainingRoster)drainingBudget,packedRoot,drainingRoster=nil,nil,nil
-      entry=9524204
-    elseif 4372993.5>entry then
-dirtyProfile,drainingSchema,drainingRoot,drainingHeartbeat,drainingRoster,migration=credit[249],schema[(-179456+804315)-624857],schema[(42093609941%553973339)%2561547],schema[1],schema[(-673433-(305946+-16823))-(-962562)],schema[3]drainingBudget=migration~=dirtyProfile
-    drainingRevision=schema[4]dirtyProfile=nil
-    dirtyProfile=session()stamp[dirtyProfile]=drainingBudget
-    drainingBudget=nil
-    packedCredit=stamp[channel[1]]vault=credit[192]drainingBudget=packedCredit[vault]packedCredit,vault=nil,nil
-    packedCredit=stamp[channel[1]]drainingWitness=credit[35]vault=packedCredit[drainingWitness]packedCredit,drainingWitness=nil,nil
-    packedProfile=credit[145]drainingWitness=stamp[channel[2]]packedCredit=dirtyChannel(drainingWitness,offset,packedProfile)drainingWitness,packedProfile=nil,nil
-    packedProfile=session()stamp[packedProfile]=drainingBudget
-    drainingBudget=nil
-    drainingWitness=credit[353]drainingBudget=migration==drainingWitness
-    drainingWitness=nil
-    entry=drainingBudget and 6725756 or 15306549
-    drainingBudget=nil
-  else drainingBudget=credit[-1905588]drainingRoster=offset[drainingBudget]drainingBudget=nil
-  drainingBudget=credit[387]dirtyProfile=drainingRoster[drainingBudget]drainingRoster,drainingBudget=nil,nil
-  drainingBudget=credit[-755274]drainingRoot=dirtyProfile[drainingBudget]dirtyProfile,drainingBudget=nil,nil
-  drainingRevision=drainingSchema==drainingRoot
-  drainingRoot=nil
-  migration=drainingRevision
-  drainingRevision=nil
-  entry=15764573
-end
-else  if entry<4555411.5 then
-  
-    if((270428+-630825)+(693097+1717396935))%20640985>entry then
-      vault=nil
-    packedProfile=nil
-    dirtyStamp=nil
-    entry=16005677
-  elseif 4543464.5>entry then
-    dirtyProfile=credit[329]drainingBudget=offset[dirtyProfile]dirtyProfile=nil
-  dirtyProfile=dirtyChannel(drainingBudget,offset,drainingSchema)drainingBudget=nil
-  drainingBudget=credit[((13988575722-(-855177))%451286074)%2966109]drainingRoot=dirtyProfile==drainingBudget
-  drainingBudget,dirtyProfile=nil,nil
-  drainingRoster=drainingRoot
-  drainingRoot=nil
-  entry=325153
-else shard=stamp[channel[3]]drainingPartition,entry=shard,5859629
-end
-else if entry<4557903.5 then
+entry=9524204
+elseif 4372993.5>entry then
+  dirtyProfile,drainingSchema,drainingRoot,drainingHeartbeat,drainingRoster,migration=credit[249],schema[(-179456+804315)-624857],schema[(42093609941%553973339)%2561547],schema[1],schema[(-673433-(305946+-16823))-(-962562)],schema[3]drainingBudget=migration~=dirtyProfile
+drainingRevision=schema[4]dirtyProfile=nil
+dirtyProfile=session()stamp[dirtyProfile]=drainingBudget
+drainingBudget=nil
+packedCredit=stamp[channel[1]]vault=credit[192]drainingBudget=packedCredit[vault]packedCredit,vault=nil,nil
+packedCredit=stamp[channel[1]]drainingWitness=credit[35]vault=packedCredit[drainingWitness]packedCredit,drainingWitness=nil,nil
+packedProfile=credit[145]drainingWitness=stamp[channel[2]]packedCredit=dirtyChannel(drainingWitness,offset,packedProfile)drainingWitness,packedProfile=nil,nil
+packedProfile=session()stamp[packedProfile]=drainingBudget
+drainingBudget=nil
+drainingWitness=credit[353]drainingBudget=migration==drainingWitness
+drainingWitness=nil
+entry=drainingBudget and 6725756 or 15306549
+drainingBudget=nil
+elseif entry<4520695 then
+  drainingBudget=credit[-1905588]drainingRoster=offset[drainingBudget]drainingBudget=nil
+drainingBudget=credit[387]dirtyProfile=drainingRoster[drainingBudget]drainingRoster,drainingBudget=nil,nil
+drainingBudget=credit[-755274]drainingRoot=dirtyProfile[drainingBudget]dirtyProfile,drainingBudget=nil,nil
+drainingRevision=drainingSchema==drainingRoot
+drainingRoot=nil
+migration=drainingRevision
+drainingRevision=nil
+entry=15764573
+elseif entry<4527880 then
+  vault=nil
+packedProfile=nil
+dirtyStamp=nil
+entry=16005677
+elseif 4543464.5>entry then
+      dirtyProfile=credit[329]drainingBudget=offset[dirtyProfile]dirtyProfile=nil
+dirtyProfile=dirtyChannel(drainingBudget,offset,drainingSchema)drainingBudget=nil
+drainingBudget=credit[((13988575722-(-855177))%451286074)%2966109]drainingRoot=dirtyProfile==drainingBudget
+drainingBudget,dirtyProfile=nil,nil
+drainingRoster=drainingRoot
+drainingRoot=nil
+entry=325153
+elseif entry<4555411 then
+  shard=stamp[channel[3]]drainingPartition,entry=shard,5859629
+elseif entry<4557903 then
   drainingRoot=credit[177]drainingRoster=offset[drainingRoot]drainingRoot=nil
-  drainingRevision=stamp[channel[1]]drainingRoot=dirtyChannel(drainingRoster,offset,drainingRevision,drainingHeartbeat,drainingSchema)drainingRoster,drainingRoot,drainingRevision=nil,nil,nil
-  drainingHeartbeat=nil
-  drainingSchema=nil
-  entry=nil
-  drainingBacklog=replica()
-else entry=dirtyStack
+drainingRevision=stamp[channel[1]]drainingRoot=dirtyChannel(drainingRoster,offset,drainingRevision,drainingHeartbeat,drainingSchema)drainingRoster,drainingRoot,drainingRevision=nil,nil,nil
+drainingHeartbeat=nil
+drainingSchema=nil
+entry=nil
+drainingBacklog=replica()
+elseif entry<4658489 then
+  entry=dirtyStack
 dirtyStack=nil
 dirtyRoot,dirtyStack=credit[-1367807],credit[(-256961-487098)+744333]drainingGuard=stamp[channel[-1603557]]drainingPartition=drainingGuard[dirtyRoot]drainingGuard,dirtyRoot=nil,nil
 dirtyRoot,claim=credit[315],credit[184]drainingShard=offset[claim]claim=nil
@@ -1465,325 +1265,155 @@ packedRoster,claim,drainingShard=1,credit[80],credit[143]alignedProfile={[packed
 shard=dirtyChannel(drainingCredit,offset,alignedProfile)drainingCredit,shard,alignedProfile=nil,nil,nil
 drainingShard=credit[-484886]alignedProfile=stamp[channel[9]]packedRoster=entry
 entry=drainingSchema and 9845736 or((215380-229814897%1118668)+1956376898)%9460258
-end
-end
-end
-else  if entry<4728957.5 then
-  
-    if 4716234>entry then
-      if 4666401.5>entry then
-        dirtyProfile=drainingRevision
-      alignedLease=stamp[channel[4]]drainingRoot=credit[96]dirtyProfile[drainingRoot]=alignedLease
-      dirtyProfile,drainingRoot,alignedLease=nil,nil,nil
-      entry=(987475492607%5337746666)%25074755
-    elseif 4690715>entry then
-      
-        drainingRoster=credit[292]drainingRoot=drainingBudget[drainingRoster]
-    drainingRoster=nil
-    packedCredit=stamp[channel[5]]drainingRoster,dirtyStamp=credit[(1160545382-969086)%11595762],credit[-194150]drainingWitness=stamp[channel[(((2808269000065-(-753695-(-18799)))%34247342929)%303101352)%1396147]]packedProfile=drainingBudget[dirtyStamp]dirtyStamp=nil
-    vault=dirtyChannel(packedCredit,offset,drainingWitness,packedProfile)packedCredit,drainingWitness,packedProfile=nil,nil,nil
-    packedCredit=.78
-    drainingWitness=stamp[channel[7]]packedProfile=credit[-1258729]packedProfile=vault[packedProfile]packedProfile=dirtyChannel(packedProfile,offset,vault,drainingWitness,packedCredit)vault,drainingWitness,packedCredit=nil,nil,nil
-    drainingRoot[drainingRoster]=packedProfile
-    drainingRoot,drainingRoster,packedProfile=nil,nil,nil
-    packedCredit=credit[292]packedProfile=stamp[channel[-1508840]]drainingRoot=drainingBudget[packedCredit]packedCredit=nil
-    drainingWitness=credit[96]vault=stamp[channel[-345905]]alignedLease=stamp[channel[10]]dirtyClaim=alignedLease[dirtyProfile]alignedLease=nil
-    alignedLease=0
-    packedRoot=dirtyClaim>alignedLease
-    alignedLease,dirtyClaim=nil,nil
-    dirtyStamp=dirtyChannel(vault,offset,drainingBudget,packedRoot)vault,packedRoot=nil,nil
-    packedCredit={[drainingWitness]=dirtyStamp}dirtyStamp,drainingWitness=nil,nil
-    drainingRoster=dirtyChannel(packedProfile,offset,drainingRoot,migration,packedCredit)packedProfile,drainingRoster,drainingRoot,packedCredit=nil,nil,nil,nil
-    drainingRoster=credit[(51254217972%461884530)%3819826]drainingRoot=offset[drainingRoster]drainingRoster=nil
-    drainingRoster=credit[-820350]packedCredit=drainingRoot[drainingRoster]drainingRoot,drainingRoster=nil,nil
-    drainingRoot=.03
-    drainingRoster=dirtyChannel(packedCredit,offset,drainingRoot)packedCredit,drainingRoster,drainingRoot=nil,nil,nil
-    dirtyProfile=nil
-    drainingBudget=nil
-    entry=10820022
-  else dirtyProfile=partition(-8823150,{},offset)drainingWitness=dirtyProfile
-  dirtyProfile=nil
-  entry=-3751302
-end
-else if entry<4723438.5 then
+elseif entry<4666401 then
+  dirtyProfile=drainingRevision
+alignedLease=stamp[channel[4]]drainingRoot=credit[96]dirtyProfile[drainingRoot]=alignedLease
+dirtyProfile,drainingRoot,alignedLease=nil,nil,nil
+entry=(987475492607%5337746666)%25074755
+elseif 4690715>entry then
+        
+          drainingRoster=credit[292]drainingRoot=drainingBudget[drainingRoster]
+drainingRoster=nil
+packedCredit=stamp[channel[5]]drainingRoster,dirtyStamp=credit[(1160545382-969086)%11595762],credit[-194150]drainingWitness=stamp[channel[(((2808269000065-(-753695-(-18799)))%34247342929)%303101352)%1396147]]packedProfile=drainingBudget[dirtyStamp]dirtyStamp=nil
+vault=dirtyChannel(packedCredit,offset,drainingWitness,packedProfile)packedCredit,drainingWitness,packedProfile=nil,nil,nil
+packedCredit=.78
+drainingWitness=stamp[channel[7]]packedProfile=credit[-1258729]packedProfile=vault[packedProfile]packedProfile=dirtyChannel(packedProfile,offset,vault,drainingWitness,packedCredit)vault,drainingWitness,packedCredit=nil,nil,nil
+drainingRoot[drainingRoster]=packedProfile
+drainingRoot,drainingRoster,packedProfile=nil,nil,nil
+packedCredit=credit[292]packedProfile=stamp[channel[-1508840]]drainingRoot=drainingBudget[packedCredit]packedCredit=nil
+drainingWitness=credit[96]vault=stamp[channel[-345905]]alignedLease=stamp[channel[10]]dirtyClaim=alignedLease[dirtyProfile]alignedLease=nil
+alignedLease=0
+packedRoot=dirtyClaim>alignedLease
+alignedLease,dirtyClaim=nil,nil
+dirtyStamp=dirtyChannel(vault,offset,drainingBudget,packedRoot)vault,packedRoot=nil,nil
+packedCredit={[drainingWitness]=dirtyStamp}dirtyStamp,drainingWitness=nil,nil
+drainingRoster=dirtyChannel(packedProfile,offset,drainingRoot,migration,packedCredit)packedProfile,drainingRoster,drainingRoot,packedCredit=nil,nil,nil,nil
+drainingRoster=credit[(51254217972%461884530)%3819826]drainingRoot=offset[drainingRoster]drainingRoster=nil
+drainingRoster=credit[-820350]packedCredit=drainingRoot[drainingRoster]drainingRoot,drainingRoster=nil,nil
+drainingRoot=.03
+drainingRoster=dirtyChannel(packedCredit,offset,drainingRoot)packedCredit,drainingRoster,drainingRoot=nil,nil,nil
+dirtyProfile=nil
+drainingBudget=nil
+entry=10820022
+elseif entry<4716234 then
+  dirtyProfile=partition(-8823150,{},offset)drainingWitness=dirtyProfile
+dirtyProfile=nil
+entry=-3751302
+elseif entry<4723438 then
   drainingRoot=credit[(1129092-(1223272-598813))-504409]drainingRoster=drainingHeartbeat~=drainingRoot
-  drainingRoot=nil
-  migration=drainingRoster
-  drainingRoster=nil
-  entry=(12285243-869887)-888371
-else packedBudget=credit[103]alignedLease=packedProfile[packedBudget]packedCredit=dirtyStamp
+drainingRoot=nil
+migration=drainingRoster
+drainingRoster=nil
+entry=(12285243-869887)-888371
+elseif entry<4728957 then
+  packedBudget=credit[103]alignedLease=packedProfile[packedBudget]packedCredit=dirtyStamp
 packedBudget=nil
 dirtyClaim=dirtyChannel(drainingRoster,offset,alignedLease)dirtyClaim,alignedLease=nil,nil
 packedCredit=nil
 packedProfile=nil
 entry=(-292683+386854958)%15602606
-end
-end
-else if 4744007>entry then
-  if(5049801-((-732101+1090564)+-444642))-404482>entry then
-    entry=drainingRoot and 4438524 or-12986293
-    drainingRoot=nil
-  elseif entry<4735331.5 then
-  drainingBudget=credit[-713540]migration=stamp[channel[2]]drainingSchema=offset[drainingBudget]drainingBudget=nil
-  drainingBudget=credit[287]drainingRoster=drainingSchema[drainingBudget]drainingSchema,drainingBudget=nil,nil
-  drainingRoot=dirtyChannel(migration,offset,drainingRoster)migration,drainingRoster=nil,nil
-  drainingRevision=drainingRoot
-  drainingRoot=nil
-  entry=16206832
-else 
+elseif entry<4731500 then
+  entry=drainingRoot and 4438524 or-12986293
+drainingRoot=nil
+elseif entry<4735331.5 then
+    drainingBudget=credit[-713540]migration=stamp[channel[2]]drainingSchema=offset[drainingBudget]drainingBudget=nil
+drainingBudget=credit[287]drainingRoster=drainingSchema[drainingBudget]drainingSchema,drainingBudget=nil,nil
+drainingRoot=dirtyChannel(migration,offset,drainingRoster)migration,drainingRoster=nil,nil
+drainingRevision=drainingRoot
+drainingRoot=nil
+entry=16206832
+elseif entry<4744007 then
   dirtyClaim=stamp[channel[-1833146]]drainingMigration=stamp[channel[5]]
 dirtyRoot=credit[339]packedBudget=drainingMigration[dirtyRoot]drainingMigration,dirtyRoot=nil,nil
 alignedLease=dirtyChannel(dirtyClaim,offset,packedCredit,packedBudget,packedProfile)dirtyClaim,alignedLease,packedBudget=nil,nil,nil
 entry=2179849
-end
-else if(4244232-(-358593))-(-147503)>entry then
+elseif entry<4750330 then
   drainingHeartbeat,drainingRoster,drainingSchema,migration=schema[1],credit[153],schema[2],schema[((-743258-278950)+(-979746+2138384))-136427]drainingRoot=offset[drainingRoster]drainingRoster=nil
-  drainingRoster=credit[256]drainingRevision=drainingRoot[drainingRoster]drainingRoot,drainingRoster=nil,nil
-  drainingRoster=dirtyChannel(drainingRevision,offset,drainingHeartbeat)drainingRevision=nil
-  entry=drainingSchema and(3127921666-(-411879))%12901918 or 5050279
-  drainingRevision=nil
-else dirtyClaim=credit[141]packedRoot=drainingRoot[dirtyClaim]dirtyClaim=nil
+drainingRoster=credit[256]drainingRevision=drainingRoot[drainingRoster]drainingRoot,drainingRoster=nil,nil
+drainingRoster=dirtyChannel(drainingRevision,offset,drainingHeartbeat)drainingRevision=nil
+entry=drainingSchema and(3127921666-(-411879))%12901918 or 5050279
+drainingRevision=nil
+elseif entry<5867226 then
+  dirtyClaim=credit[141]packedRoot=drainingRoot[dirtyClaim]dirtyClaim=nil
 dirtyClaim=credit[-1122785]dirtyStamp=packedRoot==dirtyClaim
 dirtyClaim,packedRoot=nil,nil
 packedCredit=dirtyStamp
 dirtyStamp=nil
 entry=(-332818+-79934)+8025142
-end
-end
-end
-end
-end
-else if entry<((539294+(-90313+(30390-(-324289))))-(-21040))+6152131 then
-  if entry<6478394 then
-    if entry<-7184346.5 then
-      if(1001050+-2026565)+7036873.5>entry then
-        if 5900717>entry then
-           if 5880936>entry then
-    entry=drainingRoot
-            drainingRoot=nil
-            drainingRevision=drainingRoster
-            drainingRoster=nil
-            entry=8352530
-          elseif 5888377.5>entry then
-  dirtyProfile=nil
-          drainingRevision=nil
-          packedCredit=nil
-          entry=-15258003
-        else entry=nil
-        drainingBacklog=replica()
-      end
-  else if entry<5970668.5 then
-  
-    if 5927067>entry then
-      drainingRevision,alignedLease,drainingSchema,migration,dirtyClaim,drainingRoster,drainingGuard,drainingHeartbeat,packedCredit,dirtyStamp=schema[-19732],credit[-1576315],schema[2],schema[-182291],credit[147],schema[-1964580],credit[(854722-397847)+-456691],schema[1],credit[64],credit[105]drainingBudget=stamp[channel[1]]drainingWitness,drainingMigration,packedBudget,drainingRoot,packedProfile=credit[((943120+-326697)-(-415618))+(750555+-1782260)],13,credit[359],schema[-612565],credit[-308740]alignedPartition=offset[drainingGuard]packedRoot=credit[96]drainingGuard=nil
-      drainingGuard=credit[-696957]alignedCredit=alignedPartition[drainingGuard]alignedPartition,drainingGuard=nil,nil
-      drainingGuard=credit[(-141401-584803413%13598084)+227275]dirtyRoot=alignedCredit[drainingGuard]alignedCredit,drainingGuard=nil,nil
-      drainingGuard,dirtyStack,alignedPartition,alignedCredit=credit[(142407520206%2191125331)%13856680],8173246>=4722903,credit[107],0
-      vault={[drainingWitness]=drainingHeartbeat,[packedProfile]=drainingSchema;[dirtyStamp]=migration;[packedRoot]=drainingRevision,[dirtyClaim]=drainingRoot,[alignedLease]=drainingMigration,[packedBudget]=dirtyRoot;[drainingGuard]=alignedCredit;[alignedPartition]=dirtyStack}drainingWitness,packedProfile,dirtyStamp,packedRoot,dirtyClaim,drainingMigration,alignedLease,dirtyRoot,packedBudget,alignedCredit,drainingGuard,dirtyStack,alignedPartition=nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil
-      alignedPartition=stamp[channel[(762415-891398)-(-128985)]]dirtyProfile=dirtyChannel(drainingBudget,offset,packedCredit,vault,alignedPartition)drainingBudget,packedCredit,vault,alignedPartition=nil,nil,nil,nil
-      alignedPartition=stamp[channel[3]]packedCredit=(1341045326-(-785688))%6420244
-      vault=dirtyChannel(alignedPartition,offset,dirtyProfile,packedCredit)alignedPartition,vault,packedCredit=nil,nil,nil
-      vault=credit[199]packedCredit=dirtyProfile[vault]vault=nil
-      vault=credit[203]vault=packedCredit[vault]vault=dirtyChannel(vault,offset,packedCredit,drainingRoster)vault,packedCredit=nil,nil
-      drainingBacklog=replica(dirtyProfile)entry=nil
-    elseif entry<5960581.5 then
-    drainingHeartbeat,drainingRevision=migration(drainingSchema,drainingHeartbeat)entry=drainingHeartbeat and(12733095-(378501-(-639748)))-(-57144+-703490)or 11784340
-  else drainingHeartbeat,drainingSchema=schema[-85157],-502605
-  stamp[channel[1]]+=drainingSchema
-  drainingSchema=nil
-  drainingSchema=not drainingHeartbeat
-  entry=drainingSchema and(995641+1481169551)%23399411 or 14470874
-  drainingSchema=nil
-end
-else if 5989121>entry then
-  entry=((32644-(-249957))+-1048633)+6653080
-else drainingRevision=credit[177]drainingRoot=offset[drainingRevision]drainingRevision=nil
-drainingBudget=dirtyBudget(222482,{drainingHeartbeat},offset)drainingRevision=dirtyChannel(drainingRoot,offset,drainingBudget)drainingRoot,drainingRevision,drainingBudget=nil,nil,nil
-entry=1945108
-end
-end
-end
-else if entry<6094029.5 then
-  if entry<(49573528%2582890+5707941.5)-149431 then
-    if entry<(-857973+1144000591)%11371184 then
-      
-        migration,dirtyProfile,packedProfile=nil,nil,nil
-      dirtyProfile=credit[(742652-536075)-(65130+141390)]
-      packedProfile=offset[dirtyProfile]dirtyProfile=nil
-      alignedLease=stamp[drainingHeartbeat]dirtyClaim=credit[-575982]packedCredit=alignedLease[dirtyClaim]alignedLease,dirtyClaim=nil,nil
-      dirtyClaim={dirtyChannel(packedProfile,offset,packedCredit)}dirtyStamp,migration,dirtyProfile=dirtyClaim[-1878443],dirtyClaim[((2198521-763954)-1027505)-407060],dirtyClaim[(333605023-163092)%(10701670-(-413061))]dirtyClaim,packedProfile,packedCredit=nil,nil,nil
-      entry=6553976
-    elseif entry<6037640.5 then
-  drainingGuard,dirtyRoot=credit[29],credit[309]drainingWitness=stamp[channel[-1576611]]drainingMigration=offset[dirtyRoot]packedProfile=credit[360]dirtyRoot=nil
-    dirtyRoot=credit[256]vault=drainingMigration[dirtyRoot]drainingMigration,dirtyRoot=nil,nil
-    drainingMigration,packedBudget=0.5,-870458.5
-    dirtyRoot=dirtyChannel(vault,offset,drainingMigration,packedBudget)vault,drainingMigration,packedBudget=nil,nil,nil
-    packedBudget,dirtyClaim=credit[34],credit[161]vault=offset[dirtyClaim]dirtyClaim=nil
-    dirtyClaim=credit[256]drainingMigration=vault[dirtyClaim]vault,dirtyClaim=nil,nil
-    vault,alignedLease,alignedCredit,alignedPartition=(733407+-973834)+240427.5,-1939784,-512565.5,12
-    dirtyClaim=dirtyChannel(drainingMigration,offset,vault,alignedLease,alignedCredit,alignedPartition)drainingMigration,vault,alignedLease,alignedCredit,alignedPartition=nil,nil,nil,nil,nil
-    alignedPartition,vault=credit[(272910+-1250429)+977624],credit[(74713452-745801)%821861]alignedLease=offset[vault]vault=nil
-    vault=credit[294]alignedCredit=alignedLease[vault]alignedLease,vault=nil,nil
-    drainingMigration,alignedLease=170,(741133+-983778)-(1039510+-1282475)vault=dirtyChannel(alignedCredit,offset,alignedLease,drainingMigration)alignedCredit,alignedLease,drainingMigration=nil,nil,nil
-    alignedCredit,alignedLease,drainingMigration=credit[143],1,credit[-371309]drainingBudget={[drainingGuard]=dirtyRoot;[packedBudget]=dirtyClaim,[alignedPartition]=vault;[drainingMigration]=alignedLease;[alignedCredit]=packedCredit}dirtyRoot,drainingGuard,dirtyClaim,packedBudget,vault,alignedPartition,alignedLease,drainingMigration,alignedCredit=nil,nil,nil,nil,nil,nil,nil,nil,nil
-    packedRoot=dirtyChannel(drainingWitness,offset,packedProfile,drainingBudget)drainingWitness,packedProfile,drainingBudget=nil,nil,nil
-    alignedCredit=6
-    drainingBudget=stamp[channel[5]]drainingWitness,vault=credit[297],credit[-229758]alignedPartition=offset[vault]vault=nil
-    vault=credit[26]alignedLease=alignedPartition[vault]alignedPartition,vault=nil,nil
-    vault=credit[-373600]drainingMigration=alignedLease[vault]alignedLease,vault=nil,nil
-    packedBudget=credit[-682864]alignedPartition=offset[packedBudget]packedBudget=nil
-    packedBudget=credit[(204790+-394712)-(-190117)]alignedLease=alignedPartition[packedBudget]alignedPartition,packedBudget=nil,nil
-    packedBudget=credit[-1680756]vault=alignedLease[packedBudget]alignedLease,packedBudget=nil,nil
-    packedProfile=dirtyChannel(drainingBudget,offset,packedRoot,drainingWitness,alignedCredit,drainingMigration,vault)drainingBudget,packedProfile,drainingWitness,alignedCredit,drainingMigration,vault=nil,nil,nil,nil,nil,nil
-    drainingMigration=entry
-    entry=drainingRoot and-4394799 or 11348681
-  else drainingHeartbeat,migration,drainingRevision=schema[1],credit[303],16758295>=5234965
-  drainingSchema=drainingHeartbeat
-  drainingSchema[migration]=drainingRevision
-  drainingSchema,migration,drainingRevision=nil,nil,nil
-  migration=credit[122]drainingRevision=offset[migration]migration=nil
-  drainingBudget=credit[-1581552]drainingRoster=drainingHeartbeat[drainingBudget]drainingBudget=nil
-  drainingBudget={dirtyChannel(drainingRevision,offset,drainingRoster)}drainingSchema,migration,drainingRoot=drainingBudget[2],drainingBudget[-1975655],drainingBudget[-542945]drainingBudget,drainingRevision,drainingRoster=nil,nil,nil
-  entry=12862948
-end
-else if entry<-6226245 then
-  drainingBudget=credit[(-391174-538778)-(-930009)]drainingRoot=offset[drainingBudget]drainingBudget=nil
-  vault={dirtyChannel(drainingRoot,offset,drainingSchema)}dirtyProfile,drainingBudget,packedCredit=vault[2],vault[1],vault[-1095457]vault,drainingRoot=nil,nil
-  entry=15526277
-  else
-  drainingSchema=credit[162]drainingBacklog=replica(drainingSchema)drainingSchema=nil
-  entry=nil
-end
-end
-else if 6111763>entry then
-  
-    if entry<6106418 then
-      drainingRoster,entry=712,14220035
-    drainingSchema=drainingRoster
-  elseif entry<(-274754-(-155986))+6225909.5 then
-    packedCredit=credit[-384341]alignedLease=offset[packedCredit]packedCredit=nil
-  packedCredit=credit[(-1132082-(-812433))-(-80181+-239858)]packedBudget=alignedLease[packedCredit]alignedLease,packedCredit=nil,nil
-  packedProfile,entry=packedBudget,(1093371624-(-981960))%17399202
-else dirtyClaim=credit[-1878796]alignedLease=offset[dirtyClaim]dirtyClaim=nil
-dirtyClaim=credit[-539602]packedProfile=alignedLease[dirtyClaim]alignedLease,dirtyClaim=nil,nil
-dirtyClaim=credit[62]dirtyStamp=packedProfile[dirtyClaim]packedProfile,dirtyClaim=nil,nil
-drainingMigration,entry=dirtyStamp,(-860550+239436)+8097709
-end
-else if entry<-6715650 then
-  drainingWitness=credit[204]drainingRoster=stamp[channel[2]]drainingBudget=offset[drainingWitness]drainingWitness=nil
-  packedRoot,dirtyStamp=3,credit[242]dirtyStamp=drainingSchema[dirtyStamp]packedProfile=-2070490
-  dirtyStamp=dirtyChannel(dirtyStamp,offset,drainingSchema,packedProfile,packedRoot)packedProfile,packedRoot=nil,nil
-  packedRoot=16
-  drainingWitness=dirtyChannel(drainingBudget,offset,dirtyStamp,packedRoot)drainingBudget,dirtyStamp,packedRoot=nil,nil,nil
-  packedRoot=(737230-(-68025))-805115
-  vault=drainingWitness or packedRoot
-  drainingWitness,packedRoot=nil,nil
-  drainingBudget,drainingWitness=credit[-600024],entry
-  dirtyStamp=offset[drainingBudget]drainingBudget=nil
-  dirtyClaim,alignedLease,packedProfile=4,-283809,credit[(-72854+32625)+40471]packedProfile=drainingSchema[packedProfile]packedProfile=dirtyChannel(packedProfile,offset,drainingSchema,dirtyClaim,alignedLease)dirtyClaim,alignedLease=nil,nil
-  alignedLease=16
-  drainingBudget=dirtyChannel(dirtyStamp,offset,packedProfile,alignedLease)dirtyStamp,packedProfile,alignedLease=nil,nil,nil
-  alignedLease=(-380925+2760250482)%(11737208-(-528878))packedRoot=drainingBudget or alignedLease
-  drainingWitness,drainingBudget,alignedLease=nil,nil,nil
-  packedProfile=credit[-92348]drainingWitness=offset[packedProfile]drainingBudget=entry
-  packedProfile=nil
-  dirtyClaim,drainingMigration,dirtyStamp=6,-657759,credit[(276514-233770)-42502]dirtyStamp=drainingSchema[dirtyStamp]dirtyStamp=dirtyChannel(dirtyStamp,offset,drainingSchema,dirtyClaim,drainingMigration)dirtyClaim,drainingMigration=nil,nil
-  drainingMigration=-1456086
-  packedProfile=dirtyChannel(drainingWitness,offset,dirtyStamp,drainingMigration)drainingWitness,dirtyStamp,drainingMigration=nil,nil,nil
-  drainingMigration=(-908834+1645900590)%6553751
-  alignedLease=packedProfile or drainingMigration
-  drainingBudget,packedProfile,drainingMigration=nil,nil,nil
-  drainingRoot=dirtyChannel(drainingRoster,offset,vault,packedRoot,alignedLease)drainingRoster,vault,packedRoot,alignedLease=nil,nil,nil,nil
-  dirtyProfile=drainingRoot
-  drainingRoot=nil
-  entry=7016734
-else dirtyShard=credit[266]dirtyMigration=offset[dirtyShard]dirtyShard=nil
-dirtyShard=credit[289]drainingPartition=dirtyMigration[dirtyShard]dirtyMigration,dirtyShard=nil,nil
-alignedCredit=drainingPartition
-drainingPartition=nil
-entry=7874886
-end
-end
-end
-end
-else
-  if(321572573142%2187595820)%8996966>entry then
-    if 6200107.5>entry then
-       if entry<6135841 then
-    drainingGuard=nil
-      entry=12900990
-    elseif entry<(258848+(-502754+7422238.5))-1017057 then
-  
-    entry=drainingWitness
-    drainingWitness=nil
-    entry=drainingBudget and 8381449 or(-1549422-(-824416))+4058647
-    drainingBudget=nil
-  else drainingPartition=credit[339]alignedSchema=stamp[channel[-1805689]]packedProfile=stamp[channel[14]]shard=(849082+-1118209)+3578447<=15150359
-  alignedChannel=packedProfile[drainingPartition]packedProfile,drainingPartition=nil,nil
-  alignedProfile=dirtyChannel(alignedSchema,offset,packedCredit,drainingCredit,shard,alignedChannel)alignedSchema,alignedProfile,shard,alignedChannel=nil,nil,nil,nil
-  drainingPartition=credit[339]alignedChannel=stamp[channel[15]]alignedSchema=stamp[channel[14]]alignedProfile=alignedSchema[drainingPartition]alignedSchema,drainingPartition=nil,nil
-  dirtyStamp=credit[161]packedRoster=offset[dirtyStamp]alignedSchema=credit[34]dirtyStamp=nil
-  dirtyStamp=credit[(-1157359-(-435771+-270927))+450833]packedProfile=packedRoster[dirtyStamp]packedRoster,dirtyStamp=nil,nil
-  packedRoster,dirtyStack=0.5,0.5
-  dirtyStamp=dirtyChannel(packedProfile,offset,packedRoster,dirtyStack)packedProfile,packedRoster,dirtyStack=nil,nil,nil
-  drainingPartition={[alignedSchema]=dirtyStamp}dirtyStamp,alignedSchema=nil,nil
-  shard=dirtyChannel(alignedChannel,offset,packedRoot,alignedProfile,drainingPartition)alignedChannel,shard,alignedProfile,drainingPartition=nil,nil,nil,nil
-  shard=credit[(-616560+-84322)+701030]alignedProfile=offset[shard]shard=nil
-  shard=credit[256]drainingPartition=alignedProfile[shard]alignedProfile,shard=nil,nil
-  dirtyStack=credit[184]dirtyStamp=offset[dirtyStack]alignedProfile=.6
-  dirtyStack=nil
-  dirtyStack=credit[384]alignedSchema=dirtyStamp[dirtyStack]dirtyStamp,dirtyStack=nil,nil
-  dirtyStack=credit[-18450]alignedChannel=alignedSchema[dirtyStack]alignedSchema,dirtyStack=nil,nil
-  packedRoster=credit[-1401576]dirtyStamp=offset[packedRoster]packedRoster=nil
-  packedRoster=credit[(-370894+1051797)-680670]alignedSchema=dirtyStamp[packedRoster]dirtyStamp,packedRoster=nil,nil
-  packedRoster=credit[77]dirtyStack=alignedSchema[packedRoster]alignedSchema,packedRoster=nil,nil
-  shard=dirtyChannel(drainingPartition,offset,alignedProfile,alignedChannel,dirtyStack)drainingPartition,alignedProfile,alignedChannel,dirtyStack=nil,nil,nil,nil
-  drainingPartition,packedRoster=credit[(755682-748281)-7024],-7
-  dirtyStack=stamp[channel[15]]alignedProfile={[drainingPartition]=packedRoster}packedRoster,drainingPartition=nil,nil
-  alignedChannel=dirtyChannel(dirtyStack,offset,alignedPartition,shard,alignedProfile)dirtyStack,alignedChannel,alignedProfile=nil,nil,nil
-  drainingPartition,packedRoster=credit[(-393785+(1058744003-(-595593+1568712))%6107116)-845945],1
-  dirtyStack={[drainingPartition]=packedRoster}alignedProfile=stamp[channel[(69317300763%3014112949)%13304495]]packedRoster,drainingPartition=nil,nil
-  alignedChannel=dirtyChannel(alignedProfile,offset,drainingReplica,shard,dirtyStack)alignedProfile,alignedChannel,dirtyStack=nil,nil,nil
-  packedRoster=credit[148]dirtyStack=stamp[channel[15]]drainingPartition=offset[packedRoster]packedRoster=nil
-  packedRoster=credit[(-652646+8658149477%111188542)%4570421]alignedProfile=drainingPartition[packedRoster]drainingPartition,packedRoster=nil,nil
-  drainingPartition,dirtyShard=.45,credit[-41332]packedProfile=offset[dirtyShard]dirtyShard=nil
-  dirtyShard=credit[384]dirtyStamp=packedProfile[dirtyShard]packedProfile,dirtyShard=nil,nil
-  dirtyShard=credit[276]alignedSchema=dirtyStamp[dirtyShard]dirtyStamp,dirtyShard=nil,nil
-  drainingOffset=credit[184]packedProfile=offset[drainingOffset]drainingOffset=nil
-  drainingOffset=credit[233]dirtyStamp=packedProfile[drainingOffset]packedProfile,drainingOffset=nil,nil
-  drainingOffset=credit[77]dirtyShard=dirtyStamp[drainingOffset]dirtyStamp,drainingOffset=nil,nil
-  drainingOffset,packedProfile,dirtyStamp=(285949+7301417)%7587366,.28,8940863>=(-324958+-287820)+16324969
-  packedRoster=dirtyChannel(alignedProfile,offset,drainingPartition,alignedSchema,dirtyShard,drainingOffset,dirtyStamp,packedProfile)alignedProfile,drainingPartition,alignedSchema,dirtyShard,drainingOffset,dirtyStamp,packedProfile=nil,nil,nil,nil,nil,nil,nil
-  dirtyStamp,drainingOffset=credit[(474846+-1357165)-(-882405)],(1857325866-659297)%8676012
-  packedProfile={[dirtyStamp]=drainingOffset}drainingOffset,dirtyStamp=nil,nil
-  alignedChannel=dirtyChannel(dirtyStack,offset,packedChannel,packedRoster,packedProfile)dirtyStack,alignedChannel,packedRoster,packedProfile=nil,nil,nil,nil
-  drainingHeartbeat=nil
-  drainingSchema=nil
-  migration=nil
-  drainingRoot=nil
-  drainingRevision=nil
-  packedCredit=nil
-  packedRoot=nil
-  vault=nil
-  drainingMigration=nil
-  alignedLease=nil
-  alignedPartition=nil
-  dirtyMigration=nil
-  dirtyClaim=nil
-  drainingPayload=nil
-  packedDelta=nil
-  drainingReplica=nil
-  packedChannel=nil
-  drainingCredit=nil
-  shard=nil
-  drainingBacklog=replica()entry=nil
-end
-else 
-   if entry<6233189 then
+elseif entry<6135841 then
+  drainingGuard=nil
+entry=12900990
+elseif entry<(258848+(-502754+7422238.5))-1017057 then
+    
+      entry=drainingWitness
+drainingWitness=nil
+entry=drainingBudget and 8381449 or(-1549422-(-824416))+4058647
+drainingBudget=nil
+elseif entry<6200107 then
+  drainingPartition=credit[339]alignedSchema=stamp[channel[-1805689]]packedProfile=stamp[channel[14]]shard=(849082+-1118209)+3578447<=15150359
+alignedChannel=packedProfile[drainingPartition]packedProfile,drainingPartition=nil,nil
+alignedProfile=dirtyChannel(alignedSchema,offset,packedCredit,drainingCredit,shard,alignedChannel)alignedSchema,alignedProfile,shard,alignedChannel=nil,nil,nil,nil
+drainingPartition=credit[339]alignedChannel=stamp[channel[15]]alignedSchema=stamp[channel[14]]alignedProfile=alignedSchema[drainingPartition]alignedSchema,drainingPartition=nil,nil
+dirtyStamp=credit[161]packedRoster=offset[dirtyStamp]alignedSchema=credit[34]dirtyStamp=nil
+dirtyStamp=credit[(-1157359-(-435771+-270927))+450833]packedProfile=packedRoster[dirtyStamp]packedRoster,dirtyStamp=nil,nil
+packedRoster,dirtyStack=0.5,0.5
+dirtyStamp=dirtyChannel(packedProfile,offset,packedRoster,dirtyStack)packedProfile,packedRoster,dirtyStack=nil,nil,nil
+drainingPartition={[alignedSchema]=dirtyStamp}dirtyStamp,alignedSchema=nil,nil
+shard=dirtyChannel(alignedChannel,offset,packedRoot,alignedProfile,drainingPartition)alignedChannel,shard,alignedProfile,drainingPartition=nil,nil,nil,nil
+shard=credit[(-616560+-84322)+701030]alignedProfile=offset[shard]shard=nil
+shard=credit[256]drainingPartition=alignedProfile[shard]alignedProfile,shard=nil,nil
+dirtyStack=credit[184]dirtyStamp=offset[dirtyStack]alignedProfile=.6
+dirtyStack=nil
+dirtyStack=credit[384]alignedSchema=dirtyStamp[dirtyStack]dirtyStamp,dirtyStack=nil,nil
+dirtyStack=credit[-18450]alignedChannel=alignedSchema[dirtyStack]alignedSchema,dirtyStack=nil,nil
+packedRoster=credit[-1401576]dirtyStamp=offset[packedRoster]packedRoster=nil
+packedRoster=credit[(-370894+1051797)-680670]alignedSchema=dirtyStamp[packedRoster]dirtyStamp,packedRoster=nil,nil
+packedRoster=credit[77]dirtyStack=alignedSchema[packedRoster]alignedSchema,packedRoster=nil,nil
+shard=dirtyChannel(drainingPartition,offset,alignedProfile,alignedChannel,dirtyStack)drainingPartition,alignedProfile,alignedChannel,dirtyStack=nil,nil,nil,nil
+drainingPartition,packedRoster=credit[(755682-748281)-7024],-7
+dirtyStack=stamp[channel[15]]alignedProfile={[drainingPartition]=packedRoster}packedRoster,drainingPartition=nil,nil
+alignedChannel=dirtyChannel(dirtyStack,offset,alignedPartition,shard,alignedProfile)dirtyStack,alignedChannel,alignedProfile=nil,nil,nil
+drainingPartition,packedRoster=credit[(-393785+(1058744003-(-595593+1568712))%6107116)-845945],1
+dirtyStack={[drainingPartition]=packedRoster}alignedProfile=stamp[channel[(69317300763%3014112949)%13304495]]packedRoster,drainingPartition=nil,nil
+alignedChannel=dirtyChannel(alignedProfile,offset,drainingReplica,shard,dirtyStack)alignedProfile,alignedChannel,dirtyStack=nil,nil,nil
+packedRoster=credit[148]dirtyStack=stamp[channel[15]]drainingPartition=offset[packedRoster]packedRoster=nil
+packedRoster=credit[(-652646+8658149477%111188542)%4570421]alignedProfile=drainingPartition[packedRoster]drainingPartition,packedRoster=nil,nil
+drainingPartition,dirtyShard=.45,credit[-41332]packedProfile=offset[dirtyShard]dirtyShard=nil
+dirtyShard=credit[384]dirtyStamp=packedProfile[dirtyShard]packedProfile,dirtyShard=nil,nil
+dirtyShard=credit[276]alignedSchema=dirtyStamp[dirtyShard]dirtyStamp,dirtyShard=nil,nil
+drainingOffset=credit[184]packedProfile=offset[drainingOffset]drainingOffset=nil
+drainingOffset=credit[233]dirtyStamp=packedProfile[drainingOffset]packedProfile,drainingOffset=nil,nil
+drainingOffset=credit[77]dirtyShard=dirtyStamp[drainingOffset]dirtyStamp,drainingOffset=nil,nil
+drainingOffset,packedProfile,dirtyStamp=(285949+7301417)%7587366,.28,8940863>=(-324958+-287820)+16324969
+packedRoster=dirtyChannel(alignedProfile,offset,drainingPartition,alignedSchema,dirtyShard,drainingOffset,dirtyStamp,packedProfile)alignedProfile,drainingPartition,alignedSchema,dirtyShard,drainingOffset,dirtyStamp,packedProfile=nil,nil,nil,nil,nil,nil,nil
+dirtyStamp,drainingOffset=credit[(474846+-1357165)-(-882405)],(1857325866-659297)%8676012
+packedProfile={[dirtyStamp]=drainingOffset}drainingOffset,dirtyStamp=nil,nil
+alignedChannel=dirtyChannel(dirtyStack,offset,packedChannel,packedRoster,packedProfile)dirtyStack,alignedChannel,packedRoster,packedProfile=nil,nil,nil,nil
+drainingHeartbeat=nil
+drainingSchema=nil
+migration=nil
+drainingRoot=nil
+drainingRevision=nil
+packedCredit=nil
+packedRoot=nil
+vault=nil
+drainingMigration=nil
+alignedLease=nil
+alignedPartition=nil
+dirtyMigration=nil
+dirtyClaim=nil
+drainingPayload=nil
+packedDelta=nil
+drainingReplica=nil
+packedChannel=nil
+drainingCredit=nil
+shard=nil
+drainingBacklog=replica()entry=nil
+elseif entry<6233189 then
   drainingSchema=credit[-799183]drainingHeartbeat=stamp[channel[-3033]]drainingSchema=drainingHeartbeat[drainingSchema]drainingSchema=dirtyChannel(drainingSchema,offset,drainingHeartbeat)drainingSchema,drainingHeartbeat=nil,nil
-  drainingBacklog=replica()entry=nil
+drainingBacklog=replica()entry=nil
 elseif entry<6276130 then
-drainingRoster=credit[-1983224]drainingHeartbeat=stamp[channel[1]]migration=stamp[channel[2]]drainingRoot=stamp[channel[3]]drainingRevision=drainingRoot[drainingRoster]drainingRoot,drainingRoster=nil,nil
+  drainingRoster=credit[-1983224]drainingHeartbeat=stamp[channel[1]]migration=stamp[channel[2]]drainingRoot=stamp[channel[3]]drainingRevision=drainingRoot[drainingRoster]drainingRoot,drainingRoster=nil,nil
 packedCredit=credit[161]dirtyProfile=offset[packedCredit]drainingRoot=credit[105]packedCredit=nil
 packedCredit=credit[-870230]drainingBudget=dirtyProfile[packedCredit]dirtyProfile,packedCredit=nil,nil
 dirtyProfile,vault=92,4
@@ -1791,171 +1421,150 @@ packedCredit=dirtyChannel(drainingBudget,offset,dirtyProfile,vault)drainingBudge
 dirtyProfile,vault=.8,credit[75]drainingRoster={[drainingRoot]=packedCredit;[vault]=dirtyProfile}packedCredit,drainingRoot,dirtyProfile,vault=nil,nil,nil,nil
 drainingSchema=dirtyChannel(drainingHeartbeat,offset,migration,drainingRevision,drainingRoster)drainingHeartbeat,drainingSchema,migration,drainingRevision,drainingRoster=nil,nil,nil,nil,nil
 drainingBacklog=replica()entry=nil
-else 
+elseif entry<6317650 then
   migration=stamp[channel[1]]
 drainingRevision=credit[303]drainingSchema=migration[drainingRevision]migration,drainingRevision=nil,nil
 entry,drainingHeartbeat=drainingSchema and 1597211 or(862224+2358955)-(-120642),drainingSchema
 drainingSchema=nil
-end
-end
-else  if 6390374>entry then
- 
-    if 6333843.5>entry then
-      
-        drainingRevision=credit[303]
-    drainingHeartbeat=session()stamp[drainingHeartbeat]=schema[1]migration=stamp[drainingHeartbeat]drainingSchema=migration[drainingRevision]migration,drainingRevision=nil,nil
-    entry=drainingSchema and 6759090 or-16222025
-    drainingSchema=nil
-  elseif 6357007>entry then
-  drainingRevision,drainingHeartbeat,drainingSchema=nil,nil,nil
-  drainingRevision=credit[30]drainingHeartbeat=offset[drainingRevision]drainingRevision=nil
-  drainingRevision=credit[-1759484]drainingSchema=drainingHeartbeat[drainingRevision]drainingHeartbeat,drainingRevision=nil,nil
-  drainingHeartbeat=.24
-  drainingRevision=dirtyChannel(drainingSchema,offset,drainingHeartbeat)drainingSchema,drainingRevision,drainingHeartbeat=nil,nil,nil
-  entry=14922389
-else drainingBudget=credit[224]drainingRoot=drainingSchema~=drainingBudget
+elseif entry<6333843 then
+  drainingRevision=credit[303]
+drainingHeartbeat=session()stamp[drainingHeartbeat]=schema[1]migration=stamp[drainingHeartbeat]drainingSchema=migration[drainingRevision]migration,drainingRevision=nil,nil
+entry=drainingSchema and 6759090 or-16222025
+drainingSchema=nil
+elseif 6357007>entry then
+    drainingRevision,drainingHeartbeat,drainingSchema=nil,nil,nil
+drainingRevision=credit[30]drainingHeartbeat=offset[drainingRevision]drainingRevision=nil
+drainingRevision=credit[-1759484]drainingSchema=drainingHeartbeat[drainingRevision]drainingHeartbeat,drainingRevision=nil,nil
+drainingHeartbeat=.24
+drainingRevision=dirtyChannel(drainingSchema,offset,drainingHeartbeat)drainingSchema,drainingRevision,drainingHeartbeat=nil,nil,nil
+entry=14922389
+elseif entry<6390374 then
+  drainingBudget=credit[224]drainingRoot=drainingSchema~=drainingBudget
 drainingBudget=nil
 drainingRoster=drainingRoot
 drainingRoot=nil
 entry=(28097+12985509)-309617
-end
-else if((389799+-1390463)+714736691043.5%2870465785.5)%12627244.5>entry then
+elseif entry<6418560 then
   drainingRevision=stamp[channel[1]]migration=credit[303]drainingSchema=drainingRevision[migration]drainingRevision,migration=nil,nil
-  drainingHeartbeat=drainingSchema
-  drainingSchema=nil
-  entry=13565529
-else migration=stamp[channel[2]]drainingRoster=dirtyEntry(11624212,{channel[-1247447]},offset)drainingSchema=dirtyChannel(migration,offset,drainingRoster)migration,drainingRoster=nil,nil
+drainingHeartbeat=drainingSchema
+drainingSchema=nil
+entry=13565529
+elseif entry<6478394 then
+  migration=stamp[channel[2]]drainingRoster=dirtyEntry(11624212,{channel[-1247447]},offset)drainingSchema=dirtyChannel(migration,offset,drainingRoster)migration,drainingRoster=nil,nil
 migration,drainingBudget=entry,credit[-1134893]drainingRevision=offset[drainingBudget]drainingBudget=nil
 drainingBudget=dirtyChannel(drainingRevision,offset,drainingSchema)drainingRevision=nil
 drainingRevision=credit[111]drainingRoot=drainingBudget==drainingRevision
 drainingRevision,drainingBudget=nil,nil
 drainingRoster,entry=drainingRoot,drainingRoot and 6366372 or 12703989
 drainingRoot=nil
-end
-end
-end
-end
-else 
-  if entry<6750958.5 then
-     if entry<6519950 then
-  if 6511451.5>entry then
-    if 6486567.5>entry then
-      drainingGuard=credit[18]drainingPartition=offset[drainingGuard]drainingGuard=nil
-        dirtyRoot=drainingPartition
-        drainingPartition=nil
-        entry=3971410
-      elseif 6497527.5>entry then
-    migration,drainingSchema,packedCredit,drainingBudget=schema[3],schema[((27739347203-(-983960))%155932461)%8252092],credit[221],credit[360]drainingRoot=stamp[channel[-452979]]drainingWitness,drainingRevision,drainingHeartbeat=delta[frame(window(-7165),28790007336059)],schema[-1758904],schema[-1122411]vault=drainingWitness..drainingRevision
-      drainingWitness=nil
-      drainingWitness,packedRoot=credit[105],credit[161]dirtyStamp=offset[packedRoot]packedRoot=nil
-      packedRoot=credit[256]packedProfile=dirtyStamp[packedRoot]dirtyStamp,packedRoot=nil,nil
-      alignedLease,dirtyClaim,dirtyStamp=-74122,0,(116836190890%1270039393)%13016558
-      packedRoot=dirtyChannel(packedProfile,offset,dirtyStamp,dirtyClaim,alignedLease,migration)packedProfile,dirtyStamp,dirtyClaim,alignedLease=nil,nil,nil,nil
-      dirtyClaim,packedProfile,alignedLease,dirtyStamp=1,credit[-1676885],credit[75],credit[-184852]dirtyProfile={[packedCredit]=vault,[drainingWitness]=packedRoot,[alignedLease]=dirtyClaim,[dirtyStamp]=drainingRevision,[packedProfile]=drainingSchema}vault,packedCredit,packedRoot,drainingWitness,dirtyClaim,alignedLease,dirtyStamp,packedProfile=nil,nil,nil,nil,nil,nil,nil,nil
-      drainingRoster=dirtyChannel(drainingRoot,offset,drainingBudget,dirtyProfile)drainingRoot,drainingBudget,dirtyProfile=nil,nil,nil
-      drainingRoot=credit[-1665110]dirtyProfile=stamp[channel[1]]dirtyStamp=credit[-1670047]drainingWitness=credit[(-800656+1291832)+-491015]dirtyClaim=offset[drainingWitness]drainingWitness=nil
-      drainingWitness=credit[172]alignedLease=dirtyClaim[drainingWitness]dirtyClaim,drainingWitness=nil,nil
-      packedRoot,dirtyClaim=(808835669-(-654132))%((-569902+337396819393%3095422502)%(20583645-(-651218))),(852660-(-129801))+-982460
-      drainingWitness=dirtyChannel(alignedLease,offset,dirtyClaim,packedRoot)alignedLease,dirtyClaim,packedRoot=nil,nil,nil
-      dirtyClaim,packedRoot,alignedLease=-868307,credit[75],credit[143]packedProfile={[dirtyStamp]=drainingWitness,[packedRoot]=dirtyClaim;[alignedLease]=drainingRoster}drainingWitness,dirtyStamp,dirtyClaim,packedRoot,alignedLease=nil,nil,nil,nil,nil
-      drainingBudget=dirtyChannel(dirtyProfile,offset,drainingRoot,packedProfile)dirtyProfile,drainingRoot,packedProfile=nil,nil,nil
-      dirtyProfile=credit[395]drainingRoot=offset[dirtyProfile]dirtyProfile=nil
-      dirtyProfile=credit[-1743010]packedProfile=drainingRoot[dirtyProfile]drainingRoot,dirtyProfile=nil,nil
-      alignedLease=credit[-1570595]drainingRoot=drainingHeartbeat[alignedLease]alignedLease=nil
-      dirtyClaim,packedRoot=credit[(-856955+169007)+688051],delta[frame(window(-7039),20072086610752)]alignedLease={[packedRoot]=drainingRoster;[dirtyClaim]=drainingBudget}packedRoot,dirtyClaim=nil,nil
-      dirtyProfile=dirtyChannel(packedProfile,offset,drainingRoot,alignedLease)packedProfile,dirtyProfile,drainingRoot,alignedLease=nil,nil,nil,nil
-      entry=nil
-      drainingBacklog=replica(drainingBudget)
-    else 
-    alignedCredit,packedProfile=dirtyProfile(drainingWitness,alignedCredit)entry=alignedCredit and 7463915 or 11473320
-  end
-else if(5935632.5-(-744023))-(-423909+1624086847)%10823345>entry then
-  packedCredit=credit[(-79741+66039)+13736]packedRoot=drainingRoot[packedCredit]drainingRoster,drainingBudget=credit[34],drainingRoot
-  packedCredit=nil
-  packedProfile=credit[161]dirtyStamp=offset[packedProfile]packedProfile=nil
-  packedProfile=credit[(((-18519+171463)-431999)+-667420)+(-928439+1875208)]packedCredit=dirtyStamp[packedProfile]dirtyStamp,packedProfile=nil,nil
-  dirtyStamp,migration=0,-1232192
-  packedProfile=dirtyChannel(packedCredit,offset,dirtyStamp,migration)packedCredit,dirtyStamp,migration=nil,nil,nil
-  dirtyProfile=packedRoot+packedProfile
-  packedProfile,packedRoot=nil,nil
-  drainingBudget[drainingRoster]=dirtyProfile
-  drainingBudget,drainingRoster,dirtyProfile=nil,nil,nil
-  dirtyProfile=stamp[channel[4]]packedProfile=credit[182]packedRoot=stamp[channel[5]]drainingBudget=packedRoot[packedProfile]packedRoot,packedProfile=nil,nil
-  packedCredit,packedRoot=credit[34],credit[-1748300]dirtyStamp=drainingRoot[packedCredit]packedCredit=nil
-  alignedLease=credit[-2094797]dirtyClaim=offset[alignedLease]alignedLease=nil
-  alignedLease=credit[294]packedCredit=dirtyClaim[alignedLease]dirtyClaim,alignedLease=nil,nil
-  drainingMigration,dirtyClaim=24,0
-  alignedLease=dirtyChannel(packedCredit,offset,dirtyClaim,drainingMigration)packedCredit,dirtyClaim,drainingMigration=nil,nil,nil
-  migration=dirtyStamp-alignedLease
-  alignedLease,dirtyStamp=nil,nil
-  packedProfile={[packedRoot]=migration}migration,packedRoot=nil,nil
-  drainingRoster=dirtyChannel(dirtyProfile,offset,drainingRoot,drainingBudget,packedProfile)dirtyProfile,drainingRoster,drainingBudget,packedProfile=nil,nil,nil,nil
-  entry=15022202
-else drainingRoster=delta[frame(window(-7148),33912669490101)]drainingBacklog=replica(drainingRoster)drainingRoster=nil
+elseif entry<6486567 then
+  drainingGuard=credit[18]drainingPartition=offset[drainingGuard]drainingGuard=nil
+dirtyRoot=drainingPartition
+drainingPartition=nil
+entry=3971410
+elseif 6497527.5>entry then
+      migration,drainingSchema,packedCredit,drainingBudget=schema[3],schema[((27739347203-(-983960))%155932461)%8252092],credit[221],credit[360]drainingRoot=stamp[channel[-452979]]drainingWitness,drainingRevision,drainingHeartbeat=delta[frame(window(-7165),28790007336059)],schema[-1758904],schema[-1122411]vault=drainingWitness..drainingRevision
+drainingWitness=nil
+drainingWitness,packedRoot=credit[105],credit[161]dirtyStamp=offset[packedRoot]packedRoot=nil
+packedRoot=credit[256]packedProfile=dirtyStamp[packedRoot]dirtyStamp,packedRoot=nil,nil
+alignedLease,dirtyClaim,dirtyStamp=-74122,0,(116836190890%1270039393)%13016558
+packedRoot=dirtyChannel(packedProfile,offset,dirtyStamp,dirtyClaim,alignedLease,migration)packedProfile,dirtyStamp,dirtyClaim,alignedLease=nil,nil,nil,nil
+dirtyClaim,packedProfile,alignedLease,dirtyStamp=1,credit[-1676885],credit[75],credit[-184852]dirtyProfile={[packedCredit]=vault,[drainingWitness]=packedRoot,[alignedLease]=dirtyClaim,[dirtyStamp]=drainingRevision,[packedProfile]=drainingSchema}vault,packedCredit,packedRoot,drainingWitness,dirtyClaim,alignedLease,dirtyStamp,packedProfile=nil,nil,nil,nil,nil,nil,nil,nil
+drainingRoster=dirtyChannel(drainingRoot,offset,drainingBudget,dirtyProfile)drainingRoot,drainingBudget,dirtyProfile=nil,nil,nil
+drainingRoot=credit[-1665110]dirtyProfile=stamp[channel[1]]dirtyStamp=credit[-1670047]drainingWitness=credit[(-800656+1291832)+-491015]dirtyClaim=offset[drainingWitness]drainingWitness=nil
+drainingWitness=credit[172]alignedLease=dirtyClaim[drainingWitness]dirtyClaim,drainingWitness=nil,nil
+packedRoot,dirtyClaim=(808835669-(-654132))%((-569902+337396819393%3095422502)%(20583645-(-651218))),(852660-(-129801))+-982460
+drainingWitness=dirtyChannel(alignedLease,offset,dirtyClaim,packedRoot)alignedLease,dirtyClaim,packedRoot=nil,nil,nil
+dirtyClaim,packedRoot,alignedLease=-868307,credit[75],credit[143]packedProfile={[dirtyStamp]=drainingWitness,[packedRoot]=dirtyClaim;[alignedLease]=drainingRoster}drainingWitness,dirtyStamp,dirtyClaim,packedRoot,alignedLease=nil,nil,nil,nil,nil
+drainingBudget=dirtyChannel(dirtyProfile,offset,drainingRoot,packedProfile)dirtyProfile,drainingRoot,packedProfile=nil,nil,nil
+dirtyProfile=credit[395]drainingRoot=offset[dirtyProfile]dirtyProfile=nil
+dirtyProfile=credit[-1743010]packedProfile=drainingRoot[dirtyProfile]drainingRoot,dirtyProfile=nil,nil
+alignedLease=credit[-1570595]drainingRoot=drainingHeartbeat[alignedLease]alignedLease=nil
+dirtyClaim,packedRoot=credit[(-856955+169007)+688051],delta[frame(window(-7039),20072086610752)]alignedLease={[packedRoot]=drainingRoster;[dirtyClaim]=drainingBudget}packedRoot,dirtyClaim=nil,nil
+dirtyProfile=dirtyChannel(packedProfile,offset,drainingRoot,alignedLease)packedProfile,dirtyProfile,drainingRoot,alignedLease=nil,nil,nil,nil
 entry=nil
-end
-end
-else 
-  if(1029310+1234324414)%9752565>entry then
-    entry=drainingRoster and(164619-662278)-(-531887)or 13253433
+drainingBacklog=replica(drainingBudget)
+elseif entry<6511451 then
+  alignedCredit,packedProfile=dirtyProfile(drainingWitness,alignedCredit)entry=alignedCredit and 7463915 or 11473320
+elseif entry<6518470 then
+  packedCredit=credit[(-79741+66039)+13736]packedRoot=drainingRoot[packedCredit]drainingRoster,drainingBudget=credit[34],drainingRoot
+packedCredit=nil
+packedProfile=credit[161]dirtyStamp=offset[packedProfile]packedProfile=nil
+packedProfile=credit[(((-18519+171463)-431999)+-667420)+(-928439+1875208)]packedCredit=dirtyStamp[packedProfile]dirtyStamp,packedProfile=nil,nil
+dirtyStamp,migration=0,-1232192
+packedProfile=dirtyChannel(packedCredit,offset,dirtyStamp,migration)packedCredit,dirtyStamp,migration=nil,nil,nil
+dirtyProfile=packedRoot+packedProfile
+packedProfile,packedRoot=nil,nil
+drainingBudget[drainingRoster]=dirtyProfile
+drainingBudget,drainingRoster,dirtyProfile=nil,nil,nil
+dirtyProfile=stamp[channel[4]]packedProfile=credit[182]packedRoot=stamp[channel[5]]drainingBudget=packedRoot[packedProfile]packedRoot,packedProfile=nil,nil
+packedCredit,packedRoot=credit[34],credit[-1748300]dirtyStamp=drainingRoot[packedCredit]packedCredit=nil
+alignedLease=credit[-2094797]dirtyClaim=offset[alignedLease]alignedLease=nil
+alignedLease=credit[294]packedCredit=dirtyClaim[alignedLease]dirtyClaim,alignedLease=nil,nil
+drainingMigration,dirtyClaim=24,0
+alignedLease=dirtyChannel(packedCredit,offset,dirtyClaim,drainingMigration)packedCredit,dirtyClaim,drainingMigration=nil,nil,nil
+migration=dirtyStamp-alignedLease
+alignedLease,dirtyStamp=nil,nil
+packedProfile={[packedRoot]=migration}migration,packedRoot=nil,nil
+drainingRoster=dirtyChannel(dirtyProfile,offset,drainingRoot,drainingBudget,packedProfile)dirtyProfile,drainingRoster,drainingBudget,packedProfile=nil,nil,nil,nil
+entry=15022202
+elseif entry<6519950 then
+  drainingRoster=delta[frame(window(-7148),33912669490101)]drainingBacklog=replica(drainingRoster)drainingRoster=nil
+entry=nil
+elseif entry<6530530 then
+  entry=drainingRoster and(164619-662278)-(-531887)or 13253433
 elseif 6541291>entry then
- 
-    entry,dirtyStamp=-5303471,credit[-984122]drainingWitness=dirtyStamp
-else drainingBacklog=replica()entry=nil
-end
-end
-else if entry<6797685 then
    
-   if entry<6752198.5 then
+      entry,dirtyStamp=-5303471,credit[-984122]drainingWitness=dirtyStamp
+elseif entry<6750958 then
+  drainingBacklog=replica()entry=nil
+elseif entry<6752198 then
   drainingRevision=entry
-    drainingRoot=stamp[channel[-447066]]migration,entry=drainingRoot,drainingRoot and 3975326 or 16512287
-    drainingRoot=nil
-    elseif-7779917>entry then
-  drainingSchema,drainingRevision,drainingHeartbeat=schema[2],credit[369],schema[1]drainingRoot,migration=drainingSchema,drainingHeartbeat
-    migration[drainingRevision]=drainingRoot
-    migration,drainingRevision,drainingRoot=nil,nil,nil
-    drainingHeartbeat=nil
-    drainingSchema=nil
-    entry=nil
-    drainingBacklog=replica()
-    else
+drainingRoot=stamp[channel[-447066]]migration,entry=drainingRoot,drainingRoot and 3975326 or 16512287
+drainingRoot=nil
+elseif-7779917>entry then
+    drainingSchema,drainingRevision,drainingHeartbeat=schema[2],credit[369],schema[1]drainingRoot,migration=drainingSchema,drainingHeartbeat
+migration[drainingRevision]=drainingRoot
+migration,drainingRevision,drainingRoot=nil,nil,nil
+drainingHeartbeat=nil
+drainingSchema=nil
+entry=nil
+drainingBacklog=replica()
+elseif entry<6797685 then
   alignedLease=credit[-2014694]dirtyClaim=offset[alignedLease]
-    alignedLease=nil
-    dirtyProfile=dirtyClaim
-    dirtyClaim=nil
-    entry=12072499
-  end
-else if(600774628867%2462210864)%22481853>entry then
-   if 6827592>entry then
+alignedLease=nil
+dirtyProfile=dirtyClaim
+dirtyClaim=nil
+entry=12072499
+elseif entry<6827592 then
   drainingBudget=stamp[channel[4]]drainingRoot=stamp[channel[-1479429]]drainingRoster=dirtyChannel(drainingBudget,offset,drainingHeartbeat,drainingRoot,migration)drainingBudget,drainingRoster,drainingRoot=nil,nil,nil
-    entry=-10047450
-  elseif 6851644.5>entry then
-drainingBudget=stamp[channel[1]]entry=drainingRevision and 11998348 or 8360770
-  else
+entry=-10047450
+elseif 6851644.5>entry then
+  drainingBudget=stamp[channel[1]]entry=drainingRevision and 11998348 or 8360770
+elseif entry<6866940 then
   drainingSchema,migration,drainingRevision=nil,nil,nil
-  drainingRevision=stamp[channel[3]]
-  migration=credit[34]drainingSchema=stamp[channel[-1323450]]
-  drainingRevision[migration]=drainingSchema
-  drainingRevision,migration,drainingSchema=nil,nil,nil
-  entry=nil
-  drainingBacklog=replica()
-end
-else  if entry<6880151 then
+drainingRevision=stamp[channel[3]]
+migration=credit[34]drainingSchema=stamp[channel[-1323450]]
+drainingRevision[migration]=drainingSchema
+drainingRevision,migration,drainingSchema=nil,nil,nil
+entry=nil
+drainingBacklog=replica()
+elseif entry<6880151 then
   dirtyRoot,dirtyStamp=credit[-1557788],entry
-  drainingMigration,packedBudget=migration or dirtyRoot,entry
-  alignedLease=stamp[channel[4]]packedBudget,dirtyRoot=nil,nil
-  dirtyClaim=alignedLease[drainingMigration]alignedLease,drainingMigration=nil,nil
-  drainingMigration=credit[-750070]packedRoot=dirtyClaim or drainingMigration
-  dirtyStamp,dirtyClaim,drainingMigration=nil,nil,nil
-  drainingRoster=packedRoot
-  packedRoot=nil
-  entry=(348885+(-855131+389211490%(14146315-(-379626))))-119467
+drainingMigration,packedBudget=migration or dirtyRoot,entry
+alignedLease=stamp[channel[4]]packedBudget,dirtyRoot=nil,nil
+dirtyClaim=alignedLease[drainingMigration]alignedLease,drainingMigration=nil,nil
+drainingMigration=credit[-750070]packedRoot=dirtyClaim or drainingMigration
+dirtyStamp,dirtyClaim,drainingMigration=nil,nil,nil
+drainingRoster=packedRoot
+packedRoot=nil
+entry=(348885+(-855131+389211490%(14146315-(-379626))))-119467
 elseif entry<6906553.5 then
-
-  dirtyStamp=migration[vault]packedProfile=dirtyStamp
+  
+    dirtyStamp=migration[vault]packedProfile=dirtyStamp
 dirtyStamp=nil
 entry=10806136
-else 
+elseif entry<6976830 then
   drainingSchema=stamp[channel[-1346658]]drainingRevision=credit[352]drainingHeartbeat=drainingSchema[drainingRevision]
 drainingSchema,drainingRevision=nil,nil
 drainingRevision=credit[-697504]drainingSchema=stamp[channel[-261851]]drainingHeartbeat[drainingRevision]=drainingSchema
@@ -1969,632 +1578,228 @@ drainingRevision=stamp[channel[8]]drainingRoot=credit[267]drainingHeartbeat=drai
 drainingBudget,drainingRevision=0,credit[-1405931]drainingRoot={[drainingRevision]=drainingBudget}drainingBudget,drainingRevision=nil,nil
 migration=dirtyChannel(drainingRoster,offset,drainingSchema,drainingHeartbeat,drainingRoot)drainingRoster,migration,drainingSchema,drainingHeartbeat,drainingRoot=nil,nil,nil,nil,nil
 drainingBacklog=replica()entry=nil
-end
-end
-end
-end
-end
-else  
-   if-7647255.5>entry then
-  if entry<7038045.5 then
-    if entry<7021221 then
-      
-        if entry<6993969.5 then
-          
-            drainingHeartbeat=stamp[channel[-455253]]entry=drainingHeartbeat and 4917927 or 4363373
-        drainingHeartbeat=nil
-        elseif-7208457>entry then
-        entry=nil
-        drainingBacklog=replica()
-      else 
-        drainingMigration,drainingBudget,packedRoot=13410712<-2577809,4203201~=6716154,credit[-913820]drainingRoot=stamp[migration]
-      packedProfile,drainingWitness,dirtyStamp,drainingRoster=credit[((-354852+-304308)+140563)+518852],9999,credit[10],credit[202]vault={[drainingRoster]=drainingMigration;[packedProfile]=drainingBudget;[dirtyStamp]=drainingWitness}drainingMigration,drainingRoster,drainingBudget,packedProfile,drainingWitness,dirtyStamp=nil,nil,nil,nil,nil,nil
-      alignedLease=dirtyChannel(drainingRoot,offset,packedRoot,vault)drainingRoot,packedRoot,vault=nil,nil,nil
-      vault=stamp[migration]drainingWitness=credit[29]drainingRoot,drainingRoster=credit[-154862],credit[309]drainingBudget=offset[drainingRoster]drainingRoster=nil
-      drainingRoster=credit[(5553178079%64716715)%(-733934+1758582)]packedProfile=drainingBudget[drainingRoster]drainingBudget,drainingRoster=nil,nil
-      drainingBudget,drainingMigration=0.5,0.5
-      drainingRoster=dirtyChannel(packedProfile,offset,drainingBudget,drainingMigration)packedProfile,drainingBudget,drainingMigration=nil,nil,nil
-      dirtyClaim=credit[(915938148%15523816+-1074231)-(-1041388)]packedProfile=offset[dirtyClaim]drainingMigration=credit[34]dirtyClaim=nil
-      dirtyClaim=credit[(1866098811-(-230707))%7347753]drainingBudget=packedProfile[dirtyClaim]packedProfile,dirtyClaim=nil,nil
-      packedBudget,packedProfile,dirtyRoot,alignedCredit=0,0.5,(18795373236.5%(268508+298184884.5))%3098541.5,0
-      dirtyClaim=dirtyChannel(drainingBudget,offset,packedProfile,packedBudget,dirtyRoot,alignedCredit)drainingBudget,packedProfile,packedBudget,dirtyRoot,alignedCredit=nil,nil,nil,nil,nil
-      alignedCredit,packedProfile=credit[((-608368+159101280%764796)+1455495)-870734],credit[161]packedBudget=offset[packedProfile]packedProfile=nil
-      packedProfile=credit[(-411003+1416192)+(-421809+(-1504561-(-921437)))]dirtyRoot=packedBudget[packedProfile]packedBudget,packedProfile=nil,nil
-      packedBudget,drainingBudget,drainingGuard,alignedPartition=-1561366,340,188,0
-      packedProfile=dirtyChannel(dirtyRoot,offset,packedBudget,drainingBudget,alignedPartition,drainingGuard)dirtyRoot,packedBudget,drainingBudget,alignedPartition,drainingGuard=nil,nil,nil,nil,nil
-      alignedPartition=stamp[channel[2]]packedBudget,drainingGuard,dirtyStack,dirtyRoot=-860707,credit[96],19,19
-      drainingBudget=dirtyChannel(alignedPartition,offset,packedBudget,dirtyRoot,dirtyStack)alignedPartition,packedBudget,dirtyRoot,dirtyStack=nil,nil,nil,nil
-      dirtyRoot,dirtyStack=0,credit[(-233752+(-991341-(-709287)))+516068]dirtyStamp={[drainingWitness]=drainingRoster;[drainingMigration]=dirtyClaim;[alignedCredit]=packedProfile;[drainingGuard]=drainingBudget;[dirtyStack]=dirtyRoot}drainingRoster,drainingWitness,dirtyClaim,drainingMigration,packedProfile,alignedCredit,drainingBudget,drainingGuard,dirtyRoot,dirtyStack=nil,nil,nil,nil,nil,nil,nil,nil,nil,nil
-      packedRoot=dirtyChannel(vault,offset,drainingRoot,dirtyStamp,alignedLease)vault,drainingRoot,dirtyStamp=nil,nil,nil
-      dirtyStamp=session()stamp[dirtyStamp]=packedRoot
-      packedRoot=nil
-      packedRoot=stamp[drainingRevision]dirtyStack=16
-      vault=stamp[dirtyStamp]drainingRoot=dirtyChannel(packedRoot,offset,vault,dirtyStack)packedRoot,drainingRoot,vault,dirtyStack=nil,nil,nil,nil
-      dirtyStack=dirtyRoster(10647788,{migration,dirtyStamp},offset)packedRoot=stamp[drainingHeartbeat]dirtyRoot=credit[231]drainingRoot=packedRoot[dirtyRoot]packedRoot,dirtyRoot=nil,nil
-      packedProfile,dirtyRoot=-669628,(858142+3018134518)%13183374
-      drainingGuard=stamp[channel[2]]packedRoot,drainingMigration,alignedCredit=16,(-250140+1420755475)%6203079,244
-      drainingBudget=replica(dirtyChannel(drainingGuard,offset,alignedCredit,packedProfile,drainingMigration))drainingGuard,alignedCredit,packedProfile,drainingMigration=nil,nil,nil,nil
-      vault=dirtyChannel(dirtyStack,offset,drainingRoot,dirtyRoot,packedRoot,dirtyWindow(drainingBudget))vault,drainingRoot,dirtyRoot,packedRoot,drainingBudget=nil,nil,nil,nil,nil
-      drainingRoot,vault,drainingGuard=credit[224],(735033-492375)-242508,credit[(528220506-443554)%5614645]drainingBudget=stamp[packedCredit]drainingMigration=12
-      alignedCredit=stamp[channel[(179307933-1000482)%(236796+5166460)]]packedRoot=credit[248]packedProfile=alignedCredit[drainingGuard]alignedCredit,drainingGuard=nil,nil
-      dirtyRoot=dirtyChannel(dirtyStack,offset,drainingRoot,vault,drainingMigration,packedProfile)drainingRoot,vault,drainingMigration,packedProfile=nil,nil,nil,nil
-      drainingBudget[packedRoot]=dirtyRoot
-      drainingBudget,packedRoot,dirtyRoot=nil,nil,nil
-      packedRoot=stamp[packedCredit]drainingBudget=credit[248]dirtyRoot=packedRoot[drainingBudget]packedRoot,drainingBudget=nil,nil
-      drainingBudget,drainingMigration=credit[105],credit[161]packedProfile=offset[drainingMigration]drainingMigration=nil
-      drainingMigration=credit[-552072]packedRoot=packedProfile[drainingMigration]packedProfile,drainingMigration=nil,nil
-      packedProfile,vault,drainingGuard,drainingRoot=1,-32,-1872074,0
-      drainingMigration=dirtyChannel(packedRoot,offset,packedProfile,vault,drainingRoot,drainingGuard)packedRoot,packedProfile,vault,drainingRoot,drainingGuard=nil,nil,nil,nil,nil
-      dirtyRoot[drainingBudget]=drainingMigration
-      dirtyRoot,drainingBudget,drainingMigration=nil,nil,nil
-      drainingRoot,drainingBudget,packedRoot=credit[-766357],credit[213],credit[224]drainingMigration=stamp[packedCredit]alignedCredit,drainingRoster=credit[(910816+(-835877+-878280))-(-803347)],credit[260]dirtyRoot=stamp[migration]drainingWitness=stamp[channel[-834926]]packedProfile=credit[336]dirtyClaim=drainingWitness[drainingRoster]drainingWitness,drainingRoster=nil,nil
-      drainingPartition,drainingRoster,packedBudget=credit[-38687],credit[-750308],credit[34]lease=offset[drainingPartition]drainingWitness=1952908>=12175497
-      drainingPartition=nil
-      drainingPartition=credit[256]alignedPartition=lease[drainingPartition]lease,drainingPartition=nil,nil
-      lease,dirtyMigration,shard,dirtyShard=-1837300,50,16,(-357123+2251030704)%9496513
-      drainingPartition=dirtyChannel(alignedPartition,offset,lease,shard,dirtyShard,dirtyMigration)alignedPartition,lease,shard,dirtyShard,dirtyMigration=nil,nil,nil,nil,nil
-      lease,dirtyMigration=credit[-1253375],credit[105]shard=offset[lease]lease=nil
-      lease=credit[((503919-(-222378))+-866338)-(-900064-((-1036210+-524549)-(-800992)))]dirtyShard=shard[lease]shard,lease=nil,nil
-      shard,drainingPayload,revision,alignedPartition=-379719,(-43530+-152414)+(891698+-695716),-1945174,-32
-      lease=dirtyChannel(dirtyShard,offset,shard,alignedPartition,revision,drainingPayload)dirtyShard,shard,alignedPartition,revision,drainingPayload=nil,nil,nil,nil,nil
-      revision=stamp[channel[2]]drainingPayload,shard,alignedOffset,dirtyShard=credit[96],9,-127574,9
-      alignedPartition=dirtyChannel(revision,offset,shard,dirtyShard,alignedOffset)revision,shard,dirtyShard,alignedOffset=nil,nil,nil,nil
-      dirtyShard=stamp[channel[-807434]]revision,alignedOffset,drainingCredit,drainingOffset=244,credit[147],-192502,(-447224+103630)-(-343838)shard=dirtyChannel(dirtyShard,offset,revision,drainingOffset,drainingCredit)dirtyShard,revision,drainingOffset,drainingCredit=nil,nil,nil,nil
-      drainingReplica=credit[-1240170]alignedBacklog=offset[drainingReplica]revision,drainingCredit,drainingOffset=credit[-435651],credit[67],(570697+(341273+(-331940+(-748548-(-776405)))))-607874
-      drainingReplica=nil
-      drainingReplica=credit[((1433723-633166)+((-618675-324264)+((451323-897420)+218540446)))%5890584]packedChannel=alignedBacklog[drainingReplica]alignedBacklog,drainingReplica=nil,nil
-      drainingReplica=delta[frame(window(-7074),3133702026068)]dirtyShard=packedChannel[drainingReplica]packedChannel,drainingReplica=nil,nil
-      alignedBacklog,packedChannel,drainingReplica,packedDelta=credit[-936403],0,credit[-1307182],9821934~=15155337
-      vault={[packedProfile]=packedRoot,[alignedCredit]=dirtyClaim;[drainingRoster]=drainingWitness,[packedBudget]=drainingPartition,[dirtyMigration]=lease,[drainingPayload]=alignedPartition,[alignedOffset]=shard;[drainingCredit]=drainingOffset;[revision]=dirtyShard;[drainingReplica]=packedChannel;[alignedBacklog]=packedDelta}packedRoot,packedProfile,dirtyClaim,alignedCredit,drainingWitness,drainingRoster,drainingPartition,packedBudget,lease,dirtyMigration,alignedPartition,drainingPayload,shard,alignedOffset,drainingOffset,drainingCredit,dirtyShard,revision,packedChannel,drainingReplica,packedDelta,alignedBacklog=nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil
-      alignedBacklog=stamp[dirtyStamp]drainingGuard=dirtyChannel(dirtyRoot,offset,drainingRoot,vault,alignedBacklog)dirtyRoot,drainingRoot,vault,alignedBacklog=nil,nil,nil,nil
-      drainingMigration[drainingBudget]=drainingGuard
-      drainingMigration,drainingBudget,drainingGuard=nil,nil,nil
-      vault=credit[213]drainingGuard=stamp[drainingRevision]alignedBacklog=stamp[packedCredit]drainingMigration=alignedBacklog[vault]alignedBacklog,vault=nil,nil
-      vault=10
-      drainingBudget=dirtyChannel(drainingGuard,offset,drainingMigration,vault)drainingGuard,drainingBudget,drainingMigration,vault=nil,nil,nil,nil
-      alignedBacklog=credit[296]vault=payload(5900760,{migration;dirtyStamp;drainingRevision},offset)drainingGuard=stamp[channel[4]]drainingBudget=drainingGuard[alignedBacklog]drainingGuard,alignedBacklog=nil,nil
-      drainingRoot=credit[-1750473]drainingGuard=offset[drainingRoot]drainingRoot=nil
-      drainingRoot=credit[256]alignedBacklog=drainingGuard[drainingRoot]drainingGuard,drainingRoot=nil,nil
-      packedDelta,drainingReplica,drainingGuard,dirtyRoot=0,100,(592615+-897081)-(-304466),-459404
-      drainingRoot=dirtyChannel(alignedBacklog,offset,drainingGuard,dirtyRoot,packedDelta,drainingReplica)alignedBacklog,drainingGuard,dirtyRoot,packedDelta,drainingReplica=nil,nil,nil,nil,nil
-      dirtyRoot=credit[-2094779]packedDelta=offset[dirtyRoot]dirtyRoot=nil
-      dirtyRoot=credit[256]drainingReplica=packedDelta[dirtyRoot]packedDelta,dirtyRoot=nil,nil
-      packedChannel,packedDelta,alignedBacklog,drainingGuard=36,(-383368.5-515916)-(-825552+-73733),-1741468,-21
-      dirtyRoot=dirtyChannel(drainingReplica,offset,packedDelta,drainingGuard,alignedBacklog,packedChannel)drainingReplica,packedDelta,drainingGuard,alignedBacklog,packedChannel=nil,nil,nil,nil,nil
-      packedChannel=stamp[channel[-894106]]drainingReplica,drainingGuard,packedDelta=-306614,36,36
-      alignedBacklog=dirtyChannel(packedChannel,offset,drainingGuard,packedDelta,drainingReplica)packedChannel,drainingGuard,packedDelta,drainingReplica=nil,nil,nil,nil
-      revision,drainingGuard,packedChannel=-1087546,-1972704,244
-      drainingReplica=stamp[channel[2]]packedDelta=dirtyChannel(drainingReplica,offset,drainingGuard,packedChannel,revision)drainingReplica,drainingGuard,packedChannel,revision=nil,nil,nil,nil
-      revision=heartbeat(15395660,{packedCredit,drainingHeartbeat},offset)drainingMigration=dirtyChannel(vault,offset,drainingBudget,drainingRoot,dirtyRoot,alignedBacklog,packedDelta,revision)drainingMigration,drainingBudget,drainingRoot,dirtyRoot,alignedBacklog,packedDelta,revision=nil,nil,nil,nil,nil,nil,nil
-      alignedBacklog=stamp[channel[4]]dirtyRoot=credit[146]packedDelta=alignedBacklog[dirtyRoot]alignedBacklog,dirtyRoot=nil,nil
-      drainingRoot=credit[-1579891]alignedBacklog=offset[drainingRoot]drainingRoot=nil
-      drainingRoot=credit[256]dirtyRoot=alignedBacklog[drainingRoot]alignedBacklog,drainingRoot=nil,nil
-      drainingMigration,alignedBacklog,packedChannel,drainingBudget=0,0.5,100,5
-      drainingRoot=dirtyChannel(dirtyRoot,offset,alignedBacklog,drainingBudget,drainingMigration,packedChannel)dirtyRoot,alignedBacklog,drainingBudget,drainingMigration,packedChannel=nil,nil,nil,nil,nil
-      drainingBudget=credit[(1034040+(-623973+(-952166+1602228620%((-865428+1268890855)%24676286))))-(-166928)]drainingMigration=offset[drainingBudget]drainingBudget=nil
-      drainingBudget=credit[256]packedChannel=drainingMigration[drainingBudget]drainingMigration,drainingBudget=nil,nil
-      drainingMigration,alignedBacklog,dirtyRoot,drainingGuard=((-201241+-622251)-(-984244))+-160751.5,-82787,-2079796,(690133+(-510828+-1042085))-(-862816)drainingBudget=dirtyChannel(packedChannel,offset,drainingMigration,alignedBacklog,dirtyRoot,drainingGuard)packedChannel,drainingMigration,alignedBacklog,dirtyRoot,drainingGuard=nil,nil,nil,nil,nil
-      drainingMigration=-1118183
-      drainingGuard=stamp[channel[2]]alignedBacklog,packedChannel=14,21
-      dirtyRoot=dirtyChannel(drainingGuard,offset,alignedBacklog,drainingMigration,packedChannel)drainingGuard,alignedBacklog,drainingMigration,packedChannel=nil,nil,nil,nil
-      packedChannel=stack(12372633,{packedCredit},offset)revision=dirtyChannel(vault,offset,packedDelta,drainingRoot,drainingBudget,dirtyProfile,dirtyRoot,packedChannel)revision,packedDelta,drainingRoot,drainingBudget,dirtyRoot,packedChannel=nil,nil,nil,nil,nil,nil
-      packedDelta=credit[161]drainingRoot=offset[packedDelta]dirtyRoot=credit[131]packedDelta=nil
-      packedDelta=credit[-168254]drainingBudget=drainingRoot[packedDelta]drainingRoot,packedDelta=nil,nil
-      drainingMigration,revision,alignedBacklog,drainingRoot=0,-84042,-1928574,1
-      packedDelta=dirtyChannel(drainingBudget,offset,drainingRoot,revision,drainingMigration,alignedBacklog)drainingBudget,drainingRoot,revision,drainingMigration,alignedBacklog=nil,nil,nil,nil,nil
-      revision=credit[161]drainingMigration=offset[revision]revision=nil
-      revision=credit[-1161956]alignedBacklog=drainingMigration[revision]drainingMigration,revision=nil,nil
-      drainingMigration,drainingGuard,drainingBudget,drainingRoot=0,-1786182,0,-1936414
-      revision=dirtyChannel(alignedBacklog,offset,drainingMigration,drainingRoot,drainingBudget,drainingGuard)alignedBacklog,drainingMigration,drainingRoot,drainingBudget,drainingGuard=nil,nil,nil,nil,nil
-      alignedBacklog,drainingRoot,drainingMigration=-1277490,36,36
-      drainingGuard=stamp[channel[2]]drainingBudget=dirtyChannel(drainingGuard,offset,drainingRoot,drainingMigration,alignedBacklog)drainingGuard,drainingRoot,drainingMigration,alignedBacklog=nil,nil,nil,nil
-      alignedBacklog=stamp[channel[2]]drainingGuard,drainingReplica,drainingRoot=-1330027,-1840465,167
-      drainingMigration=dirtyChannel(alignedBacklog,offset,drainingRoot,drainingGuard,drainingReplica)alignedBacklog,drainingRoot,drainingGuard,drainingReplica=nil,nil,nil,nil
-      drainingReplica=partition((227411+3999152019)%23187548,{packedCredit},offset)packedChannel=dirtyChannel(vault,offset,dirtyRoot,packedDelta,revision,drainingBudget,drainingMigration,drainingReplica)packedChannel,dirtyRoot,packedDelta,revision,drainingBudget,drainingMigration,drainingReplica=nil,nil,nil,nil,nil,nil,nil
-      drainingBudget=stamp[packedCredit]revision=credit[213]drainingMigration=drainingBudget[revision]drainingBudget,revision=nil,nil
-      revision=credit[-1949990]drainingReplica=drainingMigration[revision]drainingMigration,revision=nil,nil
-      revision=credit[203]revision=drainingReplica[revision]drainingMigration=dirtyEntry((776280+1699522837)%10957746,{packedCredit},offset)revision=dirtyChannel(revision,offset,drainingReplica,drainingMigration)revision,drainingReplica,drainingMigration=nil,nil,nil
-      drainingReplica,revision=credit[(853152+88198803626%534602657)%(1740766540%9751507)],alignedLease
-      drainingMigration=stamp[packedCredit]drainingMigration[drainingReplica]=revision
-      drainingMigration,drainingReplica,revision=nil,nil,nil
-      revision=stamp[packedCredit]drainingGuard=stamp[drainingHeartbeat]drainingRoot,drainingBudget=credit[220],entry
-      packedChannel=drainingGuard[drainingRoot]dirtyRoot=entry
-      drainingGuard,drainingRoot=nil,nil
-      packedDelta,entry=packedChannel,packedChannel and 13584497 or(-441219+2525695745)%12623532
-      packedChannel=nil
-    end
-else 
-  if 7031537>entry then
-    drainingSchema,dirtyProfile,drainingRoster,migration,dirtyStamp,packedCredit=schema[2],credit[221],credit[360],schema[3],credit[-1872289],delta[frame(window(-7352),20105997242296)]drainingHeartbeat=session()stamp[drainingHeartbeat]=schema[-426613]vault=credit[105]drainingRevision=stamp[channel[-537681]]packedProfile=offset[dirtyStamp]dirtyStamp=nil
-  dirtyStamp=credit[(-376725+(-376811+691659))-(-62133)]drainingWitness=packedProfile[dirtyStamp]packedProfile,dirtyStamp=nil,nil
-  dirtyClaim,packedProfile,packedRoot=0,-1151271,(-667875+966974463)%(3873251226%(20310195-918030))dirtyStamp=dirtyChannel(drainingWitness,offset,packedProfile,packedRoot,dirtyClaim,migration)drainingWitness,packedProfile,packedRoot,dirtyClaim=nil,nil,nil,nil
-  packedProfile=stamp[channel[-1505024]]drainingWitness=credit[(-720338+147402921)%7339399]packedRoot=packedProfile[drainingWitness]dirtyClaim=credit[96]packedProfile,drainingWitness=nil,nil
-  drainingWitness,alignedLease,packedProfile=credit[-212686],credit[143],((180017+(64786+(995667+-2115927)))+2431759214)%((351800+3975431841)%20637257)drainingBudget={[dirtyProfile]=packedCredit,[vault]=dirtyStamp,[dirtyClaim]=packedRoot,[drainingWitness]=packedProfile;[alignedLease]=drainingSchema}packedCredit,dirtyProfile,dirtyStamp,vault,packedRoot,dirtyClaim,packedProfile,drainingWitness,alignedLease=nil,nil,nil,nil,nil,nil,nil,nil,nil
-  drainingRoot=dirtyChannel(drainingRevision,offset,drainingRoster,drainingBudget)drainingRevision,drainingRoster,drainingBudget=nil,nil,nil
-  drainingWitness=credit[(79226031278%521230453)%3024608]drainingBudget=stamp[channel[(106284-(-769659))+-875940]]alignedLease=offset[drainingWitness]drainingWitness=nil
-  drainingWitness=credit[381]drainingRevision=alignedLease[drainingWitness]alignedLease,drainingWitness=nil,nil
-  packedProfile=.3
-  alignedLease=migration*packedProfile
-  packedProfile=nil
-  drainingWitness=replica(dirtyChannel(drainingRevision,offset,alignedLease))drainingRevision,alignedLease=nil,nil
-  drainingRoster=dirtyChannel(drainingBudget,offset,drainingRoot,dirtyWindow(drainingWitness))drainingBudget,drainingRoster,drainingWitness=nil,nil,nil
-  packedRoot=credit[207]drainingWitness=stamp[drainingHeartbeat]drainingRoster=credit[59]drainingBudget=stamp[channel[4]]drainingRevision=stamp[channel[-1906545]]dirtyClaim=stamp[channel[-1676334]]packedProfile=dirtyClaim[packedRoot]dirtyClaim,packedRoot=nil,nil
-  packedRoot=1
-  alignedLease=dirtyChannel(drainingBudget,offset,drainingRoot,drainingRevision,packedProfile,packedRoot)drainingBudget,drainingRevision,packedProfile,packedRoot=nil,nil,nil,nil
-  drainingWitness[drainingRoster]=alignedLease
-  drainingWitness,drainingRoster,alignedLease=nil,nil,nil
-  drainingRoster=credit[(-554381-(-266866))-(-287694)]alignedLease=stamp[drainingHeartbeat]drainingBudget=credit[3]drainingWitness=stamp[channel[6]]drainingRevision=stamp[drainingHeartbeat]packedProfile=drainingRevision[drainingBudget]drainingRevision,drainingBudget=nil,nil
-  drainingRevision,drainingBudget=-1255209,18
-  packedRoot=dirtyChannel(drainingWitness,offset,drainingRoot,packedProfile,drainingBudget,drainingRevision)drainingWitness,packedProfile,drainingBudget,drainingRevision=nil,nil,nil,nil
-  alignedLease[drainingRoster]=packedRoot
-  alignedLease,drainingRoster,packedRoot=nil,nil,nil
-  packedRoot=stamp[channel[(-578079-(-133302-(-263278)))-(-708061)]]drainingRevision,drainingWitness,drainingBudget,packedProfile=-307944,12160847~=(6190912-(-745485))-(-702037),.35,3
-  alignedLease=stamp[channel[-669771]]drainingRoster=dirtyChannel(packedRoot,offset,drainingRoot,alignedLease,drainingRevision,drainingBudget,packedProfile,drainingWitness)packedRoot,drainingRoster,alignedLease,drainingRevision,drainingBudget,packedProfile,drainingWitness=nil,nil,nil,nil,nil,nil,nil
-  drainingRevision,drainingRoster=-415578,16
-  drainingWitness=stamp[channel[(389895067%2129841-284878)+150722]]drainingBudget,alignedLease=-1035302,(151627+-106550)+-45077
-  packedProfile=dirtyChannel(drainingWitness,offset,drainingRoot,drainingBudget,drainingRevision,alignedLease,drainingRoster)drainingWitness,packedProfile,drainingBudget,drainingRevision,alignedLease,drainingRoster=nil,nil,nil,nil,nil,nil
-  drainingRoster=stamp[channel[9]]drainingRevision,drainingBudget,dirtyClaim=credit[131],10,credit[184]packedRoot=offset[dirtyClaim]dirtyClaim=nil
-  dirtyClaim=credit[26]drainingWitness=packedRoot[dirtyClaim]packedRoot,dirtyClaim=nil,nil
-  dirtyClaim=credit[271]packedProfile=drainingWitness[dirtyClaim]drainingWitness,dirtyClaim=nil,nil
-  vault=credit[(-950654+348821)-(-602017)]packedRoot=offset[vault]vault=nil
-  vault=credit[195]drainingWitness=packedRoot[vault]packedRoot,vault=nil,nil
-  vault=credit[62]dirtyClaim=drainingWitness[vault]drainingWitness,vault=nil,nil
-  alignedLease=dirtyChannel(drainingRoster,offset,drainingRoot,drainingRevision,drainingBudget,packedProfile,dirtyClaim)drainingRoster,alignedLease,drainingRevision,drainingBudget,packedProfile,dirtyClaim=nil,nil,nil,nil,nil,nil
-  drainingRoster,drainingBudget,alignedLease,dirtyStamp=credit[(-98014+1107297)-1009196],credit[(-222341-723631)+946199],credit[(52835812317%(65653523180%318756266-(-504426)))%(857706-(-958798))],credit[-1302413]dirtyClaim=stamp[channel[(915145+242892537)%3433911]]vault=credit[-1133991]packedRoot=offset[dirtyStamp]dirtyStamp=nil
-  dirtyStamp=credit[-1875708]drainingWitness=packedRoot[dirtyStamp]packedRoot,dirtyStamp=nil,nil
-  packedRoot,packedCredit,dirtyProfile,drainingMigration=1,-1721741,-467126,0
-  dirtyStamp=dirtyChannel(drainingWitness,offset,packedRoot,dirtyProfile,packedCredit,drainingMigration)drainingWitness,packedRoot,dirtyProfile,packedCredit,drainingMigration=nil,nil,nil,nil,nil
-  dirtyProfile,dirtyRoot,drainingMigration,packedBudget,drainingWitness,drainingGuard,packedCredit,packedRoot=credit[-1146164],credit[6],credit[75],credit[-181192],credit[336],credit[-775148],(657540+244288279)%13608101,14917301<4206231
-  alignedPartition=stamp[channel[(-1591723-(-665387))+926346]]alignedCredit=alignedPartition[drainingGuard]alignedPartition,drainingGuard=nil,nil
-  drainingGuard,lease=delta[frame(window(-7042),24999135119781)],credit[(-834343+655381133)%5792449]dirtyStack=stamp[channel[(1719185667-(-1040923))%16076884]]alignedPartition=dirtyStack[lease]dirtyStack,lease=nil,nil
-  lease=credit[147]drainingPartition=stamp[channel[(-743667+451812)-(-643436-(-351579))]]shard=credit[(803933-3095900884%12332301)+-310565]dirtyStack=drainingPartition[shard]drainingPartition,shard=nil,nil
-  shard,dirtyMigration=credit[-400133],50
-  dirtyShard=migration>=dirtyMigration
-  dirtyMigration=nil
-  entry=dirtyShard and(531923+336052308)%9709170 or 4830187
-  dirtyShard=nil
-else 
-    drainingSchema,drainingRevision=credit[-1507114],credit[-1671504]drainingRevision=migration[drainingRevision]
-drainingRevision=dirtyChannel(drainingRevision,offset,migration,drainingSchema)drainingSchema=nil
-entry=drainingRevision and 3100498 or 2213003
-drainingRevision=nil
-end
-end
-else  
-  if entry<7041880.5 then
-    vault=credit[135]packedCredit=migration==vault
-  vault=nil
-  drainingBudget=packedCredit
-  packedCredit=nil
-  entry=(-1083912-(-792518))+8458063
-elseif 7066132>entry then
-  entry=2075954
-else drainingHeartbeat,migration,drainingRevision,drainingRoster,drainingSchema=schema[1],schema[3],schema[-1007244],credit[130],schema[2]drainingRoot=drainingHeartbeat[drainingRoster]drainingRoster=nil
-drainingRoster=not drainingRoot
-entry=drainingRoster and 12057488 or-2728059
-drainingRoster=nil
-end
-end
-else   if 7111309.5>entry then
+elseif entry<7111309 then
   drainingHeartbeat=credit[-1825394]drainingRevision=offset[drainingHeartbeat]drainingHeartbeat=nil
-  vault=credit[231]packedCredit=stamp[channel[2]]dirtyProfile=packedCredit[vault]drainingRoster=credit[24]packedCredit,vault=nil,nil
-  packedProfile=credit[88]drainingWitness=offset[packedProfile]packedCredit=credit[-1164522]packedProfile=nil
-  packedProfile=dirtyChannel(drainingWitness,offset,migration)drainingWitness=nil
-  vault=packedCredit..packedProfile
-  packedProfile,packedCredit=nil,nil
-  drainingBudget=dirtyProfile..vault
-  vault,dirtyProfile=nil,nil
-  drainingRoot=drainingRoster..drainingBudget
-  drainingBudget,drainingRoster=nil,nil
-  drainingHeartbeat=dirtyChannel(drainingRevision,offset,drainingRoot)drainingRevision,drainingHeartbeat,drainingRoot=nil,nil,nil
-  entry=11145295
+vault=credit[231]packedCredit=stamp[channel[2]]dirtyProfile=packedCredit[vault]drainingRoster=credit[24]packedCredit,vault=nil,nil
+packedProfile=credit[88]drainingWitness=offset[packedProfile]packedCredit=credit[-1164522]packedProfile=nil
+packedProfile=dirtyChannel(drainingWitness,offset,migration)drainingWitness=nil
+vault=packedCredit..packedProfile
+packedProfile,packedCredit=nil,nil
+drainingBudget=dirtyProfile..vault
+vault,dirtyProfile=nil,nil
+drainingRoot=drainingRoster..drainingBudget
+drainingBudget,drainingRoster=nil,nil
+drainingHeartbeat=dirtyChannel(drainingRevision,offset,drainingRoot)drainingRevision,drainingHeartbeat,drainingRoot=nil,nil,nil
+entry=11145295
 elseif(417763+2251165276)%17955668.5>entry then
-
-  dirtyClaim={dirtyChannel(migration,offset,dirtyStamp)}drainingRoster,packedProfile,dirtyProfile=dirtyClaim[-1594779],dirtyClaim[2],dirtyClaim[(141764247091%627291051)%(1242840791%6228488)]
+  
+    dirtyClaim={dirtyChannel(migration,offset,dirtyStamp)}drainingRoster,packedProfile,dirtyProfile=dirtyClaim[-1594779],dirtyClaim[2],dirtyClaim[(141764247091%627291051)%(1242840791%6228488)]
 dirtyClaim,migration,dirtyStamp=nil,nil,nil
 entry=16536379
-else drainingBudget=nil
+elseif entry<8157657 then
+  drainingBudget=nil
 entry=13640541
-end
-end
-end
-end
-end
-else 
-  if 12553993.5>entry then
-     if(517777+((9328083-536029)-(-799833)))-791268>entry then
-   if 8385327>entry then
-  if entry<(-416084+9233026)-571286 then
-     
-   if entry<-8505473.5 then
-  entry=dirtyProfile and 5677801 or(-590643+689369)+2435007
-          dirtyProfile=nil
-        elseif entry<8172153 then
-entry=drainingBudget and-7596067 or-6074245
-        drainingBudget=nil
-      else drainingWitness,alignedOffset=credit[290],credit[-201509]drainingPayload=stamp[channel[5]]packedBudget,alignedCredit=credit[93],credit[377]dirtyStack=stamp[channel[(-93475-(-14478))-(-79005)]]dirtyClaim=drainingHeartbeat[drainingWitness]dirtyRoot=8
-      drainingWitness=nil
-      drainingMigration=dirtyChannel(dirtyStack,offset,dirtyClaim)dirtyStack,dirtyClaim=nil,nil
-      dirtyStack=stamp[dirtyMigration]dirtyClaim=credit[143]dirtyShard={[alignedCredit]=dirtyRoot,[alignedOffset]=drainingMigration,[dirtyClaim]=dirtyStack}dirtyRoot,alignedCredit,drainingMigration,alignedOffset,dirtyStack,dirtyClaim=nil,nil,nil,nil,nil,nil
-      drainingGuard=dirtyChannel(drainingPayload,offset,packedBudget,dirtyShard)drainingPayload,drainingGuard,packedBudget,dirtyShard=nil,nil,nil,nil
-      entry=8956497
-    end
-else if entry>-8337804 then
-  if entry<8356650 then
-     entry=drainingRevision and 3865775 or-4232151
-    drainingRevision=nil
-  else 
-   
-    drainingWitness=stamp[channel[3]]packedProfile=credit[322]
-  drainingBudget=drainingWitness[packedProfile]drainingWitness,packedProfile=nil,nil
-  drainingRoster,entry=drainingBudget,817662
-end
-else 
-  if 8293226>entry then
-    if(559490-238010)+(941780+6987615)>entry then
-      drainingRoot=credit[141]migration=stamp[channel[1]]drainingRevision=drainingHeartbeat[drainingRoot]drainingRoot=nil
-    drainingSchema=migration[drainingRevision]migration,drainingRevision=nil,nil
-    entry=drainingSchema and-14590689 or 13204285
-    drainingSchema=nil
-  elseif 8272417.5>entry then
-    drainingGuard=credit[-1577183]alignedPartition=offset[drainingGuard]drainingGuard=nil
-  dirtyClaim=alignedPartition
-  alignedPartition=nil
-  entry=16426154
-else 
-    dirtyProfile=credit[(-1063905-(-708343))-(-355592)]packedProfile=offset[dirtyProfile]dirtyProfile=nil
-dirtyProfile=credit[(1018226+-1632720)-(-614732)]
-packedCredit=packedProfile[dirtyProfile]packedProfile,dirtyProfile=nil,nil
-dirtyProfile=dirtyChannel(packedCredit,offset,drainingWitness)packedCredit,dirtyProfile=nil,nil
-entry=-1653238
-end
-else  drainingSchema=stamp[channel[-1040339]]migration=credit[(310725-501671)+191110]drainingHeartbeat=drainingSchema[migration]drainingSchema,migration=nil,nil
-entry=drainingHeartbeat and 9587151 or 1280852
+elseif entry<8245660 then
+  drainingWitness,alignedOffset=credit[290],credit[-201509]drainingPayload=stamp[channel[5]]packedBudget,alignedCredit=credit[93],credit[377]dirtyStack=stamp[channel[(-93475-(-14478))-(-79005)]]dirtyClaim=drainingHeartbeat[drainingWitness]dirtyRoot=8
+drainingWitness=nil
+drainingMigration=dirtyChannel(dirtyStack,offset,dirtyClaim)dirtyStack,dirtyClaim=nil,nil
+dirtyStack=stamp[dirtyMigration]dirtyClaim=credit[143]dirtyShard={[alignedCredit]=dirtyRoot,[alignedOffset]=drainingMigration,[dirtyClaim]=dirtyStack}dirtyRoot,alignedCredit,drainingMigration,alignedOffset,dirtyStack,dirtyClaim=nil,nil,nil,nil,nil,nil
+drainingGuard=dirtyChannel(drainingPayload,offset,packedBudget,dirtyShard)drainingPayload,drainingGuard,packedBudget,dirtyShard=nil,nil,nil,nil
+entry=8956497
+elseif entry<8356650 then
+  entry=drainingRevision and 3865775 or-4232151
+drainingRevision=nil
+elseif entry<8385327 then
+  drainingWitness=stamp[channel[3]]packedProfile=credit[322]
+drainingBudget=drainingWitness[packedProfile]drainingWitness,packedProfile=nil,nil
+drainingRoster,entry=drainingBudget,817662
+elseif entry<8391730 then
+  drainingWitness,packedBudget=credit[323],-768934
+drainingWitness=drainingHeartbeat[drainingWitness]drainingRoster=-1168223
+drainingWitness=dirtyChannel(drainingWitness,offset,drainingHeartbeat,alignedLease,packedBudget,drainingRoster)packedBudget,drainingRoster=nil,nil
+packedBudget,drainingRoster,vault,dirtyProfile=credit[249],credit[-450504],credit[389],36
+drainingRoster=drainingHeartbeat[drainingRoster]alignedPartition=delta[frame(window(-6984),32283456756284)]drainingRoster=dirtyChannel(drainingRoster,offset,drainingHeartbeat,drainingWitness,packedBudget,alignedPartition,dirtyProfile,vault)packedBudget,alignedPartition,dirtyProfile,vault=nil,nil,nil,nil
+vault,dirtyProfile,packedProfile=drainingRoster,credit[29],credit[(267108+(-795357-(-208199+639123)))-(-959482)]packedBudget=offset[packedProfile]packedProfile=nil
+packedProfile=credit[-510762]alignedPartition=packedBudget[packedProfile]packedBudget,packedProfile=nil,nil
+drainingBudget,packedBudget=0,0.5
+packedProfile=dirtyChannel(alignedPartition,offset,packedBudget,drainingBudget)alignedPartition,packedBudget,drainingBudget=nil,nil,nil
+vault[dirtyProfile]=packedProfile
+vault,dirtyProfile,packedProfile=nil,nil,nil
+packedBudget,packedProfile,dirtyProfile=credit[-908477],drainingRoster,credit[34]drainingBudget=offset[packedBudget]packedBudget=nil
+packedBudget=credit[(-281415+1556998732)%(4166374341%22113702)]vault=drainingBudget[packedBudget]drainingBudget,packedBudget=nil,nil
+drainingBudget,alignedPartition=-1485941.5,0
+packedBudget=dirtyChannel(vault,offset,drainingBudget,alignedPartition)vault,drainingBudget,alignedPartition=nil,nil,nil
+packedProfile[dirtyProfile]=packedBudget
+packedProfile,dirtyProfile,packedBudget=nil,nil,nil
+packedBudget,drainingBudget,dirtyProfile=drainingRoster,credit[(((-963492+2181253)-(-53542+-187722))-(1529527-821552))+-750889],credit[-1107193]alignedPartition=offset[drainingBudget]drainingBudget=nil
+drainingBudget=credit[294]packedProfile=alignedPartition[drainingBudget]alignedPartition,drainingBudget=nil,nil
+vault,alignedPartition=-1848404,180
+drainingBudget=dirtyChannel(packedProfile,offset,alignedPartition,vault)packedProfile,alignedPartition,vault=nil,nil,nil
+packedBudget[dirtyProfile]=drainingBudget
+packedBudget,dirtyProfile,drainingBudget=nil,nil,nil
+drainingBudget,dirtyProfile,packedBudget=drainingHeartbeat,credit[351],drainingRoster
+drainingBudget[dirtyProfile]=packedBudget
+drainingBudget,dirtyProfile,packedBudget=nil,nil,nil
+drainingWitness=nil
+drainingRoster=nil
+entry=-11113934
+elseif 8404825.5>entry then
+    drainingSchema,drainingRevision=credit[(157289762105%1333056568)%14216596],delta[frame(window(-6774),34122652903325)]drainingHeartbeat=stamp[channel[1]]migration=stamp[channel[2]]drainingRoot=(156156021%10397178+5843215088)%(1066555775%(-749530+39347258))>12159689
+drainingRevision=migration[drainingRevision]drainingRevision=dirtyChannel(drainingRevision,offset,migration,drainingRoot)migration,drainingRoot=nil,nil
+drainingHeartbeat[drainingSchema]=drainingRevision
+drainingHeartbeat,drainingSchema,drainingRevision=nil,nil,nil
+entry=nil
+drainingBacklog=replica()
+elseif entry<8417710 then
+  dirtyStamp,dirtyClaim,alignedLease=nil,nil,nil
+entry=5973548
+elseif entry<8422535 then
+  migration,drainingRoot=credit[-1393324],credit[(-387717-(-939938))+(485869+-1038081)]drainingRoot=drainingHeartbeat[drainingRoot]drainingRoot=dirtyChannel(drainingRoot,offset,drainingHeartbeat,drainingRevision,migration)drainingRoot,drainingRevision,migration=nil,nil,nil
 drainingHeartbeat=nil
-end
-end
-end
-else if 8539691.5>entry then
-  
-     if entry<(-138647-351347)+8907708.5 then
-  if(-605711+9581517.5)-584072>entry then
-    drainingWitness,packedBudget=credit[323],-768934
-      drainingWitness=drainingHeartbeat[drainingWitness]drainingRoster=-1168223
-      drainingWitness=dirtyChannel(drainingWitness,offset,drainingHeartbeat,alignedLease,packedBudget,drainingRoster)packedBudget,drainingRoster=nil,nil
-      packedBudget,drainingRoster,vault,dirtyProfile=credit[249],credit[-450504],credit[389],36
-      drainingRoster=drainingHeartbeat[drainingRoster]alignedPartition=delta[frame(window(-6984),32283456756284)]drainingRoster=dirtyChannel(drainingRoster,offset,drainingHeartbeat,drainingWitness,packedBudget,alignedPartition,dirtyProfile,vault)packedBudget,alignedPartition,dirtyProfile,vault=nil,nil,nil,nil
-      vault,dirtyProfile,packedProfile=drainingRoster,credit[29],credit[(267108+(-795357-(-208199+639123)))-(-959482)]packedBudget=offset[packedProfile]packedProfile=nil
-      packedProfile=credit[-510762]alignedPartition=packedBudget[packedProfile]packedBudget,packedProfile=nil,nil
-      drainingBudget,packedBudget=0,0.5
-      packedProfile=dirtyChannel(alignedPartition,offset,packedBudget,drainingBudget)alignedPartition,packedBudget,drainingBudget=nil,nil,nil
-      vault[dirtyProfile]=packedProfile
-      vault,dirtyProfile,packedProfile=nil,nil,nil
-      packedBudget,packedProfile,dirtyProfile=credit[-908477],drainingRoster,credit[34]drainingBudget=offset[packedBudget]packedBudget=nil
-      packedBudget=credit[(-281415+1556998732)%(4166374341%22113702)]vault=drainingBudget[packedBudget]drainingBudget,packedBudget=nil,nil
-      drainingBudget,alignedPartition=-1485941.5,0
-      packedBudget=dirtyChannel(vault,offset,drainingBudget,alignedPartition)vault,drainingBudget,alignedPartition=nil,nil,nil
-      packedProfile[dirtyProfile]=packedBudget
-      packedProfile,dirtyProfile,packedBudget=nil,nil,nil
-      packedBudget,drainingBudget,dirtyProfile=drainingRoster,credit[(((-963492+2181253)-(-53542+-187722))-(1529527-821552))+-750889],credit[-1107193]alignedPartition=offset[drainingBudget]drainingBudget=nil
-      drainingBudget=credit[294]packedProfile=alignedPartition[drainingBudget]alignedPartition,drainingBudget=nil,nil
-      vault,alignedPartition=-1848404,180
-      drainingBudget=dirtyChannel(packedProfile,offset,alignedPartition,vault)packedProfile,alignedPartition,vault=nil,nil,nil
-      packedBudget[dirtyProfile]=drainingBudget
-      packedBudget,dirtyProfile,drainingBudget=nil,nil,nil
-      drainingBudget,dirtyProfile,packedBudget=drainingHeartbeat,credit[351],drainingRoster
-      drainingBudget[dirtyProfile]=packedBudget
-      drainingBudget,dirtyProfile,packedBudget=nil,nil,nil
-      drainingWitness=nil
-      drainingRoster=nil
-      entry=-11113934
-    elseif 8404825.5>entry then
-  drainingSchema,drainingRevision=credit[(157289762105%1333056568)%14216596],delta[frame(window(-6774),34122652903325)]drainingHeartbeat=stamp[channel[1]]migration=stamp[channel[2]]drainingRoot=(156156021%10397178+5843215088)%(1066555775%(-749530+39347258))>12159689
-    drainingRevision=migration[drainingRevision]drainingRevision=dirtyChannel(drainingRevision,offset,migration,drainingRoot)migration,drainingRoot=nil,nil
-    drainingHeartbeat[drainingSchema]=drainingRevision
-    drainingHeartbeat,drainingSchema,drainingRevision=nil,nil,nil
-    entry=nil
-    drainingBacklog=replica()
-  else dirtyStamp,dirtyClaim,alignedLease=nil,nil,nil
-  entry=5973548
-end
-else 
-  if 8422535.5>entry then
-    migration,drainingRoot=credit[-1393324],credit[(-387717-(-939938))+(485869+-1038081)]drainingRoot=drainingHeartbeat[drainingRoot]drainingRoot=dirtyChannel(drainingRoot,offset,drainingHeartbeat,drainingRevision,migration)drainingRoot,drainingRevision,migration=nil,nil,nil
-  drainingHeartbeat=nil
-  drainingSchema=nil
-  entry=nil
-  drainingBacklog=replica()
-else migration=stamp[drainingHeartbeat]drainingSchema=credit[-199014]drainingBudget=migration[drainingSchema]migration,drainingSchema=nil,nil
+drainingSchema=nil
+entry=nil
+drainingBacklog=replica()
+elseif entry<8539691 then
+  migration=stamp[drainingHeartbeat]drainingSchema=credit[-199014]drainingBudget=migration[drainingSchema]migration,drainingSchema=nil,nil
 entry=drainingBudget and 16245518 or 5712508
 drainingBudget=nil
-end
-end
-else if 8620317>entry then
-  if entry<8595404.5 then
-    if entry<8569571.5 then
-      packedCredit=0
-      drainingRevision=drainingRoot==packedCredit
-      packedCredit=nil
-      entry=drainingRevision and 12591803 or 7545354
-      drainingRevision=nil
-    elseif 8586409>entry then
-    migration=credit[(600382+-1181216)-(-580879)]drainingRevision=offset[migration]migration=nil
-    migration=dirtyChannel(drainingRevision,offset,drainingHeartbeat)drainingRevision=nil
-    drainingRevision=credit[111]drainingSchema=migration==drainingRevision
-    drainingRevision,migration=nil,nil
-    entry=drainingSchema and 15305388 or-13982340
-    drainingSchema=nil
-  else drainingRoster=credit[-1418983]drainingBudget=drainingRevision[drainingRoster]drainingRoster=nil
-  migration,entry=drainingBudget,16358477
-end
-else 
-  if entry<8603513.5 then
-    drainingBacklog=replica(drainingSchema)drainingSchema=nil
-  entry=nil
-else dirtyProfile,packedProfile,drainingRoster=nil,nil,nil
+elseif entry<8569571 then
+  packedCredit=0
+drainingRevision=drainingRoot==packedCredit
+packedCredit=nil
+entry=drainingRevision and 12591803 or 7545354
+drainingRevision=nil
+elseif 8586409>entry then
+      migration=credit[(600382+-1181216)-(-580879)]drainingRevision=offset[migration]migration=nil
+migration=dirtyChannel(drainingRevision,offset,drainingHeartbeat)drainingRevision=nil
+drainingRevision=credit[111]drainingSchema=migration==drainingRevision
+drainingRevision,migration=nil,nil
+entry=drainingSchema and 15305388 or-13982340
+drainingSchema=nil
+elseif entry<8595404 then
+  drainingRoster=credit[-1418983]drainingBudget=drainingRevision[drainingRoster]drainingRoster=nil
+migration,entry=drainingBudget,16358477
+elseif entry<8603513 then
+  drainingBacklog=replica(drainingSchema)drainingSchema=nil
+entry=nil
+elseif entry<8620317 then
+  dirtyProfile,packedProfile,drainingRoster=nil,nil,nil
 drainingRoster=dirtyBudget(5900674,{packedRoot},offset)dirtyProfile=credit[((-344542-(-818594))-(-399203+-33247))-906380]packedProfile=offset[dirtyProfile]dirtyProfile=nil
 alignedLease=stamp[drainingHeartbeat]dirtyClaim=credit[-1431885]packedCredit=alignedLease[dirtyClaim]alignedLease,dirtyClaim=nil,nil
 dirtyClaim={dirtyChannel(packedProfile,offset,packedCredit)}dirtyStamp,migration,dirtyProfile=dirtyClaim[-1798003],dirtyClaim[-1076174],dirtyClaim[1]dirtyClaim,packedProfile,packedCredit=nil,nil,nil
 entry=-13862681
-end
-end
-else if 8707385.5>entry then
-  if 8644055>entry then
-    dirtyClaim,dirtyProfile=.62,.92
-    drainingRoot=stamp[channel[9]]alignedPartition=dirtyChannel(drainingRoot,offset,drainingRevision,dirtyClaim,dirtyProfile)drainingRoot,alignedPartition,dirtyClaim,dirtyProfile=nil,nil,nil,nil
-    dirtyProfile=stamp[channel[(2629273783%30674913)%7302056]]alignedPartition=stamp[channel[6]]drainingPartition=credit[-1118307]shard=offset[drainingPartition]drainingPartition=nil
-    drainingPartition=credit[381]drainingRoot=shard[drainingPartition]shard,drainingPartition=nil,nil
-    dirtyShard=.3
-    shard=migration*dirtyShard
-    dirtyShard=nil
-    drainingPartition=dirtyChannel(drainingRoot,offset,shard)drainingRoot,shard=nil,nil
-    shard,drainingWitness=.55,credit[299]dirtyShard=offset[drainingWitness]drainingWitness=nil
-    drainingWitness=credit[381]drainingRoot=dirtyShard[drainingWitness]dirtyShard,drainingWitness=nil,nil
-    dirtyRoot=.1
-    dirtyShard=migration*dirtyRoot
-    dirtyRoot=nil
-    drainingWitness=replica(dirtyChannel(drainingRoot,offset,dirtyShard))drainingRoot,dirtyShard=nil,nil
-    dirtyClaim=dirtyChannel(dirtyProfile,offset,drainingRevision,alignedPartition,drainingPartition,shard,dirtyWindow(drainingWitness))dirtyProfile,dirtyClaim,alignedPartition,drainingPartition,shard,drainingWitness=nil,nil,nil,nil,nil,nil
-    drainingBacklog=replica(drainingRevision)entry=nil
-  elseif entry<8677486.5 then
-  drainingHeartbeat=nil
-  drainingSchema=nil
-  entry=nil
-  drainingBacklog=replica()
-else dirtyStamp,alignedCredit,dirtyClaim=credit[274],drainingMigration,entry
+elseif entry<8644055 then
+  dirtyClaim,dirtyProfile=.62,.92
+drainingRoot=stamp[channel[9]]alignedPartition=dirtyChannel(drainingRoot,offset,drainingRevision,dirtyClaim,dirtyProfile)drainingRoot,alignedPartition,dirtyClaim,dirtyProfile=nil,nil,nil,nil
+dirtyProfile=stamp[channel[(2629273783%30674913)%7302056]]alignedPartition=stamp[channel[6]]drainingPartition=credit[-1118307]shard=offset[drainingPartition]drainingPartition=nil
+drainingPartition=credit[381]drainingRoot=shard[drainingPartition]shard,drainingPartition=nil,nil
+dirtyShard=.3
+shard=migration*dirtyShard
+dirtyShard=nil
+drainingPartition=dirtyChannel(drainingRoot,offset,shard)drainingRoot,shard=nil,nil
+shard,drainingWitness=.55,credit[299]dirtyShard=offset[drainingWitness]drainingWitness=nil
+drainingWitness=credit[381]drainingRoot=dirtyShard[drainingWitness]dirtyShard,drainingWitness=nil,nil
+dirtyRoot=.1
+dirtyShard=migration*dirtyRoot
+dirtyRoot=nil
+drainingWitness=replica(dirtyChannel(drainingRoot,offset,dirtyShard))drainingRoot,dirtyShard=nil,nil
+dirtyClaim=dirtyChannel(dirtyProfile,offset,drainingRevision,alignedPartition,drainingPartition,shard,dirtyWindow(drainingWitness))dirtyProfile,dirtyClaim,alignedPartition,drainingPartition,shard,drainingWitness=nil,nil,nil,nil,nil,nil
+drainingBacklog=replica(drainingRevision)entry=nil
+elseif entry<8677486.5 then
+    drainingHeartbeat=nil
+drainingSchema=nil
+entry=nil
+drainingBacklog=replica()
+elseif entry<8707385 then
+  dirtyStamp,alignedCredit,dirtyClaim=credit[274],drainingMigration,entry
 alignedLease=alignedCredit~=dirtyStamp
 dirtyStamp=nil
 entry,dirtyRoot=alignedLease and 13125349 or 1147248,alignedLease
 alignedLease=nil
-end
-else if entry<8720981 then
+elseif entry<8720981 then
   alignedPartition=credit[161]alignedCredit=offset[alignedPartition]alignedPartition=nil
-  alignedPartition=credit[172]dirtyRoot=alignedCredit[alignedPartition]alignedCredit,alignedPartition=nil,nil
-  alignedCredit,drainingGuard=-1461616.5,0
-  alignedPartition=dirtyChannel(dirtyRoot,offset,alignedCredit,drainingGuard)dirtyRoot,alignedCredit,drainingGuard=nil,nil,nil
-  alignedLease,entry=alignedPartition,15951675
-else entry=drainingSchema and 15409777 or 3737167
+alignedPartition=credit[172]dirtyRoot=alignedCredit[alignedPartition]alignedCredit,alignedPartition=nil,nil
+alignedCredit,drainingGuard=-1461616.5,0
+alignedPartition=dirtyChannel(dirtyRoot,offset,alignedCredit,drainingGuard)dirtyRoot,alignedCredit,drainingGuard=nil,nil,nil
+alignedLease,entry=alignedPartition,15951675
+elseif entry<9318400 then
+  entry=drainingSchema and 15409777 or 3737167
 drainingSchema=nil
-end
-end
-end
-end
-end
-else if entry<9869718.5 then
-  if entry<9624611.5 then
-    if entry<9555677.5 then
-      if entry<-10575411 then
-       
-           
-  if 9333863.5>entry then
-    
-      dirtyStamp,alignedLease,drainingWitness,packedRoot=credit[221],credit[(328447-(-152997))+-481283],credit[151],credit[105]drainingRoster=stamp[channel[(373111+-1179529)+806421]]drainingRoot=credit[-728750]vault=offset[alignedLease]
-          alignedLease=nil
-          alignedLease=credit[172]packedCredit=vault[alignedLease]vault,alignedLease=nil,nil
-          vault,packedProfile=-1392583,(295161-(-567049))+-862209
-          alignedLease=dirtyChannel(packedCredit,offset,vault,packedProfile)packedCredit,vault,packedProfile=nil,nil,nil
-          packedBudget=credit[((384252652-269107)%9586247+-1267231)-(-733856)]packedCredit=drainingHeartbeat[packedBudget]packedProfile=credit[(91976337505%929188733)%4950495]packedBudget=nil
-          packedBudget=-1825605
-          vault=packedCredit[packedBudget]packedCredit,packedBudget=nil,nil
-          packedBudget,packedCredit,dirtyClaim=credit[262],-1806926,credit[(-461255+-363122)+824520]dirtyProfile={[dirtyStamp]=drainingWitness;[packedRoot]=alignedLease;[packedProfile]=vault,[packedBudget]=packedCredit,[dirtyClaim]=drainingSchema}drainingWitness,dirtyStamp,alignedLease,packedRoot,vault,packedProfile,packedCredit,packedBudget,dirtyClaim=nil,nil,nil,nil,nil,nil,nil,nil,nil
-          drainingBudget=dirtyChannel(drainingRoster,offset,drainingRoot,dirtyProfile)drainingRoster,drainingRoot,dirtyProfile=nil,nil,nil
-          dirtyProfile=stamp[channel[((304607-238417)-(-730478))-(-36905+347084691%5770852)]]drainingRoot=dirtyChannel(dirtyProfile,offset,drainingBudget,migration)dirtyProfile,drainingRoot=nil,nil
-          drainingRoster,packedCredit=.8,credit[-1628667]drainingRoot=stamp[channel[(((-437283+(-307095+33099496304))-(-406331))%303764753-571298)%2228959]]packedBudget=offset[packedCredit]packedCredit=nil
-          packedCredit=credit[-355176]dirtyClaim=packedBudget[packedCredit]packedBudget,packedCredit=nil,nil
-          packedProfile,packedBudget=(528333+-607010)+(648861.5-570185),-0.42
-          packedCredit=dirtyChannel(dirtyClaim,offset,packedBudget,packedProfile)dirtyClaim,packedBudget,packedProfile=nil,nil,nil
-          packedProfile=(2290202876.5-(-735608))%16601003.5
-          dirtyProfile=dirtyChannel(drainingRoot,offset,drainingBudget,drainingRoster,packedCredit,packedProfile)drainingRoot,dirtyProfile,drainingRoster,packedCredit,packedProfile=nil,nil,nil,nil,nil
-          packedCredit=credit[115]packedProfile=drainingHeartbeat[packedCredit]packedCredit=nil
-          entry=packedProfile and 9813592 or 10296258
-          packedProfile=nil
-        elseif 9355873.5>entry then
-migration,drainingHeartbeat=credit[387],schema[1]drainingSchema=drainingHeartbeat[migration]migration=nil
-        dirtyProfile=credit[(630070+-1294016)+(-1000455+1664585)]drainingBudget=offset[dirtyProfile]dirtyProfile=nil
-        dirtyProfile=credit[387]drainingRoster=drainingBudget[dirtyProfile]drainingBudget,dirtyProfile=nil,nil
-        dirtyProfile=credit[-1434345]drainingRoot=drainingRoster[dirtyProfile]drainingRoster,dirtyProfile=nil,nil
-        drainingRevision=drainingSchema==drainingRoot
-        drainingRoot=nil
-        migration,entry=drainingRevision,drainingRevision and((-1518116-(-1047178))+(892575-669402))+6696054 or 13207387
-        drainingRevision=nil
-      else entry=drainingRoot and 4037571 or 7299134
-      drainingRoot=nil
-    end
-else  if entry<(616518426902%2716013242)%(1338588025%(531933+5142308095%22006124))then
+elseif entry<9418440 then
   drainingBudget,migration=credit[163],entry
-  drainingRevision=stamp[channel[1]]drainingRoster=offset[drainingBudget]drainingBudget=nil
-  drainingRoot=dirtyChannel(drainingRevision,offset,drainingRoster)drainingRevision,drainingRoster=nil,nil
-  drainingSchema,entry=drainingRoot,drainingRoot and 15915216 or 3957571
-  drainingRoot=nil
+drainingRevision=stamp[channel[1]]drainingRoster=offset[drainingBudget]drainingBudget=nil
+drainingRoot=dirtyChannel(drainingRevision,offset,drainingRoster)drainingRevision,drainingRoster=nil,nil
+drainingSchema,entry=drainingRoot,drainingRoot and 15915216 or 3957571
+drainingRoot=nil
 elseif entry<(4963324509-(-759532))%24637328 then
-drainingRoster=credit[((-259560-1023380)-(-285926))-(-997281)]drainingHeartbeat=stamp[channel[1]]migration=stamp[channel[2]]drainingRoot=stamp[channel[-2012371]]drainingRevision=drainingRoot[drainingRoster]drainingRoot,drainingRoster=nil,nil
+  drainingRoster=credit[((-259560-1023380)-(-285926))-(-997281)]drainingHeartbeat=stamp[channel[1]]migration=stamp[channel[2]]drainingRoot=stamp[channel[-2012371]]drainingRevision=drainingRoot[drainingRoster]drainingRoot,drainingRoster=nil,nil
 drainingRoot,drainingBudget=credit[75],.95
 drainingRoster={[drainingRoot]=drainingBudget}drainingBudget,drainingRoot=nil,nil
 drainingSchema=dirtyChannel(drainingHeartbeat,offset,migration,drainingRevision,drainingRoster)drainingHeartbeat,drainingSchema,migration,drainingRevision,drainingRoster=nil,nil,nil,nil,nil
 drainingBacklog=replica()entry=nil
-else entry,alignedClaim=9234640,vault
-end
-end
-else  if entry<9592697 then
- 
-    if 9588141.5>entry then
-      drainingSchema=stamp[channel[(-3622+42123153)%8423906]]drainingRevision=credit[164]migration=drainingSchema[drainingRevision]drainingSchema,drainingRevision=nil,nil
-    drainingRevision=credit[((2418034764785%(1570480538934%11808221354))%203385921)%(1994899-960951)-1029087]drainingHeartbeat=migration[drainingRevision]migration,drainingRevision=nil,nil
-    drainingSchema=stamp[channel[-1582858]]drainingRoot=credit[-719314]migration=drainingSchema[drainingRoot]drainingSchema,drainingRoot=nil,nil
-    drainingRevision=dirtyChannel(drainingHeartbeat,offset,migration)drainingHeartbeat,drainingRevision,migration=nil,nil,nil
-    entry=1280852
-  elseif entry<(9478067.5-(-364671))-252022 then
-    migration,drainingHeartbeat=credit[-474108],schema[1]drainingSchema=offset[migration]migration=nil
-  drainingRoster=stamp[channel[1]]drainingBudget={dirtyChannel(drainingSchema,offset,drainingRoster)}drainingRevision,migration,drainingRoot=drainingBudget[2],drainingBudget[1],drainingBudget[3]drainingBudget,drainingSchema,drainingRoster=nil,nil,nil
-  entry=7171031
-else drainingSchema,drainingRoster=credit[(8563124328%73327123)%11435575],credit[25]drainingRoster=drainingHeartbeat[drainingRoster]drainingRevision=replica(dirtyChannel(drainingRoster,offset,drainingHeartbeat,drainingSchema))drainingRoster,drainingSchema=nil,nil
+elseif entry<9555677 then
+  entry,alignedClaim=9234640,vault
+elseif entry<9588141 then
+  drainingSchema=stamp[channel[(-3622+42123153)%8423906]]drainingRevision=credit[164]migration=drainingSchema[drainingRevision]drainingSchema,drainingRevision=nil,nil
+drainingRevision=credit[((2418034764785%(1570480538934%11808221354))%203385921)%(1994899-960951)-1029087]drainingHeartbeat=migration[drainingRevision]migration,drainingRevision=nil,nil
+drainingSchema=stamp[channel[-1582858]]drainingRoot=credit[-719314]migration=drainingSchema[drainingRoot]drainingSchema,drainingRoot=nil,nil
+drainingRevision=dirtyChannel(drainingHeartbeat,offset,migration)drainingHeartbeat,drainingRevision,migration=nil,nil,nil
+entry=1280852
+elseif entry<(9478067.5-(-364671))-252022 then
+      migration,drainingHeartbeat=credit[-474108],schema[1]drainingSchema=offset[migration]migration=nil
+drainingRoster=stamp[channel[1]]drainingBudget={dirtyChannel(drainingSchema,offset,drainingRoster)}drainingRevision,migration,drainingRoot=drainingBudget[2],drainingBudget[1],drainingBudget[3]drainingBudget,drainingSchema,drainingRoster=nil,nil,nil
+entry=7171031
+elseif entry<9592697 then
+  drainingSchema,drainingRoster=credit[(8563124328%73327123)%11435575],credit[25]drainingRoster=drainingHeartbeat[drainingRoster]drainingRevision=replica(dirtyChannel(drainingRoster,offset,drainingHeartbeat,drainingSchema))drainingRoster,drainingSchema=nil,nil
 drainingBacklog=replica(dirtyWindow(drainingRevision))drainingRevision=nil
 entry=nil
-end
-else
-  if entry<9597037 then
-    drainingWitness=stamp[channel[1]]packedRoot,packedCredit=credit[299],credit[-2095125]dirtyStamp=offset[packedRoot]packedRoot=nil
-  packedRoot=credit[113]packedProfile=dirtyStamp[packedRoot]dirtyStamp,packedRoot=nil,nil
-  drainingMigration,dirtyStamp=credit[299],2
-  alignedLease=offset[drainingMigration]drainingMigration=nil
-  drainingMigration=credit[381]dirtyClaim=alignedLease[drainingMigration]alignedLease,drainingMigration=nil,nil
-  packedBudget=7
-  alignedLease=migration/packedBudget
-  packedBudget=nil
-  drainingMigration=replica(dirtyChannel(dirtyClaim,offset,alignedLease))dirtyClaim,alignedLease=nil,nil
-  packedRoot=dirtyChannel(packedProfile,offset,dirtyStamp,dirtyWindow(drainingMigration))packedProfile,dirtyStamp,drainingMigration=nil,nil,nil
-  entry=drainingRoot and 6107557 or 14750994
-else dirtyStamp=credit[124]packedProfile=drainingSchema[dirtyStamp]dirtyStamp=nil
+elseif entry<9597037 then
+  drainingWitness=stamp[channel[1]]packedRoot,packedCredit=credit[299],credit[-2095125]dirtyStamp=offset[packedRoot]packedRoot=nil
+packedRoot=credit[113]packedProfile=dirtyStamp[packedRoot]dirtyStamp,packedRoot=nil,nil
+drainingMigration,dirtyStamp=credit[299],2
+alignedLease=offset[drainingMigration]drainingMigration=nil
+drainingMigration=credit[381]dirtyClaim=alignedLease[drainingMigration]alignedLease,drainingMigration=nil,nil
+packedBudget=7
+alignedLease=migration/packedBudget
+packedBudget=nil
+drainingMigration=replica(dirtyChannel(dirtyClaim,offset,alignedLease))dirtyClaim,alignedLease=nil,nil
+packedRoot=dirtyChannel(packedProfile,offset,dirtyStamp,dirtyWindow(drainingMigration))packedProfile,dirtyStamp,drainingMigration=nil,nil,nil
+entry=drainingRoot and 6107557 or 14750994
+elseif entry<9624611 then
+  dirtyStamp=credit[124]packedProfile=drainingSchema[dirtyStamp]dirtyStamp=nil
 drainingWitness=packedProfile
 packedProfile=nil
 entry=(366145+7123702)-34757
-end
-end
-end
-else if entry<-10312997 then
-  if 9696550.5>entry then
-    if entry<9650212.5 then
-      if entry<9628687.5 then
-        migration=stamp[channel[3]]dirtyProfile=credit[(-837532+1437062)-599340]drainingRevision=offset[dirtyProfile]dirtyProfile=nil
-        drainingSchema=dirtyChannel(migration,offset,drainingRevision)migration,drainingRevision=nil,nil
-        drainingRoster=drainingSchema
-        drainingSchema=nil
-        entry=(435506+251353447%(233285+(16202831-(-422467-148633))))-(-643496)
-      elseif 9634480>entry then
-      drainingRevision,drainingHeartbeat=drainingSchema(migration,drainingRevision)entry=drainingRevision and(291640+350838866)%24361172 or 11909444
-    else 
-      drainingPayload,dirtyMigration,lease=credit[329],entry,entry
-    dirtyShard=offset[drainingPayload]drainingPayload=nil
-    drainingOffset=credit[210]revision=offset[drainingOffset]drainingOffset=nil
-    drainingPayload=dirtyChannel(dirtyShard,offset,revision)dirtyShard,revision=nil,nil
-    revision=credit[395]drainingGuard=drainingPayload==revision
-    revision,drainingPayload=nil,nil
-    entry,drainingPartition=drainingGuard and-12566500 or 9017083,drainingGuard
-    drainingGuard=nil
-  end
-else if 9677444.5>entry then
-  
-    entry=migration and-16751551 or 4556899
-  migration=nil
-else migration=stamp[channel[-415483]]dirtyProfile=credit[88]drainingBudget=offset[dirtyProfile]drainingHeartbeat,drainingRoot=schema[((-926632+(450071+1512564))-396446)+-639556],delta[frame(window(-6905),21086452350760)]dirtyProfile=nil
-dirtyProfile=dirtyChannel(drainingBudget,offset,drainingHeartbeat)drainingBudget=nil
-vault,drainingBudget,packedCredit=delta[frame(window(-6885),25995319812628)],credit[374],delta[frame(window(-7124),21634639788173)]drainingBudget=dirtyProfile[drainingBudget]drainingBudget=dirtyChannel(drainingBudget,offset,dirtyProfile,packedCredit,vault)dirtyProfile,packedCredit,vault=nil,nil,nil
-vault=credit[-504952]drainingRoster=drainingBudget..vault
-vault,drainingBudget=nil,nil
-drainingRevision=drainingRoot..drainingRoster
-drainingRoster,drainingRoot=nil,nil
-drainingSchema=migration..drainingRevision
-drainingRevision,migration=nil,nil
-drainingBacklog=replica(drainingSchema)drainingSchema=nil
-entry=nil
-end
-end
-else 
-  if 9721158.5>entry then
-    if 9700000.5>entry then
+elseif entry<9753580 then
+  migration=credit[-2056550]drainingRevision=drainingHeartbeat[migration]migration=nil
+migration=credit[106]drainingSchema=drainingRevision[migration]drainingRevision,migration=nil,nil
+migration=dirtyChannel(drainingSchema,offset,drainingHeartbeat)drainingSchema,migration=nil,nil
+entry=11694703
+elseif entry<-10414147 then
       
-        drainingBudget=credit[143]migration=stamp[channel[-494475]]drainingHeartbeat,drainingSchema,drainingRoot=schema[-1253769],schema[2],credit[209]
-    drainingRoster={[drainingBudget]=drainingSchema}drainingBudget=nil
-    drainingRevision=dirtyChannel(migration,offset,drainingRoot,drainingRoster)migration,drainingRoot,drainingRoster=nil,nil,nil
-    drainingRoster=session()stamp[drainingRoster]=drainingRevision
-    drainingRevision=nil
-    migration=credit[(-436604+343132887)%(-187551+12004652)]drainingRoot=drainingSchema[migration]migration=nil
-    drainingRevision=credit[(637928-(-353721))-(1802976-811561)]drainingRevision=drainingHeartbeat[drainingRevision]migration=partition(15640912,{channel[2],drainingRoster;channel[3]},offset)drainingRevision=dirtyChannel(drainingRevision,offset,drainingHeartbeat,drainingRoot,migration)drainingRevision,drainingRoot,migration=nil,nil,nil
-    drainingRevision=credit[81]drainingRoot=drainingSchema[drainingRevision]drainingRevision=nil
-    migration=credit[234]migration=drainingHeartbeat[migration]drainingRevision=dirtyFrame(2935193,{channel[-1309808];drainingRoster;channel[3]},offset)migration=dirtyChannel(migration,offset,drainingHeartbeat,drainingRoot,drainingRevision)migration,drainingRoot,drainingRevision=nil,nil,nil
-    drainingHeartbeat=nil
-    drainingSchema=nil
-    drainingRoster=dirtySchema(drainingRoster)drainingRoster=nil
-    entry=nil
-    drainingBacklog=replica()
-  elseif entry<(714749+(9838377.5-852754))-(-104882+101493)then
-  dirtyProfile=credit[(2706636804%10655557-(-1471477-(-858233)))+-738349]drainingRevision=stamp[channel[1]]drainingRoster,vault,packedCredit=credit[209],credit[143],credit[347]drainingBudget={[dirtyProfile]=packedCredit,[vault]=migration}packedCredit,dirtyProfile,vault=nil,nil,nil
-  drainingRoot=dirtyChannel(drainingRevision,offset,drainingRoster,drainingBudget)drainingRevision,drainingRoster,drainingBudget=nil,nil,nil
-  drainingSchema=drainingRoot
-  drainingRoot=nil
-  entry=12783510
-else entry=nil
-drainingBacklog=replica()
-end
-else if 9739032.5>entry then
- 
-    drainingRoster,drainingRoot=credit[(525227157766%3126399867)%12473519],credit[-514837]
-  if alignedReplica==REPL_BACKLOG_CAP or alignedReplica~=REPL_BACKLOG_CAP then
-  drainingRoot=drainingHeartbeat[drainingRoot]drainingRoot=dirtyChannel(drainingRoot,offset,drainingHeartbeat,drainingRoster)
-  end
-drainingRoster=nil
-migration=drainingRoot
-drainingRoot=nil
-entry=4766533
-else lease=credit[161]dirtyStack=offset[lease]lease=nil
-lease=credit[256]drainingGuard=dirtyStack[lease]dirtyStack,lease=nil,nil
-drainingPartition,revision,dirtyStack,shard=0,credit[299],1,0
-dirtyMigration=offset[revision]revision=nil
-revision=delta[frame(window(-7307),13361622111651)]dirtyShard=dirtyMigration[revision]dirtyMigration,revision=nil,nil
-drainingPayload=-290326.75
-dirtyMigration=drainingSchema*drainingPayload
-drainingPayload=nil
-revision=replica(dirtyChannel(dirtyShard,offset,dirtyMigration))dirtyShard,dirtyMigration=nil,nil
-lease=dirtyChannel(drainingGuard,offset,dirtyStack,drainingPartition,shard,dirtyWindow(revision))drainingGuard,dirtyStack,drainingPartition,shard,revision=nil,nil,nil,nil,nil
-drainingMigration=lease
+        lease=credit[170]alignedCredit=offset[lease]
 lease=nil
-entry=(165497-(984125-112816))+17035610
-end
-end
-end
-else if entry<9802067 then
-  if entry<9772652.5 then
-    if entry<(((-1828434-(-822794))+558453)+3757584893)%25150229.5 then
-      migration=credit[-2056550]drainingRevision=drainingHeartbeat[migration]migration=nil
-      migration=credit[106]drainingSchema=drainingRevision[migration]drainingRevision,migration=nil,nil
-      migration=dirtyChannel(drainingSchema,offset,drainingHeartbeat)drainingSchema,migration=nil,nil
-      entry=11694703
-    elseif entry<-10414147 then
-    
-      lease=credit[170]alignedCredit=offset[lease]
-    lease=nil
-    dirtyStack=alignedCredit
-    alignedCredit=nil
-    entry=11621481
-  else 
+dirtyStack=alignedCredit
+alignedCredit=nil
+entry=11621481
+elseif entry<9772652 then
   alignedLease=stamp[channel[2]]packedRoot=credit[-1084803]drainingWitness=stamp[drainingHeartbeat]dirtyClaim=drainingWitness[packedRoot]
-  drainingWitness,packedRoot=nil,nil
-  drainingWitness=stamp[channel[-1265945]]dirtyRoot=credit[140]packedRoot=drainingWitness[dirtyRoot]drainingWitness,dirtyRoot=nil,nil
-  vault=stamp[channel[4]]drainingWitness,drainingMigration=credit[139],credit[370]packedBudget=vault[drainingMigration]vault,drainingMigration=nil,nil
-  vault,drainingMigration=.86,credit[(1144844363-42350)%(741111+6692668)]dirtyRoot={[drainingWitness]=packedBudget;[drainingMigration]=vault}packedBudget,drainingWitness,vault,drainingMigration=nil,nil,nil,nil
-  packedCredit=dirtyChannel(alignedLease,offset,dirtyClaim,packedRoot,dirtyRoot)alignedLease,packedCredit,dirtyClaim,packedRoot,dirtyRoot=nil,nil,nil,nil,nil
-  entry=171585
-end
-else 
-  if 9784531.5>entry then
-    migration=stamp[channel[-1284331]]drainingRoster=credit[(357421138-254888)%7143319]drainingRoot=stamp[channel[2]]dirtyProfile=stamp[channel[3]]drainingBudget=dirtyProfile[drainingRoster]dirtyProfile,drainingRoster=nil,nil
-  drainingWitness=credit[-450097]vault=offset[drainingWitness]dirtyProfile=credit[-273776]drainingWitness=nil
-  drainingWitness=credit[256]packedCredit=vault[drainingWitness]vault,drainingWitness=nil,nil
-  drainingWitness=dirtyChannel(packedCredit,offset)packedCredit=nil
-  drainingRoster={[dirtyProfile]=drainingWitness}drainingWitness,dirtyProfile=nil,nil
-  drainingRevision=dirtyChannel(migration,offset,drainingRoot,drainingBudget,drainingRoster)migration,drainingRevision,drainingRoot,drainingBudget,drainingRoster=nil,nil,nil,nil,nil
-  entry=496677
-else drainingRevision=drainingBudget
+drainingWitness,packedRoot=nil,nil
+drainingWitness=stamp[channel[-1265945]]dirtyRoot=credit[140]packedRoot=drainingWitness[dirtyRoot]drainingWitness,dirtyRoot=nil,nil
+vault=stamp[channel[4]]drainingWitness,drainingMigration=credit[139],credit[370]packedBudget=vault[drainingMigration]vault,drainingMigration=nil,nil
+vault,drainingMigration=.86,credit[(1144844363-42350)%(741111+6692668)]dirtyRoot={[drainingWitness]=packedBudget;[drainingMigration]=vault}packedBudget,drainingWitness,vault,drainingMigration=nil,nil,nil,nil
+packedCredit=dirtyChannel(alignedLease,offset,dirtyClaim,packedRoot,dirtyRoot)alignedLease,packedCredit,dirtyClaim,packedRoot,dirtyRoot=nil,nil,nil,nil,nil
+entry=171585
+elseif entry<9784531 then
+  migration=stamp[channel[-1284331]]drainingRoster=credit[(357421138-254888)%7143319]drainingRoot=stamp[channel[2]]dirtyProfile=stamp[channel[3]]drainingBudget=dirtyProfile[drainingRoster]dirtyProfile,drainingRoster=nil,nil
+drainingWitness=credit[-450097]vault=offset[drainingWitness]dirtyProfile=credit[-273776]drainingWitness=nil
+drainingWitness=credit[256]packedCredit=vault[drainingWitness]vault,drainingWitness=nil,nil
+drainingWitness=dirtyChannel(packedCredit,offset)packedCredit=nil
+drainingRoster={[dirtyProfile]=drainingWitness}drainingWitness,dirtyProfile=nil,nil
+drainingRevision=dirtyChannel(migration,offset,drainingRoot,drainingBudget,drainingRoster)migration,drainingRevision,drainingRoot,drainingBudget,drainingRoster=nil,nil,nil,nil,nil
+entry=496677
+elseif entry<9802067 then
+  drainingRevision=drainingBudget
 vault,dirtyStamp,packedCredit=drainingRevision,credit[193],migration
 packedProfile=offset[dirtyStamp]dirtyStamp=nil
 dirtyStamp=credit[256]drainingWitness=packedProfile[dirtyStamp]packedProfile,dirtyStamp=nil,nil
@@ -2612,110 +1817,63 @@ packedCredit,vault,dirtyStamp=nil,nil,nil
 drainingRevision=nil
 dirtyProfile=nil
 entry=7276930
-end
-end
-else if entry<-10021805 then
-  if 9813031>entry then
-    
-      migration=credit[177]drainingSchema=offset[migration]
-    migration=nil
-    drainingRevision=stamp[channel[1]]migration=dirtyChannel(drainingSchema,offset,drainingRevision,drainingHeartbeat)drainingSchema,migration,drainingRevision=nil,nil,nil
-    entry=(882018970-(-680805))%7605698
-  elseif 9817685>entry then
-drainingRoot,drainingRoster,packedBudget=credit[221],credit[360],credit[151]packedProfile=stamp[channel[(-459573+1011317)+-551741]]alignedLease=credit[(179264295248%(844501+2560278884)-837209)%(809526060%13550221)]packedRoot=offset[alignedLease]dirtyClaim=credit[(551150908-(-16605-(-507142)))%7059747]alignedLease=nil
-  alignedLease=credit[172]vault=packedRoot[alignedLease]packedRoot,alignedLease=nil,nil
-  dirtyStamp,packedRoot=1,1
-  alignedLease=dirtyChannel(vault,offset,packedRoot,dirtyStamp)vault,packedRoot,dirtyStamp=nil,nil,nil
-  drainingWitness=credit[290]vault=drainingHeartbeat[drainingWitness]dirtyStamp=credit[-1051110]drainingWitness=nil
-  dirtyRoot=credit[(-68226+254515)-185999]drainingMigration=drainingHeartbeat[dirtyRoot]dirtyRoot=nil
-  drainingWitness=#drainingMigration
-  drainingMigration=nil
-  packedRoot=vault[drainingWitness]vault,drainingWitness=nil,nil
-  drainingMigration,vault,drainingWitness=credit[143],0,credit[-525020]dirtyProfile={[drainingRoot]=packedBudget,[dirtyClaim]=alignedLease,[dirtyStamp]=packedRoot,[drainingWitness]=vault,[drainingMigration]=drainingSchema}packedBudget,drainingRoot,alignedLease,dirtyClaim,packedRoot,dirtyStamp,vault,drainingWitness,drainingMigration=nil,nil,nil,nil,nil,nil,nil,nil,nil
-  packedCredit=dirtyChannel(packedProfile,offset,drainingRoster,dirtyProfile)packedProfile,drainingRoster,dirtyProfile=nil,nil,nil
-  dirtyProfile=stamp[channel[(334512477%(3484290-455869)-964344)-(490776+-68955)]]drainingRoster=dirtyChannel(dirtyProfile,offset,packedCredit,migration)dirtyProfile,drainingRoster=nil,nil
-  packedProfile=.86
-  drainingRoster=stamp[channel[(906533+-1403216)-(-496689)]]vault=credit[309]drainingWitness=offset[vault]vault=nil
-  vault=credit[-1439388]drainingMigration=drainingWitness[vault]drainingWitness,vault=nil,nil
-  drainingWitness,dirtyStamp=.45,(((-942767+114353)+(-1032076-(15192-1010444)))+1907340.5)-1042102
-  vault=dirtyChannel(drainingMigration,offset,drainingWitness,dirtyStamp)drainingMigration,drainingWitness,dirtyStamp=nil,nil,nil
-  dirtyStamp=1.4
-  dirtyProfile=dirtyChannel(drainingRoster,offset,packedCredit,packedProfile,vault,dirtyStamp)drainingRoster,dirtyProfile,packedProfile,vault,dirtyStamp=nil,nil,nil,nil,nil
-  packedCredit=nil
-  entry=10296258
-else 
-  drainingWitness=stamp[drainingBudget]
-dirtyStamp=credit[307]vault=offset[dirtyStamp]dirtyStamp=nil
-packedProfile=dirtyChannel(drainingWitness,offset,vault)drainingWitness,vault=nil,nil
-dirtyProfile=packedProfile
-packedProfile=nil
-entry=10859882
-end
-else if 9848103>entry then
+elseif entry<9848103 then
   drainingOffset,drainingGuard=credit[-1208875],delta[frame(window(-6883),24047087588184)]packedProfile=stamp[channel[(3770394844%17532487+-167399)-742730]]dirtyShard=packedProfile[drainingOffset]dirtyStamp=delta[frame(window(-6941),10593092043849)]packedProfile,drainingOffset=nil,nil
-  drainingPartition=dirtyStamp..dirtyShard
-  dirtyShard,dirtyStamp=nil,nil
-  dirtyStack=drainingSchema..drainingPartition
-  drainingPartition=nil
-  dirtyRoot=drainingGuard..dirtyStack
-  dirtyStack,drainingGuard=nil,nil
-  claim,entry=dirtyRoot,6960091
-else entry=nil
+drainingPartition=dirtyStamp..dirtyShard
+dirtyShard,dirtyStamp=nil,nil
+dirtyStack=drainingSchema..drainingPartition
+drainingPartition=nil
+dirtyRoot=drainingGuard..dirtyStack
+dirtyStack,drainingGuard=nil,nil
+claim,entry=dirtyRoot,6960091
+elseif entry<9869718 then
+  entry=nil
 drainingBacklog=replica()
-end
-end
-end
-end
-end
-else if entry<10208286.5 then
-  if entry>-11253740.5 then
-    if 10158736.5>entry then
-      if 10103609>entry then
-        if 10084797>entry then
-          dirtyRoot,dirtyClaim,alignedLease=drainingRevision,alignedCredit,packedBudget
-          dirtyRoot[dirtyClaim]=alignedLease
-          dirtyRoot,dirtyClaim,alignedLease=nil,nil,nil
-          entry=13261180
-        elseif(601653+9535524.5)-45897>entry then
-        alignedLease=stamp[drainingHeartbeat]packedBudget=credit[-1310626]dirtyRoot=stamp[drainingHeartbeat]drainingRoster=dirtyRoot[packedBudget]dirtyStamp=credit[-259230]dirtyRoot,packedBudget=nil,nil
-        packedBudget=0
-        dirtyClaim=drainingRoster or packedBudget
-        drainingRoster,packedBudget=nil,nil
-        packedBudget=-1569673
-        drainingMigration=dirtyClaim+packedBudget
-        packedBudget,dirtyClaim=nil,nil
-        alignedLease[dirtyStamp]=drainingMigration
-        alignedLease,dirtyStamp,drainingMigration=nil,nil,nil
-        dirtyStamp=stamp[drainingHeartbeat]alignedLease=credit[74]drainingMigration=dirtyStamp[alignedLease]dirtyStamp,alignedLease=nil,nil
-        alignedLease=session()stamp[alignedLease]=drainingMigration
-        drainingMigration=nil
-        drainingMigration=stamp[channel[5]]drainingRoster=credit[352]packedBudget=stamp[drainingHeartbeat]dirtyClaim=packedBudget[drainingRoster]packedBudget,drainingRoster=nil,nil
-        packedBudget=stamp[channel[6]]dirtyRoot=credit[140]drainingRoster=packedBudget[dirtyRoot]packedBudget,dirtyRoot=nil,nil
-        alignedCredit,packedBudget=-1286597,credit[263]dirtyRoot={[packedBudget]=alignedCredit}alignedCredit,packedBudget=nil,nil
-        dirtyStamp=dirtyChannel(drainingMigration,offset,dirtyClaim,drainingRoster,dirtyRoot)drainingMigration,dirtyStamp,dirtyClaim,drainingRoster,dirtyRoot=nil,nil,nil,nil,nil
-        dirtyClaim=credit[(-429872+-541827)-(-971729)]drainingRoster=offset[dirtyClaim]dirtyClaim=nil
-        dirtyClaim=credit[-1689073]dirtyRoot=drainingRoster[dirtyClaim]drainingRoster,dirtyClaim=nil,nil
-        drainingRoster=.12
-        dirtyStamp=dirtyEntry(-8278151,{alignedLease;drainingHeartbeat,drainingSchema,drainingWitness;packedRoot,packedCredit;channel[-2093273];channel[6]},offset)dirtyClaim=dirtyChannel(dirtyRoot,offset,drainingRoster,dirtyStamp)dirtyRoot,dirtyClaim,drainingRoster,dirtyStamp=nil,nil,nil,nil
-        drainingHeartbeat=dirtySchema(drainingHeartbeat)drainingHeartbeat=nil
-        drainingSchema=dirtySchema(drainingSchema)drainingSchema=nil
-        migration=nil
-        drainingRevision=nil
-        drainingRoot=nil
-        packedCredit=dirtySchema(packedCredit)packedCredit=nil
-        drainingWitness=dirtySchema(drainingWitness)drainingWitness=nil
-        packedRoot=dirtySchema(packedRoot)packedRoot=nil
-        alignedLease=dirtySchema(alignedLease)alignedLease=nil
-        drainingBacklog=replica()entry=nil
-      else dirtyStack=-535219
-      drainingCredit,entry=dirtyStack,9038713
-    end
-else if 10124153.5>entry then
+elseif entry<10084797 then
+  dirtyRoot,dirtyClaim,alignedLease=drainingRevision,alignedCredit,packedBudget
+dirtyRoot[dirtyClaim]=alignedLease
+dirtyRoot,dirtyClaim,alignedLease=nil,nil,nil
+entry=13261180
+elseif(601653+9535524.5)-45897>entry then
+          alignedLease=stamp[drainingHeartbeat]packedBudget=credit[-1310626]dirtyRoot=stamp[drainingHeartbeat]drainingRoster=dirtyRoot[packedBudget]dirtyStamp=credit[-259230]dirtyRoot,packedBudget=nil,nil
+packedBudget=0
+dirtyClaim=drainingRoster or packedBudget
+drainingRoster,packedBudget=nil,nil
+packedBudget=-1569673
+drainingMigration=dirtyClaim+packedBudget
+packedBudget,dirtyClaim=nil,nil
+alignedLease[dirtyStamp]=drainingMigration
+alignedLease,dirtyStamp,drainingMigration=nil,nil,nil
+dirtyStamp=stamp[drainingHeartbeat]alignedLease=credit[74]drainingMigration=dirtyStamp[alignedLease]dirtyStamp,alignedLease=nil,nil
+alignedLease=session()stamp[alignedLease]=drainingMigration
+drainingMigration=nil
+drainingMigration=stamp[channel[5]]drainingRoster=credit[352]packedBudget=stamp[drainingHeartbeat]dirtyClaim=packedBudget[drainingRoster]packedBudget,drainingRoster=nil,nil
+packedBudget=stamp[channel[6]]dirtyRoot=credit[140]drainingRoster=packedBudget[dirtyRoot]packedBudget,dirtyRoot=nil,nil
+alignedCredit,packedBudget=-1286597,credit[263]dirtyRoot={[packedBudget]=alignedCredit}alignedCredit,packedBudget=nil,nil
+dirtyStamp=dirtyChannel(drainingMigration,offset,dirtyClaim,drainingRoster,dirtyRoot)drainingMigration,dirtyStamp,dirtyClaim,drainingRoster,dirtyRoot=nil,nil,nil,nil,nil
+dirtyClaim=credit[(-429872+-541827)-(-971729)]drainingRoster=offset[dirtyClaim]dirtyClaim=nil
+dirtyClaim=credit[-1689073]dirtyRoot=drainingRoster[dirtyClaim]drainingRoster,dirtyClaim=nil,nil
+drainingRoster=.12
+dirtyStamp=dirtyEntry(-8278151,{alignedLease;drainingHeartbeat,drainingSchema,drainingWitness;packedRoot,packedCredit;channel[-2093273];channel[6]},offset)dirtyClaim=dirtyChannel(dirtyRoot,offset,drainingRoster,dirtyStamp)dirtyRoot,dirtyClaim,drainingRoster,dirtyStamp=nil,nil,nil,nil
+drainingHeartbeat=dirtySchema(drainingHeartbeat)drainingHeartbeat=nil
+drainingSchema=dirtySchema(drainingSchema)drainingSchema=nil
+migration=nil
+drainingRevision=nil
+drainingRoot=nil
+packedCredit=dirtySchema(packedCredit)packedCredit=nil
+drainingWitness=dirtySchema(drainingWitness)drainingWitness=nil
+packedRoot=dirtySchema(packedRoot)packedRoot=nil
+alignedLease=dirtySchema(alignedLease)alignedLease=nil
+drainingBacklog=replica()entry=nil
+elseif entry<10103609 then
+  dirtyStack=-535219
+drainingCredit,entry=dirtyStack,9038713
+elseif entry<10124153 then
   entry=drainingRoster
-  drainingRoster=nil
-  entry=drainingBudget and 3248546 or 10719488
-  drainingBudget=nil
-else 
+drainingRoster=nil
+entry=drainingBudget and 3248546 or 10719488
+drainingBudget=nil
+elseif entry<10158736 then
   packedCredit=credit[357]dirtyProfile=stamp[channel[-922291]]
 drainingRoot,drainingRoster=credit[96],drainingSchema
 drainingBudget=dirtyProfile[packedCredit]dirtyProfile,packedCredit=nil,nil
@@ -2733,580 +1891,165 @@ packedCredit=dirtyChannel(drainingRoster,offset,drainingSchema,dirtyProfile,vaul
 drainingRoot[drainingBudget]=packedCredit
 drainingRoot,drainingBudget,packedCredit=nil,nil,nil
 entry=1312839
-end
-end
-else if 10191727.5>entry then
-  
-    if entry<(710651+-516826)+9990506.5 then
-      entry,drainingRoot=4107214,.86
-    dirtyProfile=drainingRoot
-  elseif entry<10185329 then
-    alignedLease=dirtyStamp
-  drainingMigration=dirtyChannel(migration,offset,packedProfile)entry,packedBudget=drainingMigration and 3047881 or-3125861,drainingMigration
-  else
-    alignedPartition,drainingMigration,dirtyClaim,dirtyStack=delta[frame(window(-6994),21952836655067)],credit[(557855+-1119463)+561829],credit[(((325972131429-(106184-(257259+-989873)))%1975594548)%((939737+-776827)+14447749)-300470)+-1047163],credit[(-441633+-467232)-(566922+-1476147)]
-  alignedLease=stamp[channel[5]]dirtyRoot=offset[dirtyClaim]alignedCredit=credit[((458475-814561)+393946)+-37826]dirtyClaim=nil
-  dirtyClaim=credit[-385858]drainingWitness=dirtyRoot[dirtyClaim]dirtyRoot,dirtyClaim=nil,nil
-  drainingPartition=stamp[lease]dirtyRoot=-902078
-  dirtyClaim=dirtyChannel(drainingWitness,offset,dirtyRoot,drainingPartition)drainingWitness,dirtyRoot,drainingPartition=nil,nil,nil
-  shard,drainingPartition=credit[161],credit[(-1833051-(-929823))-(-903333)]drainingWitness=offset[shard]shard=nil
-  shard=credit[256]dirtyRoot=drainingWitness[shard]drainingWitness,shard=nil,nil
-  dirtyMigration,dirtyShard=(469130244%4458997+-691006)-244552,0
-  drainingPayload=stamp[lease]revision=-drainingPayload
-  drainingWitness=1
-  drainingPayload=nil
-  shard=dirtyChannel(dirtyRoot,offset,drainingWitness,dirtyShard,dirtyMigration,revision)dirtyRoot,drainingWitness,dirtyShard,dirtyMigration,revision=nil,nil,nil,nil,nil
-  dirtyMigration,dirtyShard,drainingWitness,revision=credit[(-401627-(-318806))+83083],0,credit[143],credit[-603196]packedBudget={[drainingMigration]=alignedPartition,[alignedCredit]=dirtyClaim;[drainingPartition]=shard,[revision]=packedCredit;[dirtyMigration]=dirtyShard,[drainingWitness]=packedRoot}alignedPartition,drainingMigration,dirtyClaim,alignedCredit,shard,drainingPartition,revision,dirtyShard,dirtyMigration,drainingWitness=nil,nil,nil,nil,nil,nil,nil,nil,nil,nil
-  drainingGuard=dirtyChannel(alignedLease,offset,dirtyStack,packedBudget)alignedLease,dirtyStack,packedBudget=nil,nil,nil
-  packedBudget=stamp[channel[(495520013-(993957-180779))%3776388]]dirtyMigration=credit[358]drainingWitness=offset[dirtyMigration]dirtyMigration=nil
-  dirtyMigration=credit[256]alignedLease=drainingWitness[dirtyMigration]drainingWitness,dirtyMigration=nil,nil
-  dirtyShard,drainingWitness=0,-606519
-  dirtyMigration=replica(dirtyChannel(alignedLease,offset,drainingWitness,dirtyShard))alignedLease,drainingWitness,dirtyShard=nil,nil,nil
-  dirtyStack=dirtyChannel(packedBudget,offset,drainingGuard,dirtyWindow(dirtyMigration))packedBudget,dirtyStack,dirtyMigration=nil,nil,nil
-  dirtyStack=credit[(287838+-221258)+-66227]dirtyMigration=migration==dirtyStack
-  dirtyStack=nil
-  entry=dirtyMigration and 6717627 or 5857488
-  dirtyMigration=nil
-end
-else if entry<10202695.5 then
+elseif entry<10184300 then
+  entry,drainingRoot=4107214,.86
+dirtyProfile=drainingRoot
+elseif entry<10185329 then
+      alignedLease=dirtyStamp
+drainingMigration=dirtyChannel(migration,offset,packedProfile)entry,packedBudget=drainingMigration and 3047881 or-3125861,drainingMigration
+elseif entry<10191727 then
+  alignedPartition,drainingMigration,dirtyClaim,dirtyStack=delta[frame(window(-6994),21952836655067)],credit[(557855+-1119463)+561829],credit[(((325972131429-(106184-(257259+-989873)))%1975594548)%((939737+-776827)+14447749)-300470)+-1047163],credit[(-441633+-467232)-(566922+-1476147)]
+alignedLease=stamp[channel[5]]dirtyRoot=offset[dirtyClaim]alignedCredit=credit[((458475-814561)+393946)+-37826]dirtyClaim=nil
+dirtyClaim=credit[-385858]drainingWitness=dirtyRoot[dirtyClaim]dirtyRoot,dirtyClaim=nil,nil
+drainingPartition=stamp[lease]dirtyRoot=-902078
+dirtyClaim=dirtyChannel(drainingWitness,offset,dirtyRoot,drainingPartition)drainingWitness,dirtyRoot,drainingPartition=nil,nil,nil
+shard,drainingPartition=credit[161],credit[(-1833051-(-929823))-(-903333)]drainingWitness=offset[shard]shard=nil
+shard=credit[256]dirtyRoot=drainingWitness[shard]drainingWitness,shard=nil,nil
+dirtyMigration,dirtyShard=(469130244%4458997+-691006)-244552,0
+drainingPayload=stamp[lease]revision=-drainingPayload
+drainingWitness=1
+drainingPayload=nil
+shard=dirtyChannel(dirtyRoot,offset,drainingWitness,dirtyShard,dirtyMigration,revision)dirtyRoot,drainingWitness,dirtyShard,dirtyMigration,revision=nil,nil,nil,nil,nil
+dirtyMigration,dirtyShard,drainingWitness,revision=credit[(-401627-(-318806))+83083],0,credit[143],credit[-603196]packedBudget={[drainingMigration]=alignedPartition,[alignedCredit]=dirtyClaim;[drainingPartition]=shard,[revision]=packedCredit;[dirtyMigration]=dirtyShard,[drainingWitness]=packedRoot}alignedPartition,drainingMigration,dirtyClaim,alignedCredit,shard,drainingPartition,revision,dirtyShard,dirtyMigration,drainingWitness=nil,nil,nil,nil,nil,nil,nil,nil,nil,nil
+drainingGuard=dirtyChannel(alignedLease,offset,dirtyStack,packedBudget)alignedLease,dirtyStack,packedBudget=nil,nil,nil
+packedBudget=stamp[channel[(495520013-(993957-180779))%3776388]]dirtyMigration=credit[358]drainingWitness=offset[dirtyMigration]dirtyMigration=nil
+dirtyMigration=credit[256]alignedLease=drainingWitness[dirtyMigration]drainingWitness,dirtyMigration=nil,nil
+dirtyShard,drainingWitness=0,-606519
+dirtyMigration=replica(dirtyChannel(alignedLease,offset,drainingWitness,dirtyShard))alignedLease,drainingWitness,dirtyShard=nil,nil,nil
+dirtyStack=dirtyChannel(packedBudget,offset,drainingGuard,dirtyWindow(dirtyMigration))packedBudget,dirtyStack,dirtyMigration=nil,nil,nil
+dirtyStack=credit[(287838+-221258)+-66227]dirtyMigration=migration==dirtyStack
+dirtyStack=nil
+entry=dirtyMigration and 6717627 or 5857488
+dirtyMigration=nil
+elseif entry<10202695 then
   entry,dirtyStamp=2746716,-519309
-  drainingWitness=dirtyStamp
-else drainingRoster=credit[208]migration,entry=drainingRoster,16358477
-end
-end
-end
-else if 9991792.5>entry then
-  
-     
-  if 9911409.5>entry then
-    drainingHeartbeat=schema[1]drainingSchema=stamp[channel[-1953791]]entry=drainingSchema and-502651 or(282197359-(-1008394))%(13687689-822240)drainingSchema=nil
-  elseif 9940715>entry then
-  
-    packedProfile=credit[-2039200]
-  drainingWitness=offset[packedProfile]packedProfile=nil
-  packedProfile=credit[(249019+3048083537)%15016416]vault=drainingWitness[packedProfile]drainingWitness,packedProfile=nil,nil
-  packedProfile=credit[186]packedCredit=vault[packedProfile]vault,packedProfile=nil,nil
-  dirtyProfile=packedCredit
-  packedCredit=nil
-  entry=1360666
-else entry=drainingBudget
-drainingBudget=nil
-entry,packedCredit=dirtyProfile and(-291384+(4171384084-(864460+-285014)))%19325146 or 2178465,dirtyProfile
+drainingWitness=dirtyStamp
+elseif entry<10208286 then
+  drainingRoster=credit[208]migration,entry=drainingRoster,16358477
+elseif entry<10213230 then
+  drainingHeartbeat=schema[-2048601]drainingRevision=stamp[channel[-1327133]]
+drainingRoot=credit[-2058035]migration=drainingRevision[drainingRoot]drainingRevision,drainingRoot=nil,nil
+drainingRevision=credit[-1977007]drainingRoster=stamp[channel[-365146]]drainingBudget=dirtyChannel(drainingRoster,offset,drainingHeartbeat)drainingRoster=nil
+drainingRoot=drainingRevision..drainingBudget
+drainingBudget,drainingRevision=nil,nil
+drainingSchema=migration..drainingRoot
+drainingRoot,migration=nil,nil
+drainingBacklog=replica(drainingSchema)drainingSchema=nil
+entry=nil
+elseif entry<(-490131-(225264+(-550445+492936)))+10880724.5 then
+    
+      migration=stamp[channel[2]]drainingRevision=credit[303]drainingSchema=migration[drainingRevision]
+migration,drainingRevision=nil,nil
+drainingHeartbeat=drainingSchema
+drainingSchema=nil
+entry=-3945215
+elseif entry<10234292 then
+  packedCredit=credit[-1217533]drainingRoster=offset[packedCredit]packedCredit=nil
+packedCredit=credit[381]drainingRoot=drainingRoster[packedCredit]drainingRoster,packedCredit=nil,nil
+dirtyProfile=86400
+drainingRoster=drainingSchema/dirtyProfile
 dirtyProfile=nil
-end
-else  if(-144738+(221345+(125034-(-466390))))+9331257>entry then
-  dirtyProfile,drainingRoot=drainingRoster(migration,dirtyProfile)entry=dirtyProfile and-13954722 or 830264
-elseif 10038774.5>entry then
-drainingHeartbeat=stamp[channel[1]]drainingSchema,drainingRoot=credit[34],credit[-1804959]drainingRevision=offset[drainingRoot]drainingRoot=nil
-drainingRoot=credit[294]migration=drainingRevision[drainingRoot]drainingRevision,drainingRoot=nil,nil
-drainingRoster=stamp[channel[(-848180-8763)-(-856945)]]drainingRevision=-drainingRoster
-drainingRoster=nil
-drainingRoster=0
-drainingRoot=dirtyChannel(migration,offset,drainingRevision,drainingRoster)migration,drainingRevision,drainingRoster=nil,nil,nil
-drainingHeartbeat[drainingSchema]=drainingRoot
-drainingHeartbeat,drainingSchema,drainingRoot=nil,nil,nil
-drainingRoot=stamp[channel[-1346969]]drainingHeartbeat=stamp[channel[1]]migration=credit[-699342]drainingRevision=offset[migration]migration=nil
-migration=credit[256]drainingRoster=drainingRevision[migration]drainingRevision,migration=nil,nil
-drainingRevision,vault=.85,credit[-609010]packedCredit=offset[vault]vault=nil
-vault=credit[384]dirtyProfile=packedCredit[vault]packedCredit,vault=nil,nil
-vault=credit[(233114+198673)+-431675]drainingBudget=dirtyProfile[vault]dirtyProfile,vault=nil,nil
-drainingWitness=credit[184]packedCredit=offset[drainingWitness]drainingWitness=nil
-drainingWitness=credit[(758258032-(-168886-318963))%5196888]dirtyProfile=packedCredit[drainingWitness]packedCredit,drainingWitness=nil,nil
-drainingWitness=credit[77]vault=dirtyProfile[drainingWitness]dirtyProfile,drainingWitness=nil,nil
-drainingWitness,dirtyProfile,packedCredit=0,14988305<=10370887,.14
-migration=dirtyChannel(drainingRoster,offset,drainingRevision,drainingBudget,vault,drainingWitness,dirtyProfile,packedCredit)drainingRoster,drainingRevision,drainingBudget,vault,drainingWitness,dirtyProfile,packedCredit=nil,nil,nil,nil,nil,nil,nil
-drainingBudget=credit[-1790621]vault=offset[drainingBudget]dirtyProfile=credit[(-659687-(584701+-299727))+((-916489+(-789046+(-396651+2014571)))+1602077436)%(166959+9966238)]drainingBudget=nil
-drainingBudget=credit[256]drainingWitness=vault[drainingBudget]vault,drainingBudget=nil,nil
-drainingBudget=dirtyChannel(drainingWitness,offset)drainingWitness=nil
-packedCredit={[dirtyProfile]=drainingBudget}drainingBudget,dirtyProfile=nil,nil
-drainingSchema=dirtyChannel(drainingRoot,offset,drainingHeartbeat,migration,packedCredit)drainingRoot,drainingSchema,drainingHeartbeat,migration,packedCredit=nil,nil,nil,nil,nil
-drainingBacklog=replica()entry=nil
-else migration=credit[148]drainingSchema=offset[migration]migration=nil
-migration=credit[256]drainingHeartbeat=drainingSchema[migration]drainingSchema,migration=nil,nil
-drainingSchema,drainingBudget=.55,credit[-630140]drainingRoster=offset[drainingBudget]drainingBudget=nil
-drainingBudget=credit[384]drainingRoot=drainingRoster[drainingBudget]drainingRoster,drainingBudget=nil,nil
-drainingBudget=credit[((-51543-913861)+648475)+(-399278-(-716472))]drainingRevision=drainingRoot[drainingBudget]drainingRoot,drainingBudget=nil,nil
-dirtyProfile=credit[184]drainingRoster=offset[dirtyProfile]dirtyProfile=nil
-dirtyProfile=credit[(-517378+1516276)-998665]drainingRoot=drainingRoster[dirtyProfile]drainingRoster,dirtyProfile=nil,nil
-dirtyProfile=credit[(736804-306675)+-430052]drainingBudget=drainingRoot[dirtyProfile]drainingRoot,dirtyProfile=nil,nil
-migration=dirtyChannel(drainingHeartbeat,offset,drainingSchema,drainingRevision,drainingBudget)drainingHeartbeat,drainingSchema,drainingRevision,drainingBudget=nil,nil,nil,nil
-entry=-16572241
-end
-end
-end
-else  if 10258652>entry then
-  if 10234292.5>entry then
-    if 10213230.5>entry then
-      
-        drainingHeartbeat=schema[-2048601]drainingRevision=stamp[channel[-1327133]]
-      drainingRoot=credit[-2058035]migration=drainingRevision[drainingRoot]drainingRevision,drainingRoot=nil,nil
-      drainingRevision=credit[-1977007]drainingRoster=stamp[channel[-365146]]drainingBudget=dirtyChannel(drainingRoster,offset,drainingHeartbeat)drainingRoster=nil
-      drainingRoot=drainingRevision..drainingBudget
-      drainingBudget,drainingRevision=nil,nil
-      drainingSchema=migration..drainingRoot
-      drainingRoot,migration=nil,nil
-      drainingBacklog=replica(drainingSchema)drainingSchema=nil
-      entry=nil
-    elseif entry<(-490131-(225264+(-550445+492936)))+10880724.5 then
-  
-    migration=stamp[channel[2]]drainingRevision=credit[303]drainingSchema=migration[drainingRevision]
-    migration,drainingRevision=nil,nil
-    drainingHeartbeat=drainingSchema
-    drainingSchema=nil
-    entry=-3945215
-  else packedCredit=credit[-1217533]drainingRoster=offset[packedCredit]packedCredit=nil
-  packedCredit=credit[381]drainingRoot=drainingRoster[packedCredit]drainingRoster,packedCredit=nil,nil
-  dirtyProfile=86400
-  drainingRoster=drainingSchema/dirtyProfile
-  dirtyProfile=nil
-  packedCredit=dirtyChannel(drainingRoot,offset,drainingRoster)drainingRoot,drainingRoster=nil,nil
-  drainingRoster=delta[frame(window(-7324),179590209652)]drainingRevision=packedCredit..drainingRoster
-  drainingRoster,packedCredit=nil,nil
-  drainingBacklog=replica(drainingRevision)drainingRevision=nil
-  entry=nil
-end
-else 
-  if entry<10247885.5 then
-    dirtyClaim,dirtyStamp,dirtyProfile,packedRoot=.55,credit[(809013+-969971)-(-161044)],credit[-1018905],credit[143]packedCredit={[dirtyStamp]=dirtyClaim;[packedRoot]=drainingBudget}alignedLease=stamp[channel[5]]dirtyClaim,dirtyStamp,packedRoot=nil,nil,nil
-  drainingWitness=dirtyChannel(alignedLease,offset,dirtyProfile,packedCredit)alignedLease,dirtyProfile,packedCredit=nil,nil,nil
-  packedCredit=stamp[channel[-2051282]]packedRoot=stamp[channel[2]]dirtyStamp=credit[300]alignedLease=packedRoot[dirtyStamp]packedRoot,dirtyStamp=nil,nil
-  packedRoot,dirtyClaim=credit[86],1
-  dirtyStamp={[packedRoot]=dirtyClaim}dirtyClaim,packedRoot=nil,nil
-  dirtyProfile=dirtyChannel(packedCredit,offset,drainingWitness,alignedLease,dirtyStamp)packedCredit,dirtyProfile,alignedLease,dirtyStamp=nil,nil,nil,nil
-  drainingWitness=nil
-  entry=1467695
-else drainingRoster=nil
+packedCredit=dirtyChannel(drainingRoot,offset,drainingRoster)drainingRoot,drainingRoster=nil,nil
+drainingRoster=delta[frame(window(-7324),179590209652)]drainingRevision=packedCredit..drainingRoster
+drainingRoster,packedCredit=nil,nil
+drainingBacklog=replica(drainingRevision)drainingRevision=nil
+entry=nil
+elseif entry<10247885 then
+  dirtyClaim,dirtyStamp,dirtyProfile,packedRoot=.55,credit[(809013+-969971)-(-161044)],credit[-1018905],credit[143]packedCredit={[dirtyStamp]=dirtyClaim;[packedRoot]=drainingBudget}alignedLease=stamp[channel[5]]dirtyClaim,dirtyStamp,packedRoot=nil,nil,nil
+drainingWitness=dirtyChannel(alignedLease,offset,dirtyProfile,packedCredit)alignedLease,dirtyProfile,packedCredit=nil,nil,nil
+packedCredit=stamp[channel[-2051282]]packedRoot=stamp[channel[2]]dirtyStamp=credit[300]alignedLease=packedRoot[dirtyStamp]packedRoot,dirtyStamp=nil,nil
+packedRoot,dirtyClaim=credit[86],1
+dirtyStamp={[packedRoot]=dirtyClaim}dirtyClaim,packedRoot=nil,nil
+dirtyProfile=dirtyChannel(packedCredit,offset,drainingWitness,alignedLease,dirtyStamp)packedCredit,dirtyProfile,alignedLease,dirtyStamp=nil,nil,nil,nil
+drainingWitness=nil
+entry=1467695
+elseif entry<10258652 then
+  drainingRoster=nil
 drainingBacklog=replica(drainingRoster)drainingRoster=nil
 entry=nil
-end
-end
-else if(473170+120320)+9700250.5>entry then
-  if entry<10274136.5 then
-    packedCredit=credit[(-379095+33452822)%8268348]drainingRevision=drainingRoot..packedCredit
-    packedCredit=nil
-    drainingBacklog=replica(drainingRevision)drainingRevision=nil
-    entry=nil
-  elseif entry<(-296631+1013278)+9571983 then
-  drainingGuard=stamp[channel[8]]alignedLease,lease=credit[-623531],credit[-2036085]drainingBudget=drainingGuard[lease]drainingGuard,lease=nil,nil
-  alignedCredit=credit[158]alignedCredit=drainingHeartbeat[alignedCredit]drainingGuard,lease=credit[389],-1527936
-  alignedCredit=dirtyChannel(alignedCredit,offset,drainingHeartbeat,packedProfile,alignedLease,drainingBudget,lease,drainingGuard)alignedLease,drainingBudget,lease,drainingGuard=nil,nil,nil,nil
-  drainingGuard,dirtyStack=alignedCredit,credit[309]alignedLease=offset[dirtyStack]lease=credit[(-857434+517555575)%4036704]dirtyStack=nil
-  dirtyStack=credit[(815168+1376579015)%(700152+14436045)]drainingBudget=alignedLease[dirtyStack]alignedLease,dirtyStack=nil,nil
-  alignedLease,packedBudget=-81275,(-823482+738380643.5)%6661383.5
-  dirtyStack=dirtyChannel(drainingBudget,offset,alignedLease,packedBudget)drainingBudget,alignedLease,packedBudget=nil,nil,nil
-  drainingGuard[lease]=dirtyStack
-  drainingGuard,lease,dirtyStack=nil,nil,nil
-  lease,dirtyStack,alignedLease=credit[-77568],alignedCredit,credit[161]packedBudget=offset[alignedLease]alignedLease=nil
-  alignedLease=credit[(-870302+1607567)+-737009]drainingGuard=packedBudget[alignedLease]packedBudget,alignedLease=nil,nil
-  packedBudget,alignedPartition,drainingBudget,dirtyClaim=-53923,0.5,-318620,0
-  alignedLease=dirtyChannel(drainingGuard,offset,packedBudget,drainingBudget,alignedPartition,dirtyClaim)drainingGuard,packedBudget,drainingBudget,alignedPartition,dirtyClaim=nil,nil,nil,nil,nil
-  dirtyStack[lease]=alignedLease
-  dirtyStack,lease,alignedLease=nil,nil,nil
-  lease,alignedPartition,alignedLease=credit[-1018191],credit[-1882909],alignedCredit
-  dirtyClaim=offset[alignedPartition]alignedPartition=nil
-  alignedPartition=credit[((-1042850+376437)+-308991)+975698]dirtyStack=dirtyClaim[alignedPartition]dirtyClaim,alignedPartition=nil,nil
-  drainingBudget,dirtyClaim=26,94
-  alignedPartition=dirtyChannel(dirtyStack,offset,dirtyClaim,drainingBudget)dirtyStack,dirtyClaim,drainingBudget=nil,nil,nil
-  alignedLease[lease]=alignedPartition
-  alignedLease,lease,alignedPartition=nil,nil,nil
-  alignedPartition,lease,alignedLease=drainingHeartbeat,credit[(-751661+710397)+(112804+((-549645+(-907589-(-757488)))-(-872075+((236342268414-751316)%2294726633)%13174318)))],alignedCredit
-  alignedPartition[lease]=alignedLease
-  alignedPartition,lease,alignedLease=nil,nil,nil
-  alignedCredit=nil
-  entry=-5380611
-else 
+elseif entry<10274136 then
+  packedCredit=credit[(-379095+33452822)%8268348]drainingRevision=drainingRoot..packedCredit
+packedCredit=nil
+drainingBacklog=replica(drainingRevision)drainingRevision=nil
+entry=nil
+elseif entry<(-296631+1013278)+9571983 then
+    drainingGuard=stamp[channel[8]]alignedLease,lease=credit[-623531],credit[-2036085]drainingBudget=drainingGuard[lease]drainingGuard,lease=nil,nil
+alignedCredit=credit[158]alignedCredit=drainingHeartbeat[alignedCredit]drainingGuard,lease=credit[389],-1527936
+alignedCredit=dirtyChannel(alignedCredit,offset,drainingHeartbeat,packedProfile,alignedLease,drainingBudget,lease,drainingGuard)alignedLease,drainingBudget,lease,drainingGuard=nil,nil,nil,nil
+drainingGuard,dirtyStack=alignedCredit,credit[309]alignedLease=offset[dirtyStack]lease=credit[(-857434+517555575)%4036704]dirtyStack=nil
+dirtyStack=credit[(815168+1376579015)%(700152+14436045)]drainingBudget=alignedLease[dirtyStack]alignedLease,dirtyStack=nil,nil
+alignedLease,packedBudget=-81275,(-823482+738380643.5)%6661383.5
+dirtyStack=dirtyChannel(drainingBudget,offset,alignedLease,packedBudget)drainingBudget,alignedLease,packedBudget=nil,nil,nil
+drainingGuard[lease]=dirtyStack
+drainingGuard,lease,dirtyStack=nil,nil,nil
+lease,dirtyStack,alignedLease=credit[-77568],alignedCredit,credit[161]packedBudget=offset[alignedLease]alignedLease=nil
+alignedLease=credit[(-870302+1607567)+-737009]drainingGuard=packedBudget[alignedLease]packedBudget,alignedLease=nil,nil
+packedBudget,alignedPartition,drainingBudget,dirtyClaim=-53923,0.5,-318620,0
+alignedLease=dirtyChannel(drainingGuard,offset,packedBudget,drainingBudget,alignedPartition,dirtyClaim)drainingGuard,packedBudget,drainingBudget,alignedPartition,dirtyClaim=nil,nil,nil,nil,nil
+dirtyStack[lease]=alignedLease
+dirtyStack,lease,alignedLease=nil,nil,nil
+lease,alignedPartition,alignedLease=credit[-1018191],credit[-1882909],alignedCredit
+dirtyClaim=offset[alignedPartition]alignedPartition=nil
+alignedPartition=credit[((-1042850+376437)+-308991)+975698]dirtyStack=dirtyClaim[alignedPartition]dirtyClaim,alignedPartition=nil,nil
+drainingBudget,dirtyClaim=26,94
+alignedPartition=dirtyChannel(dirtyStack,offset,dirtyClaim,drainingBudget)dirtyStack,dirtyClaim,drainingBudget=nil,nil,nil
+alignedLease[lease]=alignedPartition
+alignedLease,lease,alignedPartition=nil,nil,nil
+alignedPartition,lease,alignedLease=drainingHeartbeat,credit[(-751661+710397)+(112804+((-549645+(-907589-(-757488)))-(-872075+((236342268414-751316)%2294726633)%13174318)))],alignedCredit
+alignedPartition[lease]=alignedLease
+alignedPartition,lease,alignedLease=nil,nil,nil
+alignedCredit=nil
+entry=-5380611
+elseif entry<10293700 then
   dirtyProfile,entry=drainingSchema,1172528
-end
-else if((-1008403-(-268033+(-527898-(-199759))))+11178055.5)-461225>entry then
+elseif entry<10304600 then
   drainingBudget=nil
-  entry=14679704
-else dirtyStamp=credit[-1366120]drainingBudget=stamp[channel[4]]alignedLease=stamp[channel[1]]packedRoot=alignedLease[dirtyStamp]alignedLease,dirtyStamp=nil,nil
+entry=14679704
+elseif entry<12553993 then
+  dirtyStamp=credit[-1366120]drainingBudget=stamp[channel[4]]alignedLease=stamp[channel[1]]packedRoot=alignedLease[dirtyStamp]alignedLease,dirtyStamp=nil,nil
 vault=packedRoot
 packedRoot=nil
 stamp[packedProfile]=drainingBudget
 drainingBudget=nil
 entry=2075954
-end
-end
-end
-end
-end
-end
-else if 14645691.5>entry then
-    if 12892106.5>entry then
-  if-13494040.5>entry then
-    if entry<12658859 then
-      
-        if entry<12604059 then
-          if(11934924.5-30096)-(-671507)>entry then
-            drainingSchema=credit[((118359+-286575)-2115475641%(15279090-(-745181)))-(-440252)]drainingHeartbeat=offset[drainingSchema]drainingSchema=nil
-            drainingRevision=delta[frame(window(-6959),1441085610191)]migration=stamp[channel[1]]drainingRevision=drainingHeartbeat[drainingRevision]drainingSchema=replica(dirtyChannel(drainingRevision,offset,drainingHeartbeat,migration))drainingRevision,drainingHeartbeat,migration=nil,nil,nil
-            drainingBacklog=replica(dirtyWindow(drainingSchema))drainingSchema=nil
-            entry=nil
-          elseif entry<12597161 then
-          packedCredit=delta[frame(window(-6764),32416938275023)]drainingRevision=drainingRoster..packedCredit
-          packedCredit=nil
-          drainingBacklog=replica(drainingRevision)drainingRevision=nil
-          entry=nil
-        else 
-          drainingHeartbeat,drainingRevision,drainingSchema,migration,vault,drainingRoster=schema[(-599308+-433288)-(-1032597)],schema[4],schema[2],schema[3],2,credit[(1587798912-(-810408))%((1569931-981995)+7476070)]
-        packedCredit=migration/vault
-        vault=nil
-        dirtyProfile=drainingSchema+packedCredit
-        packedCredit=nil
-        packedCredit=stamp[channel[-248251]]drainingBudget=dirtyProfile/packedCredit
-        packedCredit,dirtyProfile=nil,nil
-        vault,dirtyProfile=1,credit[83]packedCredit=migration+vault
-        vault=nil
-        drainingRoot={[drainingRoster]=drainingBudget,[dirtyProfile]=packedCredit}drainingBudget,drainingRoster,packedCredit,dirtyProfile=nil,nil,nil,nil
-        dirtyStamp=credit[34]drainingRoster=stamp[channel[2]]packedProfile,dirtyProfile,vault,alignedLease,packedCredit=credit[221],drainingRoot,credit[360],credit[(-287003+1021112)-733948],credit[292]dirtyClaim=offset[alignedLease]alignedLease=nil
-        alignedLease=credit[294]packedRoot=dirtyClaim[alignedLease]dirtyClaim,alignedLease=nil,nil
-        drainingMigration=stamp[channel[3]]dirtyClaim=-drainingMigration
-        drainingMigration=nil
-        alignedLease=dirtyChannel(packedRoot,offset,drainingSchema,dirtyClaim)packedRoot,dirtyClaim=nil,nil
-        dirtyClaim,packedBudget=credit[105],credit[161]drainingMigration=offset[packedBudget]packedBudget=nil
-        packedBudget=credit[294]packedRoot=drainingMigration[packedBudget]drainingMigration,packedBudget=nil,nil
-        dirtyRoot=1
-        drainingMigration=migration+dirtyRoot
-        dirtyRoot=nil
-        alignedCredit=stamp[channel[3]]dirtyRoot=drainingRevision+alignedCredit
-        alignedCredit=nil
-        packedBudget=dirtyChannel(packedRoot,offset,drainingMigration,dirtyRoot)packedRoot,drainingMigration,dirtyRoot=nil,nil,nil
-        dirtyRoot,alignedCredit=credit[(2777491611%16483519-785287)%109927],8681141>=(2302400762-36567)%(-308269+16757375)drainingMigration=stamp[channel[4]]packedRoot=dirtyChannel(drainingMigration,offset,drainingRoot,alignedCredit)drainingMigration,alignedCredit=nil,nil
-        drainingGuard=stamp[channel[5]]alignedCredit,alignedPartition,drainingMigration=credit[-1680146],credit[-2019289],0
-        drainingWitness={[packedProfile]=drainingHeartbeat;[dirtyStamp]=alignedLease,[dirtyClaim]=packedBudget;[dirtyRoot]=packedRoot;[alignedCredit]=drainingMigration;[alignedPartition]=drainingGuard}packedProfile,alignedLease,dirtyStamp,packedBudget,dirtyClaim,packedRoot,dirtyRoot,drainingMigration,alignedCredit,drainingGuard,alignedPartition=nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil
-        drainingBudget=dirtyChannel(drainingRoster,offset,vault,drainingWitness)drainingRoster,vault,drainingWitness=nil,nil,nil
-        dirtyProfile[packedCredit]=drainingBudget
-        dirtyProfile,packedCredit,drainingBudget=nil,nil,nil
-        drainingWitness=credit[-112272]drainingBudget=stamp[channel[6]]dirtyProfile=drainingRoot[drainingWitness]drainingWitness=nil
-        drainingWitness=-253232
-        packedCredit=dirtyChannel(drainingBudget,offset,dirtyProfile,drainingWitness)drainingBudget,packedCredit,dirtyProfile,drainingWitness=nil,nil,nil,nil
-        drainingBacklog=replica(drainingRoot)entry=nil
-      end
-  else if entry<12622251 then
-  drainingRevision=credit[-102521]drainingSchema=drainingHeartbeat[drainingRevision]drainingRevision=nil
-    drainingBacklog=replica(drainingSchema)drainingSchema=nil
-    entry=nil
-  else drainingWitness,dirtyStamp=drainingBudget,entry
-  entry=drainingBudget and 7871343 or 3700631
-end
-end
-else 
-  if entry<(-1387465-(-787636))+13299501.5 then
-    if-13005004>entry then
-      drainingSchema,drainingHeartbeat,migration,drainingRoster=schema[2],schema[1],{},credit[(-209520+774222289)%3757343]drainingRoot=offset[drainingRoster]drainingRoster=nil
-    drainingRoster=delta[frame(window(-7004),14641500473663)]drainingRevision=drainingRoot[drainingRoster]drainingRoot,drainingRoster=nil,nil
-    dirtyProfile=delta[frame(window(-7353),24264031445120)]packedCredit={dirtyChannel(drainingRevision,offset,drainingHeartbeat,dirtyProfile)}drainingRoot,drainingRoster,drainingBudget=packedCredit[-1487238],packedCredit[1],packedCredit[-1114073]packedCredit,drainingRevision,dirtyProfile=nil,nil,nil
-    entry=13242121
-  elseif entry<12687872.5 then
-    
-      drainingRevision,drainingHeartbeat=schema[-1003406],schema[1]drainingBudget,migration=drainingRevision,schema[-1882019]drainingRoot=stamp[channel[-1195537]]
-  entry,drainingSchema=drainingRevision and 13154221 or 1673415,schema[2]
-else vault=credit[184]packedCredit=offset[vault]vault=nil
-vault=credit[(-587191+(1026406+-82832))-356068]dirtyProfile=packedCredit[vault]packedCredit,vault=nil,nil
-vault=credit[(1390358-675219)+-715077]drainingBudget=dirtyProfile[vault]dirtyProfile,vault=nil,nil
-drainingRoster,entry=drainingBudget,9593093
-end
-else
-  if 12714038.5>entry then
-    
-      entry=migration
-  migration=nil
-  entry=drainingRoster and 10794859 or 15220722
-  drainingRoster=nil
-else vault=credit[-1247370]packedCredit=offset[vault]vault=nil
-vault=credit[346]dirtyProfile=packedCredit[vault]packedCredit,vault=nil,nil
-vault=credit[123]drainingBudget=dirtyProfile[vault]dirtyProfile,vault=nil,nil
-drainingRoster=drainingBudget
-drainingBudget=nil
-entry=13081506
-end
-end
-end
-else 
-  if-14603574>entry then
-    if entry<(-996392-(-935530))+12824806.5 then
-     
-        if entry<12733213 then
-          drainingRoster=stamp[drainingHeartbeat]drainingRoot=credit[328]drainingRevision=drainingRoster[drainingRoot]drainingRoster,drainingRoot=nil,nil
-      entry=drainingRevision and 11960888 or 9149240
-      drainingRevision=nil
-    elseif entry<12742418 then
-        drainingRoot=credit[34]migration=stamp[drainingRevision]drainingSchema=migration[drainingRoot]migration,drainingRoot=nil,nil
-    drainingRoot=session()stamp[drainingRoot]=drainingSchema
-    drainingSchema=nil
-    drainingRoster=credit[-688030]migration=offset[drainingRoster]drainingRoster=nil
-    drainingRoster=credit[-66893]drainingSchema=migration[drainingRoster]migration,drainingRoster=nil,nil
-    migration=dirtyBudget(16126887,{drainingHeartbeat,channel[-697887],drainingRevision;drainingRoot},offset)drainingRoster=dirtyChannel(drainingSchema,offset,migration)drainingSchema,drainingRoster,migration=nil,nil,nil
-    drainingHeartbeat=dirtySchema(drainingHeartbeat)drainingHeartbeat=nil
-    drainingRevision=dirtySchema(drainingRevision)drainingRevision=nil
-    drainingRoot=dirtySchema(drainingRoot)drainingRoot=nil
-    entry=nil
-    drainingBacklog=replica()
-  else dirtyProfile,drainingBudget,drainingRoot=drainingRoster,credit[-426033],migration
-  dirtyProfile[drainingBudget]=drainingRoot
-  dirtyProfile,drainingBudget,drainingRoot=nil,nil,nil
-  entry=(-632345+28148437641%5632092783)%25244425
-end
-else if entry<12783598.5 then
-  
-    drainingRoot=stamp[channel[-1520454]]drainingRevision=stamp[channel[3]]vault=credit[(3191035224%12684466)%7234140]
-  drainingRoster=drainingRevision[vault]drainingRevision,vault=nil,nil
-  drainingRevision,dirtyProfile=credit[86],.96
-  vault={[drainingRevision]=dirtyProfile}dirtyProfile,drainingRevision=nil,nil
-  drainingBudget=dirtyChannel(drainingRoot,offset,drainingSchema,drainingRoster,vault)drainingRoot,drainingBudget,drainingRoster,vault=nil,nil,nil,nil
-  drainingSchema=nil
-  entry=16197948
-else alignedCredit,dirtyClaim,alignedLease=credit[350],drainingHeartbeat,drainingRevision
-dirtyClaim[alignedCredit]=alignedLease
-dirtyClaim,alignedCredit,alignedLease=nil,nil,nil
-dirtyClaim,alignedLease,alignedCredit=-305931,migration,credit[51]alignedLease[alignedCredit]=dirtyClaim
-alignedLease,alignedCredit,dirtyClaim=nil,nil,nil
-drainingWitness,dirtyClaim=credit[-696384],(-291133+332677)-41092
-packedRoot,drainingMigration,drainingSchema=credit[-172503],delta[frame(window(-6888),16833941274765)],credit[221]alignedCredit=stamp[channel[2]]packedCredit=credit[(581038+251166)-832175]vault=offset[packedRoot]packedRoot=nil
-packedRoot=credit[256]packedBudget=vault[packedRoot]vault,packedRoot=nil,nil
-dirtyRoot,vault=0.5,-655086.5
-packedRoot=dirtyChannel(packedBudget,offset,vault,dirtyRoot)packedBudget,vault,dirtyRoot=nil,nil,nil
-dirtyRoot,dirtyStamp=credit[-841860],credit[161]packedBudget=offset[dirtyStamp]dirtyStamp=nil
-dirtyStamp=credit[-1842486]vault=packedBudget[dirtyStamp]packedBudget,dirtyStamp=nil,nil
-packedBudget,packedProfile=0.5,0.5
-dirtyStamp=dirtyChannel(vault,offset,packedBudget,packedProfile)vault,packedBudget,packedProfile=nil,nil,nil
-packedProfile,drainingBudget=credit[((310120818869-(613086+-1126345))%(483754920673%((36998154293680%((816288+31120163565698)%345779630574))%((-665302+481683588962)%(2141883833-(598073+444260))))))%(((-1943037-(-979893))-(-273945))+10842432)-327374],credit[161]vault=offset[drainingBudget]drainingBudget=nil
-drainingBudget=credit[-206116]packedBudget=vault[drainingBudget]vault,drainingBudget=nil,nil
-vault=0
-drainingBudget=dirtyChannel(packedBudget,offset,dirtyClaim,vault)packedBudget,vault=nil,nil
-drainingGuard=credit[-2010408]alignedPartition=offset[drainingGuard]vault=credit[-1222510]drainingGuard=nil
-drainingGuard=credit[((118542520%13095728+-1578304)+1705757)-808177]dirtyProfile=alignedPartition[drainingGuard]alignedPartition,drainingGuard=nil,nil
-drainingGuard=credit[264]packedBudget=dirtyProfile[drainingGuard]dirtyProfile,drainingGuard=nil,nil
-dirtyProfile,drainingGuard,alignedPartition=-1142659,credit[75],credit[-1646107]drainingRoster={[drainingSchema]=drainingMigration,[packedCredit]=packedRoot;[dirtyRoot]=dirtyStamp,[packedProfile]=drainingBudget,[vault]=packedBudget;[drainingGuard]=dirtyProfile;[alignedPartition]=migration}drainingMigration,drainingSchema,packedRoot,packedCredit,dirtyStamp,dirtyRoot,drainingBudget,packedProfile,packedBudget,vault,dirtyProfile,drainingGuard,alignedPartition=nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil
-alignedLease=dirtyChannel(alignedCredit,offset,drainingWitness,drainingRoster)alignedCredit,drainingWitness,drainingRoster=nil,nil,nil
-packedBudget,alignedCredit=credit[-384610],credit[297]drainingRoster=stamp[channel[5]]vault=offset[packedBudget]alignedPartition=-1735984
-packedBudget=nil
-packedBudget=credit[-987936]dirtyProfile=vault[packedBudget]vault,packedBudget=nil,nil
-packedBudget=credit[62]drainingGuard=dirtyProfile[packedBudget]dirtyProfile,packedBudget=nil,nil
-drainingWitness=dirtyChannel(drainingRoster,offset,alignedLease,alignedCredit,alignedPartition,drainingGuard)drainingRoster,drainingWitness,alignedCredit,alignedPartition,drainingGuard=nil,nil,nil,nil,nil
-alignedCredit,drainingGuard,alignedPartition=-1200777,credit[323],(342452-((511455+359269)+738125512)%((((-476651-(-669693))+-743483)+1440484)+3037767))+225580
-drainingGuard=drainingHeartbeat[drainingGuard]drainingGuard=dirtyChannel(drainingGuard,offset,drainingHeartbeat,alignedLease,alignedPartition,alignedCredit)alignedPartition,alignedCredit=nil,nil
-alignedPartition,drainingWitness=credit[-1871594],credit[166]drainingWitness=drainingHeartbeat[drainingWitness]packedBudget,drainingRoster=286,(113664171-658115)%5650299
-drainingWitness=dirtyChannel(drainingWitness,offset,drainingHeartbeat,drainingGuard,drainingRoster,packedBudget)alignedCredit=drainingHeartbeat
-drainingRoster,packedBudget=nil,nil
-alignedCredit[alignedPartition]=drainingWitness
-alignedCredit,alignedPartition,drainingWitness=nil,nil,nil
-alignedCredit=credit[164]alignedPartition=drainingHeartbeat[alignedCredit]alignedCredit=nil
-alignedCredit=credit[171]drainingWitness=alignedPartition[alignedCredit]alignedPartition,alignedCredit=nil,nil
-drainingRoster=credit[309]packedBudget=offset[drainingRoster]alignedCredit=credit[(-756743-(-583738))+(234696-(-762974-(-824636)))]drainingRoster=nil
-drainingRoster=credit[256]alignedPartition=packedBudget[drainingRoster]packedBudget,drainingRoster=nil,nil
-dirtyProfile,packedBudget=0,0.5
-drainingRoster=dirtyChannel(alignedPartition,offset,packedBudget,dirtyProfile)alignedPartition,packedBudget,dirtyProfile=nil,nil,nil
-drainingWitness[alignedCredit]=drainingRoster
-drainingWitness,alignedCredit,drainingRoster=nil,nil,nil
-drainingWitness=credit[164]alignedCredit=drainingHeartbeat[drainingWitness]drainingWitness=nil
-drainingWitness=credit[171]drainingRoster=alignedCredit[drainingWitness]alignedCredit,drainingWitness=nil,nil
-drainingWitness,packedBudget=credit[-61198],credit[-1998385]dirtyProfile=offset[packedBudget]packedBudget=nil
-packedBudget=credit[172]alignedCredit=dirtyProfile[packedBudget]dirtyProfile,packedBudget=nil,nil
-alignedPartition,dirtyProfile=-1326530,0.5
-packedBudget=dirtyChannel(alignedCredit,offset,dirtyProfile,alignedPartition)alignedCredit,dirtyProfile,alignedPartition=nil,nil,nil
-drainingRoster[drainingWitness]=packedBudget
-drainingRoster,drainingWitness,packedBudget=nil,nil,nil
-drainingRoster,alignedPartition=credit[(508143-(-527486))+-1035306],-1073800
-packedBudget=stamp[channel[(177096+-584649)-(-407559)]]drainingRoster=drainingHeartbeat[drainingRoster]dirtyProfile=((-212052+-1174810)-(-807776))-(-579088)drainingRoster=dirtyChannel(drainingRoster,offset,drainingHeartbeat,alignedLease,alignedPartition,dirtyProfile)alignedPartition,dirtyProfile=nil,nil
-alignedPartition,dirtyProfile,alignedCredit=(-662489-(-304412))-(-358092),-2041102,8277284>2380928
-drainingWitness=dirtyChannel(packedBudget,offset,drainingHeartbeat,drainingRoster,dirtyProfile,alignedPartition,alignedCredit)packedBudget,drainingWitness,drainingRoster,dirtyProfile,alignedPartition,alignedCredit=nil,nil,nil,nil,nil,nil
-alignedCredit,dirtyProfile=credit[323],(-508412-(-583238))-74823
-alignedCredit=drainingHeartbeat[alignedCredit]alignedPartition=2
-alignedCredit=dirtyChannel(alignedCredit,offset,drainingHeartbeat,alignedLease,alignedPartition,dirtyProfile)alignedPartition,dirtyProfile=nil,nil
-drainingRoster=delta[frame(window(-6875),25160112869391)]dirtyProfile,alignedPartition=alignedCredit,credit[221]dirtyProfile[alignedPartition]=drainingRoster
-dirtyProfile,alignedPartition,drainingRoster=nil,nil,nil
-alignedPartition,drainingWitness=credit[323],4
-alignedPartition=drainingHeartbeat[alignedPartition]dirtyProfile=56
-alignedPartition=dirtyChannel(alignedPartition,offset,drainingHeartbeat,alignedLease,dirtyProfile,drainingWitness)dirtyProfile,drainingWitness=nil,nil
-drainingRoster=credit[(347810+-537565)+(-248682-(-1368655-(320436+-1250417)))]drainingRoster=drainingHeartbeat[drainingRoster]drainingWitness=((345499266%2058943-889038)-729817)-36874
-drainingRoster=dirtyChannel(drainingRoster,offset,drainingHeartbeat,alignedPartition,drainingWitness)drainingRoster,alignedPartition,drainingWitness=nil,nil,nil
-packedBudget=(686690+-898830)-(-212190)drainingWitness=stamp[channel[7]]vault=stamp[channel[8]]dirtyProfile=packedBudget+vault
-vault,packedBudget=nil,nil
-drainingRoster,packedBudget=credit[323],5
-drainingRoster=drainingHeartbeat[drainingRoster]drainingRoster=dirtyChannel(drainingRoster,offset,drainingHeartbeat,alignedLease,dirtyProfile,packedBudget)dirtyProfile,packedBudget=nil,nil
-dirtyProfile=(-246550+1234868)-988268
-vault=stamp[channel[-892536]]packedBudget=dirtyProfile+vault
-vault,dirtyProfile=nil,nil
-alignedPartition=dirtyChannel(drainingWitness,offset,drainingHeartbeat,drainingRoster,packedBudget)drainingWitness,alignedPartition,drainingRoster,packedBudget=nil,nil,nil,nil
-alignedPartition,drainingRoster,drainingWitness=38,credit[323],(800204+1746600618)%11496058
-drainingRoster=drainingHeartbeat[drainingRoster]drainingRoster=dirtyChannel(drainingRoster,offset,drainingHeartbeat,alignedLease,alignedPartition,drainingWitness)alignedPartition,drainingWitness=nil,nil
-drainingWitness,packedBudget=(-1802+771317051)%6707089,credit[144]packedBudget=drainingHeartbeat[packedBudget]packedBudget=dirtyChannel(packedBudget,offset,drainingHeartbeat,drainingRoster,drainingWitness)packedBudget,drainingRoster,drainingWitness=nil,nil,nil
-packedBudget=credit[-373294]drainingRoster=drainingHeartbeat[packedBudget]packedBudget=nil
-packedBudget=credit[389]drainingWitness=drainingRoster[packedBudget]drainingRoster,packedBudget=nil,nil
-entry=drainingWitness and((68943196783039%883887350982)%4149700433)%18501688 or 9139662
-drainingWitness=nil
-end
-end
-else  
-  if 12799089.5>entry then
-    entry=drainingRevision and 11981441 or 8913912
-  drainingRevision=nil
+elseif entry<12799089 then
+  entry=drainingRevision and 11981441 or 8913912
+drainingRevision=nil
 elseif 12828220>entry then
-  drainingBacklog=replica(drainingHeartbeat)entry=nil
-else migration=stamp[channel[(2933501186%16292375+-1687783)+814098]]drainingHeartbeat,drainingRevision=schema[(261080+2626258961)%12331080],credit[272]drainingSchema=migration[drainingRevision]migration,drainingRevision=nil,nil
+    drainingBacklog=replica(drainingHeartbeat)entry=nil
+elseif entry<12892106 then
+  migration=stamp[channel[(2933501186%16292375+-1687783)+814098]]drainingHeartbeat,drainingRevision=schema[(261080+2626258961)%12331080],credit[272]drainingSchema=migration[drainingRevision]migration,drainingRevision=nil,nil
 entry=drainingSchema and 1057862 or 5723083
-end
-end
-end
-else if entry<-13070854.5 then
-  if 12978277>entry then
-    if entry>-14140016 then
-      if entry<12976970 then
-        dirtyClaim=credit[88]drainingMigration=offset[dirtyClaim]dirtyClaim=nil
-        dirtyClaim=dirtyChannel(drainingMigration,offset,drainingBudget)drainingMigration=nil
-        drainingMigration=credit[-127746]dirtyProfile=dirtyClaim~=drainingMigration
-        drainingMigration,dirtyClaim=nil,nil
-        drainingRoot=dirtyProfile
-        dirtyProfile=nil
-        entry=4731314
-      else 
-        drainingRoot,drainingRevision=credit[347],credit[308]drainingRevision=migration[drainingRevision]drainingRevision=dirtyChannel(drainingRevision,offset,migration,drainingRoot)drainingRoot=nil
-      drainingSchema,entry=drainingRevision,drainingRevision and-13065832 or 9700446
-      drainingRevision=nil
-    end
-else if entry<12903223 then
-  alignedLease,drainingPartition,revision,packedBudget=credit[161],credit[221],credit[11],credit[360]drainingGuard=stamp[channel[5]]dirtyStack=offset[alignedLease]drainingWitness=credit[105]alignedLease=nil
-  alignedLease=credit[-1428034]shard=dirtyStack[alignedLease]dirtyStack,alignedLease=nil,nil
-  dirtyClaim=1
-  alignedPartition=stamp[lease]alignedCredit,dirtyStack=-1690762,1
-  drainingMigration=-alignedPartition
-  alignedPartition=nil
-  alignedLease=dirtyChannel(shard,offset,dirtyStack,alignedCredit,dirtyClaim,drainingMigration)shard,dirtyStack,alignedCredit,dirtyClaim,drainingMigration=nil,nil,nil,nil,nil
-  alignedCredit=credit[75]dirtyClaim=stamp[packedProfile]drainingMigration=credit[96]shard=stamp[dirtyProfile]entry=shard and(-15860+2408031539)%14548883 or 14227848
-  shard=nil
-elseif(-1006517+2829969797.5)%23082333.5>entry then
-drainingRoster,drainingRoot=dirtyProfile(vault,drainingRoster)entry=drainingRoster and-18225288 or 10323237
-else migration,drainingRevision=schema[(517854+186164743452%1756279579)%13935758],schema[4]entry,drainingSchema,drainingHeartbeat=drainingRevision and 3153366 or 10133497,schema[(10441882911%120063837)%390826],schema[1]
-end
-end
-else if(-1440509-(-520079))+(829110+13121014.5)>entry then
-  if entry<12994326 then
-    entry=drainingRoster and 34726 or 4000472
-    drainingRoster=nil
-  elseif entry<13015589 then
- 
-    drainingHeartbeat=session()
-  stamp[drainingHeartbeat]=schema[-1700811]drainingSchema,drainingRoot=schema[2],credit[(820458-968292)+148137]drainingRevision=stamp[drainingHeartbeat]migration=drainingRevision[drainingRoot]drainingRevision,drainingRoot=nil,nil
-  entry=migration and(903149+510143125)%8263146 or(-174079+4553199393)%(23827610-(-207542))migration=nil
-else drainingRevision,drainingHeartbeat=.03928,schema[-2006995]migration=drainingHeartbeat<=drainingRevision
+elseif entry<13039941 then
+  drainingHeartbeat=nil
 drainingRevision=nil
-entry=migration and 12242312 or 3465710
-migration=nil
-end
-else if entry<13038680 then
-  entry=alignedVault
-  alignedVault=nil
-  drainingOffset=credit[225]drainingOffset=packedFrame[drainingOffset]drainingOffset=dirtyChannel(drainingOffset,offset,packedFrame,alignedClaim,drainingWitness)packedFrame,alignedClaim,drainingWitness=nil,nil,nil
-  alignedStamp,entry=drainingOffset,-14589608
-else entry=drainingRevision and 2855051 or 2089137
-drainingRevision=nil
-end
-end
-end
-else  if entry<13052284 then
-  if entry<13039941 then
-    drainingHeartbeat=nil
-    drainingRevision=nil
-    drainingBacklog=replica()entry=nil
-  elseif(14065771.5-748275)-274352>entry then
-  dirtyMigration=credit[-1305777]drainingPartition=offset[dirtyMigration]dirtyMigration=nil
-  alignedCredit=drainingPartition
-  drainingPartition=nil
-  entry=(1851935663-(-522115-(-41252)))%8737829
-else drainingWitness,packedCredit,dirtyStamp,packedProfile=drainingRoster,vault,drainingRoot,credit[143]dirtyStamp[packedProfile]=drainingWitness
+drainingBacklog=replica()entry=nil
+elseif(14065771.5-748275)-274352>entry then
+    dirtyMigration=credit[-1305777]drainingPartition=offset[dirtyMigration]dirtyMigration=nil
+alignedCredit=drainingPartition
+drainingPartition=nil
+entry=(1851935663-(-522115-(-41252)))%8737829
+elseif entry<13052284 then
+  drainingWitness,packedCredit,dirtyStamp,packedProfile=drainingRoster,vault,drainingRoot,credit[143]dirtyStamp[packedProfile]=drainingWitness
 dirtyStamp,packedProfile,drainingWitness=nil,nil,nil
 packedCredit=nil
 drainingRoot=nil
 entry=4109797
-end
-else if entry<13069905 then
+elseif entry<13069905 then
   drainingHeartbeat=schema[1]drainingSchema=stamp[channel[1]]migration=dirtyChannel(drainingSchema,offset,drainingHeartbeat)drainingSchema=nil
-  entry=migration and 603940 or-12362199
-else vault=stamp[channel[(350328776-117061)%11297152]]drainingBudget=credit[-873161]drainingRevision={[drainingRoot]=drainingRoster,[drainingBudget]=vault}drainingRoster,drainingRoot,vault,drainingBudget=nil,nil,nil,nil
+entry=migration and 603940 or-12362199
+elseif entry<14645691 then
+  vault=stamp[channel[(350328776-117061)%11297152]]drainingBudget=credit[-873161]drainingRevision={[drainingRoot]=drainingRoster,[drainingBudget]=vault}drainingRoster,drainingRoot,vault,drainingBudget=nil,nil,nil,nil
 drainingSchema=dirtyChannel(drainingHeartbeat,offset,migration,drainingRevision)drainingHeartbeat,drainingSchema,migration,drainingRevision=nil,nil,nil,nil
 drainingBacklog=replica()entry=nil
-end
-end
-end
-end
-else if entry<15570796 then
-  
-     
-  if entry<14803712 then
-    if-15142926>entry then
-      if entry<14715894 then
-        if entry<14675676.5 then
-          if 14662236.5>entry then
-            entry,lease=4558908,-107824
-            dirtyShard=lease
-          elseif entry<(-1020582+16717393.5)-1029051 then
-          
-            drainingBudget=stamp[drainingHeartbeat]dirtyProfile=credit[3]vault=drainingBudget[dirtyProfile]
-          drainingBudget,dirtyProfile=nil,nil
-          drainingSchema=vault
-          vault=nil
-          entry=-14372715
-        else dirtyProfile,packedRoot,dirtyStamp=credit[360],credit[326],credit[221]drainingWitness=stamp[channel[(191083+146623719)%734074]]dirtyClaim,packedBudget=credit[105],credit[161]drainingMigration=offset[packedBudget]packedBudget=nil
-        packedBudget=credit[(98623128810%(467700176-288938))%5984212]alignedLease=drainingMigration[packedBudget]drainingMigration,packedBudget=nil,nil
-        packedBudget=dirtyChannel(alignedLease,offset,migration,migration)alignedLease=nil
-        drainingMigration,alignedCredit,alignedLease,dirtyRoot=((-888196-(-299353))-(-553056))-(-35788),credit[(619781+-845537)-(-225899)],credit[(114660+834115071)%(462225965%11669123)],credit[-1410349]packedProfile={[dirtyStamp]=packedRoot,[dirtyClaim]=packedBudget;[alignedLease]=drainingMigration,[dirtyRoot]=vault;[alignedCredit]=drainingSchema}packedRoot,dirtyStamp,packedBudget,dirtyClaim,drainingMigration,alignedLease,dirtyRoot,alignedCredit=nil,nil,nil,nil,nil,nil,nil,nil
-        drainingBudget=dirtyChannel(drainingWitness,offset,dirtyProfile,packedProfile)drainingWitness,dirtyProfile,packedProfile=nil,nil,nil
-        dirtyProfile=credit[-363396]packedProfile=offset[dirtyProfile]dirtyProfile=nil
-        alignedLease=credit[-2336]dirtyRoot=drainingRoster[alignedLease]alignedLease=nil
-        alignedLease={dirtyChannel(packedProfile,offset,dirtyRoot)}drainingWitness,alignedCredit,dirtyProfile=alignedLease[2],alignedLease[3],alignedLease[-915235]alignedLease,packedProfile,dirtyRoot=nil,nil,nil
-        entry=-6947530
-      end
-  else if 14697036>entry then
-  drainingHeartbeat=nil
-    drainingSchema=nil
-    migration=nil
-    drainingRevision=nil
-    entry=nil
-    drainingBacklog=replica()
-  else packedRoot,entry=nil,6715002
-  dirtyRoot=packedRoot
-end
-end
-else if entry<14734210 then
-  if-16003309.5>entry then
-    drainingHeartbeat=nil
-    drainingSchema=nil
-    migration=nil
-    drainingRevision=nil
-    drainingRoot=nil
-    drainingRoster=nil
-    entry=nil
-    drainingBacklog=replica()
-  elseif entry<-16030422 then
-  entry=alignedCredit
-  alignedCredit=nil
-  entry=alignedPartition and 7220955 or 12364645
-  alignedPartition=nil
-  else
-  dirtyStamp=stamp[channel[1]]packedRoot=dirtyChannel(dirtyStamp,offset,drainingRevision,migration,packedCredit)
-  dirtyStamp,packedRoot=nil,nil
-  entry=5973548
-end
-else 
-  if entry<14739512.5 then
-    drainingRevision=credit[(874867+1447711460)%((-893786+533032514)%9874706)]migration=offset[drainingRevision]drainingRevision=nil
-  drainingRoot=stamp[channel[(-76714-324632)+401348]]drainingRoster=stamp[channel[((358442-341358)-(-764842))-781921]]drainingRevision=dirtyChannel(migration,offset,drainingRoot,drainingRoster)migration,drainingRevision,drainingRoot,drainingRoster=nil,nil,nil,nil
-  entry=4556899
-else alignedProfile=stamp[channel[7]]alignedBacklog=credit[(((170258-(-891991))-((316474037057-(-961324))%1818895242)%(2554439496%13966501))-(-387253))+-557058]alignedOffset=dirtyChannel(alignedProfile,offset,alignedBacklog)alignedProfile,alignedBacklog=nil,nil
-entry,shard=11517592,alignedOffset
-end
-end
-end
-else   if entry<((1047823+-1718608)+190418160)%24999262.5 then
+elseif entry<14752500 then
   packedBudget=credit[184]alignedLease=offset[packedBudget]packedBudget=nil
-  packedBudget=credit[(-539402+(760872+-1249519))-(-340157+-687918)]packedProfile=alignedLease[packedBudget]alignedLease,packedBudget=nil,nil
-  packedBudget=credit[271]dirtyClaim=packedProfile[packedBudget]packedProfile,packedBudget=nil,nil
-  drainingMigration,entry=dirtyClaim,7476595
+packedBudget=credit[(-539402+(760872+-1249519))-(-340157+-687918)]packedProfile=alignedLease[packedBudget]alignedLease,packedBudget=nil,nil
+packedBudget=credit[271]dirtyClaim=packedProfile[packedBudget]packedProfile,packedBudget=nil,nil
+drainingMigration,entry=dirtyClaim,7476595
 elseif entry<((76701-856173245%5782842)+757066)+14233373 then
-
-  drainingRevision=credit[-462764]drainingRoster=offset[drainingRevision]drainingRevision=nil
+  
+    drainingRevision=credit[-462764]drainingRoster=offset[drainingRevision]drainingRevision=nil
 vault=stamp[channel[6]]packedProfile,dirtyProfile=credit[231],credit[24]drainingWitness=vault[packedProfile]vault,packedProfile=nil,nil
 packedProfile=delta[frame(window(-6728),18842058769360)]packedCredit=drainingWitness..packedProfile
 packedProfile,drainingWitness=nil,nil
@@ -3315,235 +2058,186 @@ packedCredit,dirtyProfile=nil,nil
 drainingRevision=dirtyChannel(drainingRoster,offset,drainingBudget)drainingRoster,drainingRevision,drainingBudget=nil,nil,nil
 entry=nil
 drainingBacklog=replica()
-else 
+elseif entry<14803712 then
   drainingSchema=delta[frame(window(-7098),29645133935906)]drainingHeartbeat=stamp[channel[1]]drainingSchema=drainingHeartbeat[drainingSchema]
 drainingSchema=dirtyChannel(drainingSchema,offset,drainingHeartbeat)drainingSchema,drainingHeartbeat=nil,nil
 drainingBacklog=replica()entry=nil
-end
-end
-else if entry<14935499 then
- 
-    if entry<14870317 then
-      if entry<14845876 then
-       
-          if 14810753.5>entry then
-            drainingSchema=stamp[channel[1]]drainingHeartbeat=schema[-501279]migration=dirtyChannel(drainingSchema,offset,drainingHeartbeat)drainingSchema=nil
-        drainingRoot=262
-        drainingRevision,drainingSchema=304,668
-        drainingRoster=stamp[channel[2]]dirtyProfile=credit[360]vault,drainingWitness,dirtyClaim,packedProfile=credit[-468323],credit[219],credit[309],credit[-676827]packedRoot=offset[dirtyClaim]dirtyClaim=nil
-        dirtyClaim=credit[(61841-(-735977))-797562]dirtyStamp=packedRoot[dirtyClaim]packedRoot,dirtyClaim=nil,nil
-        alignedLease,packedRoot=(1607552-771031)+-836520.5,0.5
-        dirtyClaim=dirtyChannel(dirtyStamp,offset,packedRoot,alignedLease)dirtyStamp,packedRoot,alignedLease=nil,nil,nil
-        drainingMigration=credit[-1798677]dirtyStamp=offset[drainingMigration]alignedLease=credit[34]drainingMigration=nil
-        drainingMigration=credit[(176845+-384074)+207401]packedRoot=dirtyStamp[drainingMigration]dirtyStamp,drainingMigration=nil,nil
-        packedBudget,dirtyStamp=(-1007407+617743150%3247892)+363737.5,0.5
-        drainingMigration=dirtyChannel(packedRoot,offset,dirtyStamp,packedBudget)packedRoot,dirtyStamp,packedBudget=nil,nil,nil
-        packedBudget,dirtyRoot=credit[105],credit[(-42232-481334)+523727]packedRoot=offset[dirtyRoot]dirtyRoot=nil
-        dirtyRoot=credit[294]dirtyStamp=packedRoot[dirtyRoot]packedRoot,dirtyRoot=nil,nil
-        alignedPartition=12
-        alignedCredit=drainingRevision+alignedPartition
-        alignedPartition=nil
-        alignedPartition=18
-        packedRoot=alignedCredit+alignedPartition
-        alignedPartition,alignedCredit=nil,nil
-        dirtyRoot=dirtyChannel(dirtyStamp,offset,drainingSchema,packedRoot)dirtyStamp,packedRoot=nil,nil
-        alignedCredit,dirtyStamp,packedRoot=credit[143],(-168242-(-387212))-218969,credit[-1756037]packedCredit={[vault]=drainingWitness,[packedProfile]=dirtyClaim;[alignedLease]=drainingMigration,[packedBudget]=dirtyRoot;[packedRoot]=dirtyStamp;[alignedCredit]=migration}drainingWitness,vault,dirtyClaim,packedProfile,drainingMigration,alignedLease,dirtyRoot,packedBudget,dirtyStamp,packedRoot,alignedCredit=nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil
-        drainingBudget=dirtyChannel(drainingRoster,offset,dirtyProfile,packedCredit)drainingRoster,dirtyProfile,packedCredit=nil,nil,nil
-        dirtyRoot,alignedCredit=credit[(-843347+180979)-(-662552)],12
-        packedCredit=stamp[channel[-1444447]]drainingRoster=credit[297]packedBudget=offset[dirtyRoot]dirtyRoot=nil
-        dirtyRoot=credit[-941800]dirtyStamp=packedBudget[dirtyRoot]packedBudget,dirtyRoot=nil,nil
-        dirtyRoot=credit[62]packedRoot=dirtyStamp[dirtyRoot]dirtyStamp,dirtyRoot=nil,nil
-        dirtyProfile=dirtyChannel(packedCredit,offset,drainingBudget,drainingRoster,alignedCredit,packedRoot)packedCredit,dirtyProfile,drainingRoster,alignedCredit,packedRoot=nil,nil,nil,nil,nil
-        packedCredit,drainingMigration=credit[221],credit[161]packedRoot=stamp[channel[2]]dirtyStamp,dirtyRoot,drainingRoster=credit[-23283],credit[44],credit[-1233476]alignedLease=offset[drainingMigration]drainingMigration=nil
-        drainingMigration=credit[-258028]packedBudget=alignedLease[drainingMigration]alignedLease,drainingMigration=nil,nil
-        drainingMigration=dirtyChannel(packedBudget,offset,drainingSchema,drainingRevision)packedBudget=nil
-        alignedLease,packedProfile,packedBudget=1,credit[-1741659],credit[-1708480]dirtyProfile={[packedCredit]=dirtyRoot;[dirtyStamp]=drainingMigration,[packedBudget]=alignedLease;[packedProfile]=drainingBudget}dirtyRoot,packedCredit,drainingMigration,dirtyStamp,alignedLease,packedBudget,packedProfile=nil,nil,nil,nil,nil,nil,nil
-        alignedCredit=dirtyChannel(packedRoot,offset,drainingRoster,dirtyProfile)packedRoot,drainingRoster,dirtyProfile=nil,nil,nil
-        drainingRoster=26
-        dirtyProfile=credit[(193676-666856)+473358]dirtyProfile=drainingHeartbeat[dirtyProfile]dirtyProfile=dirtyChannel(dirtyProfile,offset,drainingHeartbeat,alignedCredit,drainingRoster)dirtyProfile,drainingRoster=nil,nil
-        packedRoot=credit[360]drainingRoster=stamp[channel[2]]dirtyRoot,packedBudget=credit[161],credit[221]packedCredit=offset[dirtyRoot]alignedLease,dirtyStamp=delta[frame(window(-6940),34959940538995)],credit[-454416]dirtyRoot=nil
-        dirtyRoot=credit[-1542548]drainingMigration=packedCredit[dirtyRoot]packedCredit,dirtyRoot=nil,nil
-        packedCredit,dirtyClaim=-1817203,(2477816329%14834185+-214368)-293061
-        dirtyRoot=dirtyChannel(drainingMigration,offset,packedCredit,dirtyClaim)drainingMigration,packedCredit,dirtyClaim=nil,nil,nil
-        dirtyClaim,vault=credit[105],credit[161]drainingMigration=offset[vault]vault=nil
-        vault=credit[256]packedCredit=drainingMigration[vault]drainingMigration,vault=nil,nil
-        drainingWitness,alignedPartition,drainingMigration=-240863,-10,0
-        vault=dirtyChannel(packedCredit,offset,drainingMigration,drainingRoot,drainingWitness,alignedPartition)packedCredit,drainingMigration,drainingWitness,alignedPartition=nil,nil,nil,nil
-        alignedPartition=credit[143]packedProfile={[packedBudget]=alignedLease,[dirtyStamp]=dirtyRoot;[dirtyClaim]=vault,[alignedPartition]=alignedCredit}alignedLease,packedBudget,dirtyRoot,dirtyStamp,vault,dirtyClaim,alignedPartition=nil,nil,nil,nil,nil,nil,nil
-        dirtyProfile=dirtyChannel(drainingRoster,offset,packedRoot,packedProfile)drainingRoster,packedRoot,packedProfile=nil,nil,nil
-        packedProfile,drainingRoster=credit[-1540257],-12399247>=9129363
-        packedProfile=drainingHeartbeat[packedProfile]packedRoot=(2893608713%66054839)%(2414450-442205)packedProfile=dirtyChannel(packedProfile,offset,drainingHeartbeat,dirtyProfile,packedRoot,drainingRoster)packedProfile,packedRoot,drainingRoster=nil,nil,nil
-        dirtyRoot,dirtyClaim=credit[-838063],credit[105]drainingRoster=stamp[channel[(971035+2249565977)%13238453]]dirtyStamp=offset[dirtyRoot]packedProfile=credit[(720632912-284567)%16007733]dirtyRoot=nil
-        dirtyRoot=credit[172]vault=dirtyStamp[dirtyRoot]dirtyStamp,dirtyRoot=nil,nil
-        dirtyStamp,packedBudget=-1406355,1
-        dirtyRoot=dirtyChannel(vault,offset,dirtyStamp,packedBudget)vault,dirtyStamp,packedBudget=nil,nil,nil
-        dirtyStamp,vault,packedBudget=(621780+(-291153-1963147446%15578486))+-72416,credit[-1046129],credit[75]alignedPartition={[dirtyClaim]=dirtyRoot,[packedBudget]=dirtyStamp,[vault]=dirtyProfile}dirtyRoot,dirtyClaim,dirtyStamp,packedBudget,vault=nil,nil,nil,nil,nil
-        packedRoot=dirtyChannel(drainingRoster,offset,packedProfile,alignedPartition)drainingRoster,packedProfile,alignedPartition=nil,nil,nil
-        alignedPartition=stamp[channel[4]]packedBudget,dirtyStamp=20,20
-        vault,drainingRoster=20,20
-        packedProfile=dirtyChannel(alignedPartition,offset,packedRoot,drainingRoster,vault,packedBudget,dirtyStamp)alignedPartition,packedProfile,drainingRoster,vault,packedBudget,dirtyStamp=nil,nil,nil,nil,nil,nil
-        drainingRoster=(613919-916669)-(-302764)dirtyStamp=stamp[channel[(-688972+1353)+687622]]vault=credit[-2047117]packedBudget=dirtyChannel(dirtyStamp,offset,packedRoot,vault,drainingRoster)dirtyStamp,packedBudget,vault,drainingRoster=nil,nil,nil,nil
-        packedBudget,drainingRoster=1,credit[-1017061]drainingRoster=drainingHeartbeat[drainingRoster]vault=52
-        drainingRoster=dirtyChannel(drainingRoster,offset,drainingHeartbeat,packedRoot,vault,packedBudget)vault,packedBudget=nil,nil
-        packedProfile,packedBudget=-1812066,drainingHeartbeat
-        vault,dirtyRoot=credit[-1933816],-704286
-        dirtyClaim=drainingRoot-dirtyRoot
-        dirtyRoot=nil
-        dirtyRoot=(782011222-(-99825))%(114820+4112807)alignedPartition=dirtyClaim-dirtyRoot
-        dirtyRoot,dirtyClaim=nil,nil
-        dirtyStamp=credit[166]dirtyStamp=drainingHeartbeat[dirtyStamp]dirtyStamp=dirtyChannel(dirtyStamp,offset,drainingHeartbeat,drainingRoster,packedProfile,alignedPartition)packedProfile,alignedPartition=nil,nil
-        packedBudget[vault]=dirtyStamp
-        packedBudget,vault,dirtyStamp=nil,nil,nil
-        packedProfile,alignedPartition=2,46
-        dirtyStamp=stamp[channel[(-303412-(-704775))+(-829809-(-428451))]]packedBudget=credit[-751449]packedBudget=drainingHeartbeat[packedBudget]packedBudget=dirtyChannel(packedBudget,offset,drainingHeartbeat,packedRoot,alignedPartition,packedProfile)alignedPartition,packedProfile=nil,nil
-        alignedPartition,packedProfile=13,20
-        vault=dirtyChannel(dirtyStamp,offset,drainingHeartbeat,packedBudget,packedProfile,alignedPartition)dirtyStamp,vault,packedBudget,packedProfile,alignedPartition=nil,nil,nil,nil,nil
-        packedBudget=credit[200]packedProfile=drainingHeartbeat[packedBudget]packedBudget=nil
-        packedBudget=credit[-464559]alignedPartition=packedProfile[packedBudget]packedProfile,packedBudget=nil,nil
-        entry=alignedPartition and-13316937 or-9096628
-        alignedPartition=nil
-      elseif entry<14821228.5 then
-          drainingRoot,packedProfile=packedCredit,credit[143]drainingWitness=drainingRoot==packedProfile
-      packedProfile=nil
-      entry=drainingWitness and-2956526 or 4794660
-      drainingWitness=nil
-    else packedBudget=credit[353]drainingGuard=migration==packedBudget
-    packedBudget=nil
-    entry,drainingPayload=drainingGuard and(13028332-101935)-(-931854)or 446763,drainingGuard
-    drainingGuard=nil
-  end
-else 
-  if entry<(-1208741-(-337327))+15736266 then
-    
-      drainingRevision=stamp[channel[(-516952+1332461)-815508]]dirtyProfile,drainingHeartbeat,migration,drainingRoster,drainingSchema=.64,schema[((((878009+-1765997)-(-651875))+(-1021725+1694486))-(-79128))+(-408218-107557)],schema[-1361733],credit[-1447469],schema[2]
-  drainingBudget=drainingSchema*dirtyProfile
-  dirtyProfile=nil
-  vault,packedCredit=1.6,credit[-1190555]dirtyProfile={[packedCredit]=vault}
-  vault,packedCredit=nil,nil
-  drainingRoot=replica(dirtyChannel(drainingRevision,offset,drainingRoster,drainingHeartbeat,drainingBudget,migration,dirtyProfile))drainingRevision,drainingRoster,drainingBudget,dirtyProfile=nil,nil,nil,nil
-  drainingBacklog=replica(dirtyWindow(drainingRoot))drainingRoot=nil
-  entry=nil
-else dirtyClaim=credit[(-291334-630178)+921623]alignedLease=offset[dirtyClaim]dirtyClaim=nil
+elseif entry<14810753 then
+  drainingSchema=stamp[channel[1]]drainingHeartbeat=schema[-501279]migration=dirtyChannel(drainingSchema,offset,drainingHeartbeat)drainingSchema=nil
+drainingRoot=262
+drainingRevision,drainingSchema=304,668
+drainingRoster=stamp[channel[2]]dirtyProfile=credit[360]vault,drainingWitness,dirtyClaim,packedProfile=credit[-468323],credit[219],credit[309],credit[-676827]packedRoot=offset[dirtyClaim]dirtyClaim=nil
+dirtyClaim=credit[(61841-(-735977))-797562]dirtyStamp=packedRoot[dirtyClaim]packedRoot,dirtyClaim=nil,nil
+alignedLease,packedRoot=(1607552-771031)+-836520.5,0.5
+dirtyClaim=dirtyChannel(dirtyStamp,offset,packedRoot,alignedLease)dirtyStamp,packedRoot,alignedLease=nil,nil,nil
+drainingMigration=credit[-1798677]dirtyStamp=offset[drainingMigration]alignedLease=credit[34]drainingMigration=nil
+drainingMigration=credit[(176845+-384074)+207401]packedRoot=dirtyStamp[drainingMigration]dirtyStamp,drainingMigration=nil,nil
+packedBudget,dirtyStamp=(-1007407+617743150%3247892)+363737.5,0.5
+drainingMigration=dirtyChannel(packedRoot,offset,dirtyStamp,packedBudget)packedRoot,dirtyStamp,packedBudget=nil,nil,nil
+packedBudget,dirtyRoot=credit[105],credit[(-42232-481334)+523727]packedRoot=offset[dirtyRoot]dirtyRoot=nil
+dirtyRoot=credit[294]dirtyStamp=packedRoot[dirtyRoot]packedRoot,dirtyRoot=nil,nil
+alignedPartition=12
+alignedCredit=drainingRevision+alignedPartition
+alignedPartition=nil
+alignedPartition=18
+packedRoot=alignedCredit+alignedPartition
+alignedPartition,alignedCredit=nil,nil
+dirtyRoot=dirtyChannel(dirtyStamp,offset,drainingSchema,packedRoot)dirtyStamp,packedRoot=nil,nil
+alignedCredit,dirtyStamp,packedRoot=credit[143],(-168242-(-387212))-218969,credit[-1756037]packedCredit={[vault]=drainingWitness,[packedProfile]=dirtyClaim;[alignedLease]=drainingMigration,[packedBudget]=dirtyRoot;[packedRoot]=dirtyStamp;[alignedCredit]=migration}drainingWitness,vault,dirtyClaim,packedProfile,drainingMigration,alignedLease,dirtyRoot,packedBudget,dirtyStamp,packedRoot,alignedCredit=nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil
+drainingBudget=dirtyChannel(drainingRoster,offset,dirtyProfile,packedCredit)drainingRoster,dirtyProfile,packedCredit=nil,nil,nil
+dirtyRoot,alignedCredit=credit[(-843347+180979)-(-662552)],12
+packedCredit=stamp[channel[-1444447]]drainingRoster=credit[297]packedBudget=offset[dirtyRoot]dirtyRoot=nil
+dirtyRoot=credit[-941800]dirtyStamp=packedBudget[dirtyRoot]packedBudget,dirtyRoot=nil,nil
+dirtyRoot=credit[62]packedRoot=dirtyStamp[dirtyRoot]dirtyStamp,dirtyRoot=nil,nil
+dirtyProfile=dirtyChannel(packedCredit,offset,drainingBudget,drainingRoster,alignedCredit,packedRoot)packedCredit,dirtyProfile,drainingRoster,alignedCredit,packedRoot=nil,nil,nil,nil,nil
+packedCredit,drainingMigration=credit[221],credit[161]packedRoot=stamp[channel[2]]dirtyStamp,dirtyRoot,drainingRoster=credit[-23283],credit[44],credit[-1233476]alignedLease=offset[drainingMigration]drainingMigration=nil
+drainingMigration=credit[-258028]packedBudget=alignedLease[drainingMigration]alignedLease,drainingMigration=nil,nil
+drainingMigration=dirtyChannel(packedBudget,offset,drainingSchema,drainingRevision)packedBudget=nil
+alignedLease,packedProfile,packedBudget=1,credit[-1741659],credit[-1708480]dirtyProfile={[packedCredit]=dirtyRoot;[dirtyStamp]=drainingMigration,[packedBudget]=alignedLease;[packedProfile]=drainingBudget}dirtyRoot,packedCredit,drainingMigration,dirtyStamp,alignedLease,packedBudget,packedProfile=nil,nil,nil,nil,nil,nil,nil
+alignedCredit=dirtyChannel(packedRoot,offset,drainingRoster,dirtyProfile)packedRoot,drainingRoster,dirtyProfile=nil,nil,nil
+drainingRoster=26
+dirtyProfile=credit[(193676-666856)+473358]dirtyProfile=drainingHeartbeat[dirtyProfile]dirtyProfile=dirtyChannel(dirtyProfile,offset,drainingHeartbeat,alignedCredit,drainingRoster)dirtyProfile,drainingRoster=nil,nil
+packedRoot=credit[360]drainingRoster=stamp[channel[2]]dirtyRoot,packedBudget=credit[161],credit[221]packedCredit=offset[dirtyRoot]alignedLease,dirtyStamp=delta[frame(window(-6940),34959940538995)],credit[-454416]dirtyRoot=nil
+dirtyRoot=credit[-1542548]drainingMigration=packedCredit[dirtyRoot]packedCredit,dirtyRoot=nil,nil
+packedCredit,dirtyClaim=-1817203,(2477816329%14834185+-214368)-293061
+dirtyRoot=dirtyChannel(drainingMigration,offset,packedCredit,dirtyClaim)drainingMigration,packedCredit,dirtyClaim=nil,nil,nil
+dirtyClaim,vault=credit[105],credit[161]drainingMigration=offset[vault]vault=nil
+vault=credit[256]packedCredit=drainingMigration[vault]drainingMigration,vault=nil,nil
+drainingWitness,alignedPartition,drainingMigration=-240863,-10,0
+vault=dirtyChannel(packedCredit,offset,drainingMigration,drainingRoot,drainingWitness,alignedPartition)packedCredit,drainingMigration,drainingWitness,alignedPartition=nil,nil,nil,nil
+alignedPartition=credit[143]packedProfile={[packedBudget]=alignedLease,[dirtyStamp]=dirtyRoot;[dirtyClaim]=vault,[alignedPartition]=alignedCredit}alignedLease,packedBudget,dirtyRoot,dirtyStamp,vault,dirtyClaim,alignedPartition=nil,nil,nil,nil,nil,nil,nil
+dirtyProfile=dirtyChannel(drainingRoster,offset,packedRoot,packedProfile)drainingRoster,packedRoot,packedProfile=nil,nil,nil
+packedProfile,drainingRoster=credit[-1540257],-12399247>=9129363
+packedProfile=drainingHeartbeat[packedProfile]packedRoot=(2893608713%66054839)%(2414450-442205)packedProfile=dirtyChannel(packedProfile,offset,drainingHeartbeat,dirtyProfile,packedRoot,drainingRoster)packedProfile,packedRoot,drainingRoster=nil,nil,nil
+dirtyRoot,dirtyClaim=credit[-838063],credit[105]drainingRoster=stamp[channel[(971035+2249565977)%13238453]]dirtyStamp=offset[dirtyRoot]packedProfile=credit[(720632912-284567)%16007733]dirtyRoot=nil
+dirtyRoot=credit[172]vault=dirtyStamp[dirtyRoot]dirtyStamp,dirtyRoot=nil,nil
+dirtyStamp,packedBudget=-1406355,1
+dirtyRoot=dirtyChannel(vault,offset,dirtyStamp,packedBudget)vault,dirtyStamp,packedBudget=nil,nil,nil
+dirtyStamp,vault,packedBudget=(621780+(-291153-1963147446%15578486))+-72416,credit[-1046129],credit[75]alignedPartition={[dirtyClaim]=dirtyRoot,[packedBudget]=dirtyStamp,[vault]=dirtyProfile}dirtyRoot,dirtyClaim,dirtyStamp,packedBudget,vault=nil,nil,nil,nil,nil
+packedRoot=dirtyChannel(drainingRoster,offset,packedProfile,alignedPartition)drainingRoster,packedProfile,alignedPartition=nil,nil,nil
+alignedPartition=stamp[channel[4]]packedBudget,dirtyStamp=20,20
+vault,drainingRoster=20,20
+packedProfile=dirtyChannel(alignedPartition,offset,packedRoot,drainingRoster,vault,packedBudget,dirtyStamp)alignedPartition,packedProfile,drainingRoster,vault,packedBudget,dirtyStamp=nil,nil,nil,nil,nil,nil
+drainingRoster=(613919-916669)-(-302764)dirtyStamp=stamp[channel[(-688972+1353)+687622]]vault=credit[-2047117]packedBudget=dirtyChannel(dirtyStamp,offset,packedRoot,vault,drainingRoster)dirtyStamp,packedBudget,vault,drainingRoster=nil,nil,nil,nil
+packedBudget,drainingRoster=1,credit[-1017061]drainingRoster=drainingHeartbeat[drainingRoster]vault=52
+drainingRoster=dirtyChannel(drainingRoster,offset,drainingHeartbeat,packedRoot,vault,packedBudget)vault,packedBudget=nil,nil
+packedProfile,packedBudget=-1812066,drainingHeartbeat
+vault,dirtyRoot=credit[-1933816],-704286
+dirtyClaim=drainingRoot-dirtyRoot
+dirtyRoot=nil
+dirtyRoot=(782011222-(-99825))%(114820+4112807)alignedPartition=dirtyClaim-dirtyRoot
+dirtyRoot,dirtyClaim=nil,nil
+dirtyStamp=credit[166]dirtyStamp=drainingHeartbeat[dirtyStamp]dirtyStamp=dirtyChannel(dirtyStamp,offset,drainingHeartbeat,drainingRoster,packedProfile,alignedPartition)packedProfile,alignedPartition=nil,nil
+packedBudget[vault]=dirtyStamp
+packedBudget,vault,dirtyStamp=nil,nil,nil
+packedProfile,alignedPartition=2,46
+dirtyStamp=stamp[channel[(-303412-(-704775))+(-829809-(-428451))]]packedBudget=credit[-751449]packedBudget=drainingHeartbeat[packedBudget]packedBudget=dirtyChannel(packedBudget,offset,drainingHeartbeat,packedRoot,alignedPartition,packedProfile)alignedPartition,packedProfile=nil,nil
+alignedPartition,packedProfile=13,20
+vault=dirtyChannel(dirtyStamp,offset,drainingHeartbeat,packedBudget,packedProfile,alignedPartition)dirtyStamp,vault,packedBudget,packedProfile,alignedPartition=nil,nil,nil,nil,nil
+packedBudget=credit[200]packedProfile=drainingHeartbeat[packedBudget]packedBudget=nil
+packedBudget=credit[-464559]alignedPartition=packedProfile[packedBudget]packedProfile,packedBudget=nil,nil
+entry=alignedPartition and-13316937 or-9096628
+alignedPartition=nil
+elseif entry<14821228.5 then
+            drainingRoot,packedProfile=packedCredit,credit[143]drainingWitness=drainingRoot==packedProfile
+packedProfile=nil
+entry=drainingWitness and-2956526 or 4794660
+drainingWitness=nil
+elseif entry<14845876 then
+  packedBudget=credit[353]drainingGuard=migration==packedBudget
+packedBudget=nil
+entry,drainingPayload=drainingGuard and(13028332-101935)-(-931854)or 446763,drainingGuard
+drainingGuard=nil
+elseif entry<14864900 then
+  drainingRevision=stamp[channel[(-516952+1332461)-815508]]dirtyProfile,drainingHeartbeat,migration,drainingRoster,drainingSchema=.64,schema[((((878009+-1765997)-(-651875))+(-1021725+1694486))-(-79128))+(-408218-107557)],schema[-1361733],credit[-1447469],schema[2]
+drainingBudget=drainingSchema*dirtyProfile
+dirtyProfile=nil
+vault,packedCredit=1.6,credit[-1190555]dirtyProfile={[packedCredit]=vault}
+vault,packedCredit=nil,nil
+drainingRoot=replica(dirtyChannel(drainingRevision,offset,drainingRoster,drainingHeartbeat,drainingBudget,migration,dirtyProfile))drainingRevision,drainingRoster,drainingBudget,dirtyProfile=nil,nil,nil,nil
+drainingBacklog=replica(dirtyWindow(drainingRoot))drainingRoot=nil
+entry=nil
+elseif entry<14870317 then
+  dirtyClaim=credit[(-291334-630178)+921623]alignedLease=offset[dirtyClaim]dirtyClaim=nil
 dirtyClaim=credit[356]drainingMigration=alignedLease[dirtyClaim]alignedLease,dirtyClaim=nil,nil
 alignedLease=delta[frame(window(-7331),15355859984244)]dirtyClaim=dirtyChannel(drainingMigration,offset,packedProfile,alignedLease)drainingMigration,alignedLease=nil,nil
 entry=dirtyClaim and 2210842 or 3417493
 dirtyClaim=nil
-end
-end
-else if 14909894.5>entry then
-  if entry<14874269.5 then
-    vault=packedCredit
-    drainingWitness=dirtyChannel(drainingRoot,offset,drainingRoster)drainingWitness=nil
-    vault=nil
-    drainingRoster=nil
-    entry=-15106543
-    elseif-16585016>entry then
-    entry=migration and 9777399 or 496677
-    migration=nil
-  else packedCredit=credit[(25053507-(-203552+-520735))%(13815601-926719)]dirtyProfile=offset[packedCredit]packedCredit=nil
-  packedCredit=credit[(768061699-75520)%((((-851490-(866179+-830352))+371691)-506)+10755946)]drainingWitness=dirtyProfile[packedCredit]dirtyProfile,packedCredit=nil,nil
-  dirtyProfile=stack(1770431,{drainingBudget;channel[6]},offset)packedCredit=dirtyChannel(drainingWitness,offset,dirtyProfile)drainingWitness,packedCredit,dirtyProfile=nil,nil,nil
-  drainingHeartbeat=nil
-  drainingSchema=nil
-  drainingRoot=nil
-  migration=nil
-  drainingBudget=dirtySchema(drainingBudget)drainingBudget=nil
-  drainingRoster=nil
-  drainingBacklog=replica()entry=nil
-end
-else if 14916222>entry then
-  
-    packedCredit=credit[318]migration=stamp[channel[2]]drainingRoot=drainingHeartbeat[packedCredit]
-  packedCredit=nil
-  drainingBudget=stamp[channel[-1310957]]drainingRoster=credit[146]packedCredit=drainingBudget[drainingRoster]drainingBudget,drainingRoster=nil,nil
-  drainingRevision=dirtyChannel(migration,offset,drainingRoot,packedCredit)migration,drainingRevision,drainingRoot,packedCredit=nil,nil,nil,nil
-  packedCredit=stamp[channel[-412214]]migration=credit[59]drainingRevision=drainingHeartbeat[migration]migration=nil
-  drainingRoster=stamp[channel[-1263447]]drainingBudget=credit[267]migration=drainingRoster[drainingBudget]drainingRoster,drainingBudget=nil,nil
-  drainingRoster=credit[139]packedProfile=stamp[channel[6]]drainingWitness,vault=credit[207],credit[47]dirtyProfile=stamp[channel[7]]dirtyStamp=dirtyProfile[drainingWitness]dirtyProfile,drainingWitness=nil,nil
-  drainingBudget={[drainingRoster]=packedProfile,[vault]=dirtyStamp}packedProfile,drainingRoster,dirtyStamp,vault=nil,nil,nil,nil
-  drainingRoot=dirtyChannel(packedCredit,offset,drainingRevision,migration,drainingBudget)packedCredit,drainingRoot,drainingRevision,migration,drainingBudget=nil,nil,nil,nil,nil
-  drainingBudget=stamp[channel[4]]packedCredit=credit[318]drainingRoot=drainingHeartbeat[packedCredit]packedCredit=nil
-  packedCredit=credit[-713761]drainingRevision=drainingRoot[packedCredit]drainingRoot,packedCredit=nil,nil
-  drainingRoot=stamp[channel[5]]vault=credit[267]packedCredit=drainingRoot[vault]drainingRoot,vault=nil,nil
-  dirtyStamp,drainingRoot=0,credit[-1041525]vault={[drainingRoot]=dirtyStamp}dirtyStamp,drainingRoot=nil,nil
-  migration=dirtyChannel(drainingBudget,offset,drainingRevision,packedCredit,vault)drainingBudget,migration,drainingRevision,packedCredit,vault=nil,nil,nil,nil,nil
-  entry=-12197130
-else 
+elseif entry<14874269 then
+  vault=packedCredit
+drainingWitness=dirtyChannel(drainingRoot,offset,drainingRoster)drainingWitness=nil
+vault=nil
+drainingRoster=nil
+entry=-15106543
+elseif-16585016>entry then
+      entry=migration and 9777399 or 496677
+migration=nil
+elseif entry<14909894 then
+  packedCredit=credit[(25053507-(-203552+-520735))%(13815601-926719)]dirtyProfile=offset[packedCredit]packedCredit=nil
+packedCredit=credit[(768061699-75520)%((((-851490-(866179+-830352))+371691)-506)+10755946)]drainingWitness=dirtyProfile[packedCredit]dirtyProfile,packedCredit=nil,nil
+dirtyProfile=stack(1770431,{drainingBudget;channel[6]},offset)packedCredit=dirtyChannel(drainingWitness,offset,dirtyProfile)drainingWitness,packedCredit,dirtyProfile=nil,nil,nil
+drainingHeartbeat=nil
+drainingSchema=nil
+drainingRoot=nil
+migration=nil
+drainingBudget=dirtySchema(drainingBudget)drainingBudget=nil
+drainingRoster=nil
+drainingBacklog=replica()entry=nil
+elseif entry<14916222 then
+  packedCredit=credit[318]migration=stamp[channel[2]]drainingRoot=drainingHeartbeat[packedCredit]
+packedCredit=nil
+drainingBudget=stamp[channel[-1310957]]drainingRoster=credit[146]packedCredit=drainingBudget[drainingRoster]drainingBudget,drainingRoster=nil,nil
+drainingRevision=dirtyChannel(migration,offset,drainingRoot,packedCredit)migration,drainingRevision,drainingRoot,packedCredit=nil,nil,nil,nil
+packedCredit=stamp[channel[-412214]]migration=credit[59]drainingRevision=drainingHeartbeat[migration]migration=nil
+drainingRoster=stamp[channel[-1263447]]drainingBudget=credit[267]migration=drainingRoster[drainingBudget]drainingRoster,drainingBudget=nil,nil
+drainingRoster=credit[139]packedProfile=stamp[channel[6]]drainingWitness,vault=credit[207],credit[47]dirtyProfile=stamp[channel[7]]dirtyStamp=dirtyProfile[drainingWitness]dirtyProfile,drainingWitness=nil,nil
+drainingBudget={[drainingRoster]=packedProfile,[vault]=dirtyStamp}packedProfile,drainingRoster,dirtyStamp,vault=nil,nil,nil,nil
+drainingRoot=dirtyChannel(packedCredit,offset,drainingRevision,migration,drainingBudget)packedCredit,drainingRoot,drainingRevision,migration,drainingBudget=nil,nil,nil,nil,nil
+drainingBudget=stamp[channel[4]]packedCredit=credit[318]drainingRoot=drainingHeartbeat[packedCredit]packedCredit=nil
+packedCredit=credit[-713761]drainingRevision=drainingRoot[packedCredit]drainingRoot,packedCredit=nil,nil
+drainingRoot=stamp[channel[5]]vault=credit[267]packedCredit=drainingRoot[vault]drainingRoot,vault=nil,nil
+dirtyStamp,drainingRoot=0,credit[-1041525]vault={[drainingRoot]=dirtyStamp}dirtyStamp,drainingRoot=nil,nil
+migration=dirtyChannel(drainingBudget,offset,drainingRevision,packedCredit,vault)drainingBudget,migration,drainingRevision,packedCredit,vault=nil,nil,nil,nil,nil
+entry=-12197130
+elseif entry<14935499 then
   drainingSchema=stamp[channel[-271225]]drainingHeartbeat=stamp[channel[-296062]]drainingRevision=drainingSchema==drainingHeartbeat
 drainingHeartbeat,drainingSchema=nil,nil
 entry,drainingBudget=drainingRevision and 15440578 or 230632,drainingRevision
 drainingRevision=nil
-end
-end
-end
-else  if entry>-15166427 then
-  if 14983665.5>entry then
-    drainingRoot,drainingRoster,drainingBudget=nil,nil,nil
-    drainingBudget=stamp[channel[2]]drainingRoster,drainingRoot=drainingHeartbeat,drainingSchema
-    drainingBudget[drainingRoster]=drainingRoot
-    drainingBudget,drainingRoster,drainingRoot=nil,nil,nil
-    drainingSchema=nil
-    entry=(11377735-(-464350))-(-359002)
-  else packedProfile=credit[376]drainingWitness=stamp[channel[1]]dirtyStamp=drainingWitness[packedProfile]drainingWitness,packedProfile=nil,nil
-  packedRoot=credit[111]drainingWitness=offset[packedRoot]packedRoot=nil
-  packedRoot=delta[frame(window(-6904),24913083293421)]packedProfile=drainingWitness[packedRoot]drainingWitness,packedRoot=nil,nil
-  dirtyClaim=credit[3]drainingWitness=drainingRevision[dirtyClaim]dirtyClaim=nil
-  packedRoot=dirtyChannel(packedProfile,offset,drainingWitness)packedProfile,drainingWitness=nil,nil
-  packedCredit=dirtyStamp[packedRoot]dirtyStamp,packedRoot=nil,nil
-  entry,drainingRoot=(((1223624-554823)+139208102660)%699589355)%(632739+17295790),packedCredit
-end
-else if entry<(790846-604156)+(838818+13928180)then
-  
-    drainingRoot,migration=schema[5],schema[3]drainingHeartbeat=session()drainingSchema=session()
-  stamp[drainingHeartbeat]=schema[1]stamp[drainingSchema]=schema[2]dirtyProfile=stamp[drainingHeartbeat]packedCredit=credit[352]drainingBudget=dirtyProfile[packedCredit]drainingRevision=schema[4]dirtyProfile,packedCredit=nil,nil
-  drainingRoster=not drainingBudget
-  drainingBudget=nil
-  entry=drainingRoster and-10050493 or 825950
-  drainingRoster=nil
-elseif(2182720198-(-458242))%(-401120+28559741)>entry then
-
-  migration=credit[98]drainingSchema=drainingHeartbeat[migration]migration=nil
-migration=dirtyChannel(drainingSchema,offset)drainingSchema,migration=nil,nil
-drainingRevision,drainingSchema,migration=nil,credit[(-64908+2590090631)%15697125],drainingHeartbeat
-migration[drainingSchema]=drainingRevision
-migration,drainingSchema,drainingRevision=nil,nil,nil
-entry=1377852
-else drainingRoot=stamp[channel[2]]migration=stamp[channel[3]]drainingRoster=stamp[channel[-832984]]drainingHeartbeat=credit[267]drainingRevision=drainingRoster[drainingHeartbeat]drainingRoster,drainingHeartbeat=nil,nil
-drainingRoster,packedCredit=credit[75],(-376333-120778)-(-497112)drainingHeartbeat={[drainingRoster]=packedCredit}packedCredit,drainingRoster=nil,nil
-drainingSchema=dirtyChannel(drainingRoot,offset,migration,drainingRevision,drainingHeartbeat)drainingRoot,drainingSchema,migration,drainingRevision,drainingHeartbeat=nil,nil,nil,nil,nil
-drainingHeartbeat=stamp[channel[-414932]]drainingRoster=credit[267]migration=stamp[channel[6]]drainingRoot=stamp[channel[4]]drainingSchema=drainingRoot[drainingRoster]drainingRoot,drainingRoster=nil,nil
-dirtyProfile,drainingRoot=credit[-417406],credit[(-147581+71092407)%5457283]drainingBudget=stamp[channel[7]]packedCredit=drainingBudget[dirtyProfile]drainingBudget,dirtyProfile=nil,nil
-drainingRoster={[drainingRoot]=packedCredit}packedCredit,drainingRoot=nil,nil
-drainingRevision=dirtyChannel(drainingHeartbeat,offset,migration,drainingSchema,drainingRoster)drainingHeartbeat,drainingRevision,migration,drainingSchema,drainingRoster=nil,nil,nil,nil,nil
-entry=5606985
-end
-end
-end
-end
-else if entry<16131756 then
-  if entry>-17365049 then
-    if 16029502.5>entry then
-      if entry<15974704.5 then
-         if entry<15889546.5 then
-      drainingHeartbeat=stamp[channel[2]]drainingSchema=dirtyChannel(drainingHeartbeat,offset)drainingHeartbeat,drainingSchema=nil,nil
-          entry=5704547
-        elseif entry<(358446797%8731483+-460051)+15906949 then
-    
-      drainingBudget,dirtyProfile,packedCredit=nil,nil,nil
-        entry=((-790620-(-336880))-425113)+5929132
-      else drainingBudget=credit[(((-762665-(-54329))-666689)-(-573738))-(-801450)]drainingRoot=stamp[channel[-1602294]]drainingRevision=offset[drainingBudget]drainingBudget=nil
-      drainingRoster=dirtyChannel(drainingRoot,offset,drainingRevision)drainingRoot,drainingRevision=nil,nil
-      drainingSchema=drainingRoster
-      drainingRoster=nil
-      entry=3957571
-    end
-else 
-   if 15998535.5>entry then
+elseif entry<14983665 then
+  drainingRoot,drainingRoster,drainingBudget=nil,nil,nil
+drainingBudget=stamp[channel[2]]drainingRoster,drainingRoot=drainingHeartbeat,drainingSchema
+drainingBudget[drainingRoster]=drainingRoot
+drainingBudget,drainingRoster,drainingRoot=nil,nil,nil
+drainingSchema=nil
+entry=(11377735-(-464350))-(-359002)
+elseif entry<15570796 then
+  packedProfile=credit[376]drainingWitness=stamp[channel[1]]dirtyStamp=drainingWitness[packedProfile]drainingWitness,packedProfile=nil,nil
+packedRoot=credit[111]drainingWitness=offset[packedRoot]packedRoot=nil
+packedRoot=delta[frame(window(-6904),24913083293421)]packedProfile=drainingWitness[packedRoot]drainingWitness,packedRoot=nil,nil
+dirtyClaim=credit[3]drainingWitness=drainingRevision[dirtyClaim]dirtyClaim=nil
+packedRoot=dirtyChannel(packedProfile,offset,drainingWitness)packedProfile,drainingWitness=nil,nil
+packedCredit=dirtyStamp[packedRoot]dirtyStamp,packedRoot=nil,nil
+entry,drainingRoot=(((1223624-554823)+139208102660)%699589355)%(632739+17295790),packedCredit
+elseif entry<15889546 then
+  drainingHeartbeat=stamp[channel[2]]drainingSchema=dirtyChannel(drainingHeartbeat,offset)drainingHeartbeat,drainingSchema=nil,nil
+entry=5704547
+elseif entry<(358446797%8731483+-460051)+15906949 then
+      
+        drainingBudget,dirtyProfile,packedCredit=nil,nil,nil
+entry=((-790620-(-336880))-425113)+5929132
+elseif entry<15974704 then
+  drainingBudget=credit[(((-762665-(-54329))-666689)-(-573738))-(-801450)]drainingRoot=stamp[channel[-1602294]]drainingRevision=offset[drainingBudget]drainingBudget=nil
+drainingRoster=dirtyChannel(drainingRoot,offset,drainingRevision)drainingRoot,drainingRevision=nil,nil
+drainingSchema=drainingRoster
+drainingRoster=nil
+entry=3957571
+elseif entry<15998535 then
   alignedOffset,entry=.4,11368971
-  alignedCredit=alignedOffset
+alignedCredit=alignedOffset
 elseif entry<15999784.5 then
-
-  drainingBudget=credit[(184650623-(-545358))%10288649]drainingRoster=offset[drainingBudget]drainingBudget=nil
+  
+    drainingBudget=credit[(184650623-(-545358))%10288649]drainingRoster=offset[drainingBudget]drainingBudget=nil
 drainingBudget=delta[frame(window(-6808),13182933630202)]
 drainingRoot=drainingRoster[drainingBudget]drainingRoster,drainingBudget=nil,nil
 dirtyProfile,drainingRoster=-211813,0
@@ -3574,221 +2268,73 @@ drainingRoot=drainingRevision-drainingRoster
 vault=credit[-2055363]vault=dirtyProfile[vault]packedCredit=replica(dirtyChannel(vault,offset,dirtyProfile,drainingBudget,drainingRoot))vault,dirtyProfile,drainingBudget,drainingRoot=nil,nil,nil,nil
 drainingBacklog=replica(dirtyWindow(packedCredit))packedCredit=nil
 entry=nil
-else migration,drainingSchema,drainingRoot=nil,nil,nil
+elseif entry<16029502 then
+  migration,drainingSchema,drainingRoot=nil,nil,nil
 drainingHeartbeat=nil
 entry=nil
 drainingBacklog=replica()
-end
-end
-else 
-  if entry<16075584.5 then
-     if entry<16050537 then
+elseif entry<16050537 then
   entry=drainingBudget
-    drainingBudget=nil
-    entry=drainingRoster and 12232901 or(780642-((324454-(-602483))-(-690464+1518110)))+721620
-    drainingRoster=nil
-  else drainingBudget,drainingRoster=delta[frame(window(-7167),22909576467336)],drainingRoot
-  drainingBudget=drainingRevision[drainingBudget]drainingBudget=dirtyChannel(drainingBudget,offset,drainingRevision)drainingBudget=nil
-  drainingRoster=nil
-  drainingRevision=nil
-  entry=-14539752
-end
-else if entry<(1973040653.5-481557)%22232266.5 then
-  
-    if entry<16092431 then
+drainingBudget=nil
+entry=drainingRoster and 12232901 or(780642-((324454-(-602483))-(-690464+1518110)))+721620
+drainingRoster=nil
+elseif entry<16075584 then
+  drainingBudget,drainingRoster=delta[frame(window(-7167),22909576467336)],drainingRoot
+drainingBudget=drainingRevision[drainingBudget]drainingBudget=dirtyChannel(drainingBudget,offset,drainingRevision)drainingBudget=nil
+drainingRoster=nil
+drainingRevision=nil
+entry=-14539752
+elseif entry<16092431 then
+  entry=nil
+drainingBacklog=replica()
+elseif entry<16103463 then
       entry=nil
-    drainingBacklog=replica()
-  elseif entry<16103463 then
-    entry=nil
-  drainingBacklog=replica()
-else 
-    shard=credit[(634487+3588827153)%(32007+14099731)]
+drainingBacklog=replica()
+elseif entry<16119700 then
+  shard=credit[(634487+3588827153)%(32007+14099731)]
 dirtyStack=offset[shard]shard=nil
 dirtyRoot=dirtyStack
 dirtyStack=nil
 entry=-4898508
-end
-else  
+elseif entry<16131756 then
   entry,drainingBudget=5681006,-849548
 drainingMigration=drainingBudget
-end
-end
-end
-else  
-  if 15604962>entry then
-     if 15580885.5>entry then
-  drainingRoot=credit[-2087102]drainingRevision=offset[drainingRoot]drainingRoot=nil
-    drainingRoot=dirtyChannel(drainingRevision,offset,migration)drainingRevision=nil
-    packedCredit,drainingBudget=credit[88],delta[frame(window(-7111),27727306288364)]dirtyProfile=offset[packedCredit]packedCredit=nil
-    packedCredit=dirtyChannel(dirtyProfile,offset,drainingRoster)dirtyProfile=nil
-    drainingRevision=drainingBudget..packedCredit
-    packedCredit,drainingBudget=nil,nil
-    drainingSchema=drainingRoot..drainingRevision
-    drainingRevision,drainingRoot=nil,nil
-    drainingBacklog=replica(drainingSchema)drainingSchema=nil
-    entry=nil
-  elseif entry<((-383912+36014)+1527588304470%(-20628+((-399447+-70267)+5967660483)))%28440099 then
-  drainingBacklog=replica()
-  entry=nil
-else entry=drainingSchema and-14533272 or 13642028
-drainingSchema=nil
-end
-else if entry<-15844633.5 then
-  if 15621014>entry then
-    entry,vault=drainingRoot and(94025125883%(530143982195%2850239350))%((44082+517831761)%24906579)or 14671649,drainingRoot
-  elseif 15638038>entry then
-  drainingRoot=credit[393]drainingRevision=drainingHeartbeat[drainingRoot]drainingRoot=nil
-  migration=not drainingRevision
-  drainingRevision=nil
-  entry=migration and 8873489 or 3662066
-  migration=nil
-else migration,drainingHeartbeat=credit[-149183],schema[1]drainingSchema=drainingHeartbeat[migration]migration=nil
-dirtyProfile=credit[-1480328]drainingBudget=offset[dirtyProfile]dirtyProfile=nil
-dirtyProfile=credit[387]drainingRoster=drainingBudget[dirtyProfile]drainingBudget,dirtyProfile=nil,nil
-dirtyProfile=credit[37]drainingRoot=drainingRoster[dirtyProfile]drainingRoster,dirtyProfile=nil,nil
-drainingRevision=drainingSchema==drainingRoot
-drainingRoot=nil
-entry,migration=drainingRevision and 5332719 or 11385426,drainingRevision
-drainingRevision=nil
-end
-else if entry<15654279.5 then
-  drainingRevision=credit[369]migration=stamp[channel[-959117]]drainingSchema=migration[drainingRevision]migration,drainingRevision=nil,nil
-  drainingHeartbeat,entry=drainingSchema,drainingSchema and(6529629654-(-846435))%27153794 or(((302529-(-188470))+(-477928+-1129278))-(-419247))+7111336
-  drainingSchema=nil
-  else
-  drainingRoot=stamp[channel[1]]drainingSchema,drainingHeartbeat,drainingRevision,drainingBudget,migration,packedCredit=schema[-1079020],schema[-654787],schema[-1579900],credit[375],schema[(196390+-32053)+-164334],credit[-19113]
-  dirtyProfile={[packedCredit]=drainingRevision}packedCredit=nil
-  drainingRoster=replica(dirtyChannel(drainingRoot,offset,drainingBudget,drainingHeartbeat,drainingSchema,migration,dirtyProfile))drainingRoot,drainingBudget,dirtyProfile=nil,nil,nil
-  drainingBacklog=replica(dirtyWindow(drainingRoster))drainingRoster=nil
-  entry=nil
-end
-end
-end
-end
-else if entry<(13542851001%713386163)%26361205 then
-  if-17206209.5>entry then
-    
-       if 16182117>entry then
-  if 16136348>entry then
-   
-      drainingRoot=credit[200]migration=stamp[drainingHeartbeat]
-        drainingRevision=migration[drainingRoot]migration,drainingRoot=nil,nil
-        drainingRoot=credit[-1978136]drainingSchema=drainingRevision[drainingRoot]drainingRevision,drainingRoot=nil,nil
-        drainingRevision,migration=credit[-1726334],{}drainingRoot=stamp[drainingHeartbeat]drainingRoot[drainingRevision]=migration
-        drainingRoot,drainingRevision,migration=nil,nil,nil
-        migration=stamp[channel[(3071640632-992682317%6569371)%16078185]]drainingBudget=credit[160]drainingRoster=stamp[drainingHeartbeat]drainingRoot=drainingRoster[drainingBudget]drainingRoster,drainingBudget=nil,nil
-        dirtyProfile=credit[36]drainingRoster=stamp[drainingHeartbeat]drainingBudget=drainingRoster[dirtyProfile]drainingRoster,dirtyProfile=nil,nil
-        drainingRevision=dirtyChannel(migration,offset,drainingRoot,drainingBudget)migration,drainingRevision,drainingRoot,drainingBudget=nil,nil,nil,nil
-        drainingBudget=stamp[channel[2]]migration=stamp[drainingHeartbeat]dirtyProfile=credit[(-527273+775028)-(1634100016%7926652-962109)]drainingRevision=migration[dirtyProfile]migration,dirtyProfile=nil,nil
-        migration=stamp[drainingHeartbeat]drainingRoster=credit[36]dirtyProfile=migration[drainingRoster]migration,drainingRoster=nil,nil
-        drainingRoster=(-382141+14399648)-(740099+-1768622)<=5101562
-        drainingRoot=dirtyChannel(drainingBudget,offset,drainingRevision,dirtyProfile,drainingRoster)drainingBudget,drainingRoot,drainingRevision,dirtyProfile,drainingRoster=nil,nil,nil,nil,nil
-        dirtyProfile=credit[-1117568]drainingRoster=offset[dirtyProfile]dirtyProfile=nil
-        migration=stamp[drainingHeartbeat]packedCredit=credit[(531842+-650697)+(448361-329337)]drainingBudget=migration[packedCredit]migration,packedCredit=nil,nil
-        packedCredit={dirtyChannel(drainingRoster,offset,drainingBudget)}dirtyProfile,drainingRevision,drainingRoot=packedCredit[1],packedCredit[-273018],packedCredit[3]packedCredit,drainingRoster,drainingBudget=nil,nil,nil
-        entry=3887376
-      elseif entry<(-48694+15414387.5)-(-787252)then
-dirtyClaim={dirtyStamp}drainingSchema=dirtyClaim
-      dirtyClaim=nil
-      entry=7371939
-    else packedCredit=credit[((610183+(-4845+-929064))+-54226)-(-378152)]packedProfile=drainingHeartbeat[packedCredit]packedCredit=nil
-    packedCredit=credit[-1026519]dirtyRoot=packedProfile[packedCredit]packedProfile,packedCredit=nil,nil
-    packedCredit=credit[224]drainingWitness=dirtyRoot~=packedCredit
-    packedCredit,dirtyRoot=nil,nil
-    alignedPartition=drainingWitness
-    drainingWitness=nil
-    entry=14721599
-  end
-else if 16198203>entry then
-  
-    drainingSchema=stamp[channel[4]]
-  drainingBudget=stamp[drainingHeartbeat]drainingRoot=credit[160]
-  drainingRoster=drainingBudget[drainingRoot]drainingBudget,drainingRoot=nil,nil
-  drainingRevision=credit[36]drainingBudget=stamp[drainingHeartbeat]drainingRoot=drainingBudget[drainingRevision]drainingBudget,drainingRevision=nil,nil
-  packedCredit,drainingRevision=credit[-2049172],4159334<=(1006090-108336)-186378
-  dirtyProfile=stamp[channel[3]]drainingBudget=dirtyProfile[packedCredit]dirtyProfile,packedCredit=nil,nil
-  vault=dirtyChannel(drainingSchema,offset,drainingRoster,drainingRoot,drainingRevision,drainingBudget)drainingSchema,vault,drainingRoster,drainingRoot,drainingRevision,drainingBudget=nil,nil,nil,nil,nil,nil
-  drainingBudget=stamp[drainingHeartbeat]drainingRoot,drainingRevision=-6033727<5647630,credit[(1461034524-(-98283))%15380344]drainingRevision=drainingBudget[drainingRevision]drainingRevision=dirtyChannel(drainingRevision,offset,drainingBudget,drainingRoot)drainingRevision,drainingBudget,drainingRoot=nil,nil,nil
-  drainingRevision=stamp[drainingHeartbeat]drainingRoster=credit[200]drainingBudget=drainingRevision[drainingRoster]drainingRevision,drainingRoster=nil,nil
-  drainingRoster=credit[106]drainingRoot=drainingBudget[drainingRoster]drainingBudget,drainingRoster=nil,nil
-  entry=drainingRoot and(-702438+(825807+9084124))-1004732 or 2014211
-  drainingRoot=nil
-else entry=nil
-drainingBacklog=replica(migration)
-end
-end
-else   if entry<16293773 then
+elseif entry<16293773 then
   entry,dirtyRoot=11368971,.86
-  alignedCredit=dirtyRoot
+alignedCredit=dirtyRoot
 elseif 16304703.5>entry then
-packedCredit=stamp[drainingHeartbeat]alignedLease=credit[164]dirtyClaim=packedCredit[alignedLease]packedCredit,alignedLease=nil,nil
+  packedCredit=stamp[drainingHeartbeat]alignedLease=credit[164]dirtyClaim=packedCredit[alignedLease]packedCredit,alignedLease=nil,nil
 entry,dirtyRoot=(587103159256%2509003418)%13881377,dirtyClaim
-else migration=credit[146]drainingSchema=stamp[channel[1]]migration=drainingSchema[migration]migration=dirtyChannel(migration,offset,drainingSchema)migration,drainingSchema=nil,nil
+elseif entry<16508700 then
+  migration=credit[146]drainingSchema=stamp[channel[1]]migration=drainingSchema[migration]migration=dirtyChannel(migration,offset,drainingSchema)migration,drainingSchema=nil,nil
 entry=13456459
-end
-end
-else if-16787330>entry then
-   if entry<16521171 then
-  if(510936+846790568)%21302271>entry then
-    entry=drainingRevision
-      drainingRevision=nil
-      drainingSchema=migration
-      migration=nil
-      entry=15370300
-    elseif 16515646>entry then
-  drainingBacklog=replica()entry=nil
-  else 
-  entry=migration and 8062152 or 6539734
-  packedCredit=stamp[drainingHeartbeat]
-end
-else if entry<16528593.5 then
-  entry=drainingRoot
-  drainingRoot=nil
-  dirtyProfile=drainingRoster
-  drainingRoster=nil
-  entry=-10224452
-else dirtyProfile=drainingSchema
-drainingRoster=stamp[channel[(-615984+430749)+185236]]packedCredit=stamp[channel[(-536494+332059)-(-204437)]]drainingRoot=drainingRoster~=packedCredit
-packedCredit,drainingRoster=nil,nil
-entry=drainingRoot and 2057775 or-5505190
-drainingRoot=nil
-end
-end
-else  if entry<16617854 then
-  if 16602991.5>entry then
-    drainingHeartbeat=stamp[channel[1]]drainingSchema=credit[((51492791967517%485781164683)%2198066334)%12688335]drainingSchema=drainingHeartbeat[drainingSchema]drainingSchema=dirtyChannel(drainingSchema,offset,drainingHeartbeat)drainingSchema,drainingHeartbeat=nil,nil
-    drainingBacklog=replica()entry=nil
-  elseif 16610851>entry then
-  
-    drainingRoot=nil
-  drainingRoster=nil
-  entry=16198458
-else drainingHeartbeat=stamp[channel[-520769]]drainingRevision=credit[124]drainingRoot=stamp[channel[2]]drainingBudget=stamp[channel[3]]drainingRoster=dirtyChannel(drainingRoot,offset,drainingBudget)drainingRoot,drainingBudget=nil,nil
+elseif entry<16602991 then
+  drainingHeartbeat=stamp[channel[1]]drainingSchema=credit[((51492791967517%485781164683)%2198066334)%12688335]drainingSchema=drainingHeartbeat[drainingSchema]drainingSchema=dirtyChannel(drainingSchema,offset,drainingHeartbeat)drainingSchema,drainingHeartbeat=nil,nil
+drainingBacklog=replica()entry=nil
+elseif 16610851>entry then
+    
+      drainingRoot=nil
+drainingRoster=nil
+entry=16198458
+elseif entry<16617854 then
+  drainingHeartbeat=stamp[channel[-520769]]drainingRevision=credit[124]drainingRoot=stamp[channel[2]]drainingBudget=stamp[channel[3]]drainingRoster=dirtyChannel(drainingRoot,offset,drainingBudget)drainingRoot,drainingBudget=nil,nil
 migration={[drainingRevision]=drainingRoster}drainingRoster,drainingRevision=nil,nil
 drainingSchema=credit[222]drainingSchema=drainingHeartbeat[drainingSchema]drainingSchema=dirtyChannel(drainingSchema,offset,drainingHeartbeat,migration)drainingSchema,drainingHeartbeat,migration=nil,nil,nil
 entry=nil
 drainingBacklog=replica()
-end
-else if 16619258.5>entry then
+elseif entry<16619258 then
   dirtyProfile,drainingRevision,drainingRoot=nil,nil,nil
-  drainingRevision=stamp[drainingHeartbeat]dirtyProfile=credit[216]drainingRoot=drainingRevision[dirtyProfile]drainingRevision,dirtyProfile=nil,nil
-  vault,packedCredit,packedProfile=credit[-191813],credit[-1397542],credit[-104001]drainingRoster,migration=credit[(26482668937%(337089+177457029))%(1926732548%14585018)],credit[347]dirtyProfile=stamp[channel[(953296-(-169431-(-90318)))+-1032406]]drainingWitness=drainingSchema==vault
-  vault=nil
-  entry=drainingWitness and-14554891 or 2398373
-  drainingWitness=nil
-else alignedLease,drainingMigration=delta[frame(window(-7038),6591477036301)],credit[-829596]packedRoot=offset[drainingMigration]drainingMigration=nil
+drainingRevision=stamp[drainingHeartbeat]dirtyProfile=credit[216]drainingRoot=drainingRevision[dirtyProfile]drainingRevision,dirtyProfile=nil,nil
+vault,packedCredit,packedProfile=credit[-191813],credit[-1397542],credit[-104001]drainingRoster,migration=credit[(26482668937%(337089+177457029))%(1926732548%14585018)],credit[347]dirtyProfile=stamp[channel[(953296-(-169431-(-90318)))+-1032406]]drainingWitness=drainingSchema==vault
+vault=nil
+entry=drainingWitness and-14554891 or 2398373
+drainingWitness=nil
+elseif true then
+  alignedLease,drainingMigration=delta[frame(window(-7038),6591477036301)],credit[-829596]packedRoot=offset[drainingMigration]drainingMigration=nil
 drainingMigration=credit[256]dirtyStamp=packedRoot[drainingMigration]packedRoot,drainingMigration=nil,nil
 packedRoot=0
 drainingMigration=dirtyChannel(dirtyStamp,offset,packedRoot,migration)dirtyStamp,packedRoot=nil,nil
 packedRoot,dirtyStamp,entry=credit[26],drainingRevision,drainingRevision and 3340875 or(-246786+5343947512)%28491373
-end
-end
-end
-end
-end
-end
-end
-end
 end
 end
 entry=#root

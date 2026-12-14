@@ -362,6 +362,47 @@ def neutralise_dead(source: str) -> tuple[str, list[tuple[int, int]]]:
     ]
 
 
+def simplify_conditions(source: str) -> tuple[str, int]:
+    """Rewrite arithmetic dispatch conditions as the plain bound they equal.
+
+    `if entry<(514966+-1283793)+3174973 then` becomes `if entry<2525419 then`.
+    The bound comes from `parse_cond`, which folds the arithmetic with exact
+    rational arithmetic, so the comparison is unchanged.  Only conditions that
+    reduce to `<` / `>` against `entry` are touched.
+
+    Returns (new_source, number_of_rewrites).
+    """
+    import re as _re
+
+    from simplify import find_if_blocks
+
+    edits: list[tuple[int, int, str]] = []
+    for _if_start, cond_start, cond_end, _then_idx, close_idx in find_if_blocks(source):
+        if close_idx == -1:
+            continue
+        cond_text = source[cond_start:cond_end]
+        if len(cond_text) > 200:
+            continue
+        p = parse_cond(cond_text)
+        if not p or p[0] != "entry":
+            continue
+        if _re.fullmatch(r"-?\d+(?:\.\d+)?[<>]entry|entry[<>]-?\d+(?:\.\d+)?",
+                         cond_text.strip()):
+            continue
+        if p[1] == "<":
+            new = f"{p[2]:g}>entry"
+        elif p[1] == ">":
+            new = f"entry>{p[2]:g}"
+        else:
+            continue
+        edits.append((cond_start, cond_end, new))
+
+    out = source
+    for cond_start, cond_end, new in sorted(edits, key=lambda t: t[0], reverse=True):
+        out = out[:cond_start] + f" {new} " + out[cond_end:]
+    return out, len(edits)
+
+
 def main(argv: list[str] | None = None) -> int:
     import argparse
 
@@ -370,6 +411,9 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("-o", "--out", type=Path)
     ap.add_argument("--prune", type=Path, metavar="DEST",
                     help="write a copy with unreachable branches neutralised")
+    ap.add_argument("--simplify-conditions", type=Path, metavar="DEST",
+                    help="write a copy whose arithmetic conditions are folded "
+                         "to plain bounds")
     args = ap.parse_args(argv)
 
     text = args.source.read_text(encoding="utf-8", errors="surrogateescape")
@@ -408,6 +452,14 @@ def main(argv: list[str] | None = None) -> int:
         args.prune.write_text(pruned, encoding="utf-8", errors="surrogateescape")
         print(f"neutralised {len(spans)} unreachable branches")
         print(f"wrote {args.prune} ({len(text)} -> {len(pruned)} bytes)")
+
+    if args.simplify_conditions:
+        folded, n = simplify_conditions(text)
+        args.simplify_conditions.write_text(folded, encoding="utf-8",
+                                            errors="surrogateescape")
+        print(f"folded {n} arithmetic conditions to plain bounds")
+        print(f"wrote {args.simplify_conditions} "
+              f"({len(text)} -> {len(folded)} bytes)")
 
     if args.out:
         with args.out.open("w", encoding="utf-8") as fh:
