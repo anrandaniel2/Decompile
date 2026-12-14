@@ -155,8 +155,12 @@ def main(argv=None) -> int:
     args.out.write_text(out, encoding="utf-8", errors="surrogateescape")
     if pool_text is not None:
         args.pool.write_text(pool_text, encoding="utf-8")
-    print(f"\ntotal: {len(src)} -> {len(out)} bytes "
-          f"({100 * (len(src) - len(out)) / len(src):.1f}% smaller), "
+    # report real byte counts: the chunk contains a few non-ASCII characters
+    # (· and İ, from the script's own UI copy) so len(str) under-reports
+    n_in = len(src.encode("utf-8", "surrogateescape"))
+    n_out = args.out.stat().st_size
+    print(f"\ntotal: {n_in} -> {n_out} bytes "
+          f"({100 * (n_in - n_out) / n_in:.1f}% smaller), "
           f"{out.count(chr(10))} lines")
     return 0
 

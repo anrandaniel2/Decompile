@@ -5,7 +5,7 @@ from, and every figure is reproducible with `python3 tools/pipeline.py`.
 
 | | input | core_readable |
 |---|---|---|
-| bytes | 1,126,976 | **154,451** (-86.3%) |
+| bytes | 1,126,982 | **154,463** (-86.3%) |
 | lines | 68 | **2,907** |
 | mean line length | 16,573 | **53** |
 | longest line | 1,123,318 | **1,350** |

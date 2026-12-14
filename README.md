@@ -24,8 +24,8 @@ There is **no bytecode and no VM**. Every opaque predicate is constant, and the
 ## Result
 
 ```
-input                 1,126,976 bytes      68 lines
-out/core_readable.luau  154,451 bytes   2,907 lines
+input                 1,126,982 bytes      68 lines
+out/core_readable.luau  154,463 bytes   2,907 lines
 
 bytes removed          86.3% of the original file
 if / elseif                  2,325 -> 262
