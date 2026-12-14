@@ -1,0 +1,15 @@
+# Build outputs / large artifacts
+*.luau.bak
+luau
+build/
+third_party/luau/
+out/*.luac
+out/raw_*.lua
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Node
+node_modules/

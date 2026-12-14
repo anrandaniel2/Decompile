@@ -1,0 +1,8 @@
+# recovered dispatch ranges
+
+-inf..1888174	bytes 328590..533575	304 entry-assignments
+1888174..2159306	bytes 35558..63591	38 entry-assignments
+2159306..2525419	bytes 28831..35553	18 entry-assignments
+2525419..3003413	bytes 63596..125268	77 entry-assignments
+3003413..3874202	bytes 125273..328585	151 entry-assignments
+3874202..8157657	bytes 533580..902694	604 entry-assignments
