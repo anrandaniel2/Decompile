@@ -617,6 +617,83 @@ def split_statements(source: str) -> str:
     return "\n".join(result) + "\n"
 
 
+def strip_dead_nil_clears(source: str) -> tuple[str, int, int]:
+    """Delete `a,b,c=nil,nil,nil` statements that cannot be observed.
+
+    The obfuscator ends almost every state block by clearing the temporaries it
+    used.  Those clears are dead in two distinct ways, and both are checked
+    here before a statement is removed:
+
+      * *overwritten first*: later in the same block the name is assigned
+        before it is ever read, so the `nil` never reaches a reader;
+      * *never read again*: the name does not appear again in the block, so
+        the `nil` is the final write to a local that nothing reads.
+
+    The second case is only sound if no closure could observe the variable, so
+    a name used inside a nested `function` in the same block is kept.
+
+    Returns (source, statements_removed, statements_kept).
+    """
+    import re
+
+    lines = source.split("\n")
+    starts = [i for i, l in enumerate(lines)
+              if re.match(r"\s*(if|elseif) entry<", l)]
+    if not starts:
+        return source, 0, 0
+    starts.append(len(lines))
+
+    drop: set[int] = set()
+    kept = 0
+    for a, b in zip(starts, starts[1:]):
+        block = lines[a:b]
+        block_text = "\n".join(block)
+        for k, l in enumerate(block):
+            m = re.fullmatch(r"\s*([\w,]+)=(?:nil,?)+", l)
+            if not m:
+                continue
+            names = [x for x in m.group(1).split(",") if x]
+            if not names:
+                continue
+            removable = True
+            for n in names:
+                pattern = r"\b" + re.escape(n) + r"\b"
+                assigned_later = False
+                observed = False
+                for L in block[k + 1:]:
+                    st = L.strip()
+                    if re.match(r"(if|elseif|else|end)\b", st):
+                        continue
+                    mm = re.match(r"\s*([\w\s,.\[\]]+?)=([^=].*)$", st)
+                    if mm:
+                        if n in {t.strip() for t in mm.group(1).split(",")}:
+                            assigned_later = True
+                            break
+                        if re.search(pattern, mm.group(2)):
+                            observed = True
+                            break
+                        continue
+                    if re.search(pattern, st):
+                        observed = True
+                        break
+                if observed:
+                    removable = False
+                    break
+                if not assigned_later and re.search(
+                        r"\bfunction\b[^\n]*\n(?:.*\n){0,30}?" + pattern,
+                        block_text):
+                    # a nested function might capture it
+                    removable = False
+                    break
+            if removable:
+                drop.add(a + k)
+            else:
+                kept += 1
+
+    out = [l for i, l in enumerate(lines) if i not in drop]
+    return "\n".join(out), len(drop), kept
+
+
 def strip_empty_blocks(source: str) -> tuple[str, int]:
     """Delete `do ... end` blocks with nothing in them, and empty `then` arms.
 

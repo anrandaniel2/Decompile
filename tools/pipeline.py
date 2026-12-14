@@ -26,7 +26,8 @@ from pathlib import Path
 
 from flatten_dispatch import flatten
 from prune_dead import prune
-from simplify import split_statements, strip_empty_blocks
+from simplify import (split_statements, strip_empty_blocks,
+                      strip_dead_nil_clears)
 from symexec import simplify_conditions
 
 
@@ -49,6 +50,11 @@ def run(text: str) -> str:
     text = prune(text)
     text, n = strip_empty_blocks(text)
     print(f"removed {n} empty do..end blocks")
+
+    # the nil-clear pass needs one statement per line to reason about blocks
+    text = split_statements(text)
+    text, dropped, kept = strip_dead_nil_clears(text)
+    print(f"removed {dropped} unobservable nil-clears ({kept} kept as live)")
     text = split_statements(text)
     return text
 
