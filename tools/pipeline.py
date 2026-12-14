@@ -26,7 +26,7 @@ from pathlib import Path
 
 from flatten_dispatch import flatten
 from prune_dead import prune
-from simplify import split_statements
+from simplify import split_statements, strip_empty_blocks
 from symexec import simplify_conditions
 
 
@@ -47,6 +47,8 @@ def run(text: str) -> str:
         print(f"after flattening: {len(text)} bytes")
 
     text = prune(text)
+    text, n = strip_empty_blocks(text)
+    print(f"removed {n} empty do..end blocks")
     text = split_statements(text)
     return text
 

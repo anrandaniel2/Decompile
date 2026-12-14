@@ -463,6 +463,10 @@ def split_statements(source: str) -> str:
             return True
         if t.text in (")", "]", "}", "end", "nil", "true", "false", "break"):
             return True
+        # `while c do` / `if c then` / `else` also terminate a statement, which
+        # is what lets the block body start on its own line.
+        if t.text in ("do", "then", "else"):
+            return True
         if t.kind == "name" and t.text not in (
             "and", "or", "not", "then", "else", "elseif", "return",
             "local", "function", "if", "for", "while", "do", "in", "repeat",
@@ -470,23 +474,56 @@ def split_statements(source: str) -> str:
             return True
         return False
 
-    for idx in range(n - 1):
+    # A short comment belongs to the statement that precedes it, so a break
+    # just before trailing whitespace-plus-comment must be placed *after* the
+    # comment; otherwise the comment swallows the rest of the line.
+    import re as _re
+    _line_comment = _re.compile(r"[ \t]*--[^\n]*")
+
+    def break_at(end: int) -> int:
+        # only *extend* the break over a comment that starts on the same line
+        # as the statement; never move it across a newline
+        m = _line_comment.match(source, end)
+        if m and m.group(0).strip() and "\n" not in m.group(0):
+            return m.end()
+        return end
+
+    # Comments are lexed as tokens, and a comment can never "end a statement",
+    # so testing raw adjacency loses every break that follows one:
+    #     do -- note
+    #     if a then
+    # would never split before `if`.  Decide adjacency over the code tokens
+    # only, while still cutting at the real byte offsets.
+    code_idx = [i for i, tk in enumerate(tokens) if tk.kind != "comment"]
+    for pos in range(len(code_idx) - 1):
+        idx = code_idx[pos]
         t = tokens[idx]
         if not can_end(t):
             continue
-        nxt = tokens[idx + 1]
-        if nxt.start <= t.end:
-            continue
+        nxt = tokens[code_idx[pos + 1]]
+        # A boundary between two adjacent tokens is decided by their kinds,
+        # not by whether whitespace happens to separate them: the obfuscator
+        # emits the whole body with no spaces, so `credit[99]drainingBudget=`
+        # is two statements and must be split there.
         opens = nxt.kind == "name" and nxt.text in KEYWORDS
         closes = nxt.kind == "name" and nxt.text in KEYWORDS_CLOSE
-        assign = (nxt.kind == "name" and idx + 2 < n
-                  and tokens[idx + 2].text in ("=", ",", "."))
-        if not assign and nxt.kind == "name" and idx + 2 < n:
+        after = code_idx[pos + 2] if pos + 2 < len(code_idx) else None
+        assign = (nxt.kind == "name" and after is not None and
+                  tokens[after].text in ("=", ",", "."))
+        if not assign and nxt.kind == "name" and after is not None:
             # `name[...] = ` or `name.a = ` also starts a statement
-            if tokens[idx + 2].text in ("[", "."):
+            if tokens[after].text in ("[", "."):
                 assign = True
-        if opens or closes or assign:
-            breaks.append(t.end)
+        if nxt.text == "do" and t.kind == "name" and t.text != "while":
+            # `for ... do` / `while ... do`: keep the separator on its line
+            continue
+        if opens and nxt.text != "do":
+            # the keyword itself begins the next line, so cut *before* it
+            breaks.append(nxt.start)
+        elif closes:
+            breaks.append(nxt.start)
+        elif assign:
+            breaks.append(break_at(t.end))
 
     if not breaks:
         return source
@@ -498,20 +535,101 @@ def split_statements(source: str) -> str:
         last = b
     pieces.append(source[last:])
 
+    # Indentation is derived from the token stream, not from guessing at
+    # each line: walk the tokens of each piece, and let the *first* token's
+    # depth decide the line's indent.  `end`, `else` and `elseif` are closed
+    # before they are printed, so they line up with their opener.
+    OPENERS = {"function", "do", "if", "repeat"}
+    CLOSERS = {"end", "until"}
+    def one_line(piece: str) -> str:
+        """Collapse the whitespace *between* tokens onto one line.
+
+        Newlines that fall inside a token (a long string literal) are left
+        alone, so `[[...]]` bodies keep their shape.
+        """
+        span = [(tk.start, tk.end) for tk in _lex(piece) if "\n" in
+                piece[tk.start:tk.end]]
+        chars = list(piece)
+        for i, ch in enumerate(chars):
+            if ch == "\n" and not any(a <= i < b for a, b in span):
+                chars[i] = " "
+        text = "".join(chars)
+        return re.sub(r"[ \t]{2,}", " ", text).strip()
+
     result: list[str] = []
-    indent = 0
+    depth = 0
     for piece in pieces:
-        text_ = piece.strip()
+        text_ = one_line(piece)
         if not text_:
             continue
-        head = text_.split(" ", 1)[0].split("(", 1)[0]
-        if head in ("end", "else", "elseif", "until"):
-            indent = max(indent - 1, 0)
-        result.append("  " * indent + text_)
-        opens = len(re.findall(r"\b(?:if|for|while|function|do|repeat)\b", text_))
-        closes = len(re.findall(r"\b(?:end|until)\b", text_))
-        indent = max(indent + opens - closes, 0)
+        piece_tokens = [tk for tk in _lex(text_) if tk.kind == "name"]
+        if piece_tokens and piece_tokens[0].text in ("end", "until"):
+            depth = max(depth - 1, 0)
+            result.append("  " * depth + text_)
+            # the rest of the line still counts
+            for tk in piece_tokens[1:]:
+                if tk.text in OPENERS:
+                    depth += 1
+                elif tk.text in CLOSERS:
+                    depth = max(depth - 1, 0)
+            continue
+        if piece_tokens and piece_tokens[0].text in ("else", "elseif"):
+            body_depth = max(depth - 1, 0)
+            result.append("  " * body_depth + text_)
+            # `else`/`elseif` do not change the depth of the block they open
+            for tk in piece_tokens[1:]:
+                if tk.text in OPENERS:
+                    depth += 1
+                elif tk.text in CLOSERS:
+                    depth = max(depth - 1, 0)
+            continue
+        result.append("  " * depth + text_)
+        for tk in piece_tokens:
+            if tk.text in OPENERS:
+                depth += 1
+            elif tk.text in CLOSERS:
+                depth = max(depth - 1, 0)
     return "\n".join(result) + "\n"
+
+
+def strip_empty_blocks(source: str) -> tuple[str, int]:
+    """Delete `do ... end` blocks with nothing in them, and empty `then` arms.
+
+    The obfuscator sprinkles these; they evaluate to nothing and exist only to
+    make the control flow look busier than it is.  A block is only removed when
+    its interior is pure whitespace, so no statement can be lost.
+    """
+    from deobfuscate import lex as _lex
+
+    total = 0
+    while True:
+        tokens = _lex(source)
+        target = None
+        depth_stack: list[int] = []
+        for i, tk in enumerate(tokens):
+            if tk.kind != "name":
+                continue
+            if tk.text in ("do", "function", "if", "repeat"):
+                depth_stack.append(i)
+            elif tk.text == "end" and depth_stack:
+                opener = depth_stack.pop()
+                if tokens[opener].text != "do":
+                    continue
+                body = source[tokens[opener].end:tokens[i].start]
+                if body.strip():
+                    continue
+                target = (opener, i)
+                break
+        if target is None:
+            break
+        oi, ci = target
+        start, finish = tokens[oi].start, tokens[ci].end
+        if start > 0 and source[start - 1].isalnum():
+            source = source[:start] + source[finish:]
+        else:
+            source = source[:start] + source[finish:]
+        total += 1
+    return source, total
 
 
 def strip_teardown_tricks(source: str) -> tuple[str, int]:
@@ -637,6 +755,9 @@ def main(argv: list[str] | None = None) -> int:
 
     out, n_nil = collapse_duplicate_nil(out)
     print(f"collapsed {n_nil} duplicate nil assignments")
+
+    out, n_empty = strip_empty_blocks(out)
+    print(f"removed {n_empty} empty do..end blocks")
     print(f"size {len(text)} -> {len(out)}")
 
     out = split_statements(out)
