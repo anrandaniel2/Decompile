@@ -66,8 +66,11 @@ jobs:
       - name: Beautify (reparse, verify AST round-trip, reprint)
         run: node pipeline/beautify.js work/deobf.lua deobfuscated.lua
 
-      - name: Validate output with stock luac
-        run: tools/luadec/lua-5.1/src/luac -p deobfuscated.lua
+      - name: Check for undefined identifiers
+        run: node pipeline/check-undefined.js deobfuscated.lua
+
+      - name: Compile output with stock luac (full codegen, not just parse)
+        run: tools/luadec/lua-5.1/src/luac -o work/compiled-check.luac deobfuscated.lua
 
       - name: Upload artifacts
         uses: actions/upload-artifact@v7

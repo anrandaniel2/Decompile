@@ -4,8 +4,9 @@ Deobfuscation of a MoonSec V3 (Luau) protected script, using community-made
 tools and a GitHub Actions pipeline.
 
 **Result:** [`deobfuscated.lua`](deobfuscated.lua) — readable Lua 5.1 source
-(1 134 lines / 47.7 KB, ~117 functions), produced entirely by the automated
-pipeline below and validated by stock `luac -p`.
+(1 132 lines / 47.6 KB, ~117 functions), produced entirely by the automated
+pipeline below, free of undefined identifiers, and compiled end-to-end by
+stock `luac`.
 
 ## Input
 
@@ -27,7 +28,8 @@ via *Run workflow*) and uploads `deobfuscated.lua` as an artifact.
 | 4 | Convert the VM dispatch while-tree → decision tree, rebuild Lua 5.1 bytecode (handler fingerprints → opcode mapping) | [moonsec-js-deobf](https://github.com/luaprojects/moonsec-js-deobf) + tupsutumppu-style `BytecodeDeobfuscator`/`Serializer` | `pipeline/driver.js` |
 | 5 | Decompile the rebuilt bytecode to source | [luadec](https://github.com/viruscamp/luadec) | CI step |
 | 6 | Beautify: reparse, verify an AST round-trip, reprint with minimal parentheses and no decompiler noise comments | own (on moonsec-js-deobf AST) | `pipeline/beautify.js` |
-| 7 | Validate with stock Lua 5.1 `luac -p` | lua-5.1 (bundled with luadec) | CI step |
+| 7 | Recover/repair decompiler losses (mangled `queue_on_teleport` assignment) and rename obfuscated globals to readable names | own | `pipeline/beautify.js` |
+| 8 | Gate: no undefined identifiers + full compile with stock Lua 5.1 `luac` | lua-5.1 (bundled with luadec) | `pipeline/check-undefined.js` + CI step |
 
 The community tools are cloned at pinned commits in CI (they are not
 vendored here); `pipeline/moonsec-js-deobf.patch` carries the local changes
@@ -58,13 +60,26 @@ node pipeline/run_extract.js work/extract_full.lua work/capture.json
 node pipeline/driver.js
 tools/luadec/luadec/luadec work/deobf.luac > work/deobf.lua
 node pipeline/beautify.js work/deobf.lua deobfuscated.lua
-tools/luadec/lua-5.1/src/luac -p deobfuscated.lua
+node pipeline/check-undefined.js deobfuscated.lua
+tools/luadec/lua-5.1/src/luac -o /tmp/check.luac deobfuscated.lua
 ```
 
 ## Output quality
 
 - All 3 876 root VM instructions mapped (0 unknown opcodes); all 4 233
   handler fingerprints resolved.
+- Readable global names: `QuaGzRQn` → `decodeString`, `gFukBWyHMOtL` →
+  `stringCache`, `__secureeq` → `secureEquals`, and the teleport-queue
+  callback recovered as `queueOnTeleport`.
+- **Recovered decompiler loss:** luadec mangled the
+  `syn/queue_on_teleport/fluxus` fallback chain into junk locals and left
+  the captured register undefined; the beautifier rebuilds it from the
+  bytecode (`luac -l` verified) as
+  `queueOnTeleport = syn and syn.queue_on_teleport or queue_on_teleport or fluxus and fluxus.queue_on_teleport`.
+- CI gates: `pipeline/check-undefined.js` fails on any identifier that is
+  read but never defined (Roblox/executor environment names are
+  whitelisted), and stock `luac` performs a full compile — not just a
+  parse — of the final file.
 - Beautified from luadec's raw output: decompiler `DECOMPILER ERROR`
   comments and per-function markers removed, member chains cleaned
   (`(game.Players).LocalPlayer` → `game.Players.LocalPlayer`), redundant

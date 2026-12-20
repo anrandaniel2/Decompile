@@ -59,6 +59,75 @@ function fixMethodRefs(src) {
     return [out, n];
 }
 
+// luadec lost the assignment of the teleport-queue function (it mangled an
+// if/elseif chain into `local l_0_1, l_0_2, l_0_3 = fluxus.queue_on_teleport`
+// and left the captured register `l_0_r1` undefined). The bytecode chain is
+//   if syn and syn.queue_on_teleport then ... elseif queue_on_teleport ...
+//   elseif fluxus then ... fluxus.queue_on_teleport
+// which is exactly the or-chain below (verified against `luac -l`).
+function fixQueueBlock(src) {
+    const oldBlock =
+        '  if (not syn or not syn.queue_on_teleport) and not queue_on_teleport and fluxus then\n' +
+        '    local l_0_1, l_0_2, l_0_3 = fluxus.queue_on_teleport\n' +
+        '  end\n';
+    const newBlock =
+        '  l_0_r1 = (syn and syn.queue_on_teleport) or queue_on_teleport\n' +
+        '    or (fluxus and fluxus.queue_on_teleport)\n';
+    const first = src.indexOf(oldBlock);
+    if (first < 0) return [src, false];
+    if (src.indexOf(oldBlock, first + 1) >= 0) throw new Error('queue block anchor ambiguous');
+    return [src.slice(0, first) + newBlock + src.slice(first + oldBlock.length), true];
+}
+
+// Give the obfuscated globals meaningful names. The mapping only touches
+// names that are global in this file (never declared local), so a plain
+// identifier rename is scope-safe.
+const GLOBAL_RENAMES = {
+    '__secureeq': 'secureEquals',
+    'QuaGzRQn': 'decodeString',
+    'gFukBWyHMOtL': 'stringCache',
+    'l_0_r1': 'queueOnTeleport',
+};
+
+function renameGlobals(tree, renames) {
+    // Safety: none of the old names may be declared local anywhere, and none
+    // of the new names may already be in use.
+    const declared = new Set();
+    const used = new Set();
+    (function scan(n) {
+        if (n === null || n === undefined) return;
+        if (Array.isArray(n)) return n.forEach(scan);
+        if (typeof n !== 'object' || typeof n.childNodes !== 'function') return;
+        const t = n.constructor.name;
+        if (t === 'LocalDeclare') n.names.forEach(x => x && x.value && declared.add(x.value));
+        else if (t === 'LocalFunction' && n.name) declared.add(n.name.value);
+        else if (t === 'Function' || t === 'AnonymousFunction') {
+            (n.parameters && n.parameters.names || []).forEach(x => x && x.value && declared.add(x.value));
+        } else if (t === 'GenericFor') n.names.forEach(x => x && x.value && declared.add(x.value));
+        else if (t === 'NumericFor' && n.iteratorName) declared.add(n.iteratorName.value);
+        if (t === 'Name') used.add(n.value);
+        n.childNodes().forEach(scan);
+    })(tree);
+
+    for (const [oldName, newName] of Object.entries(renames)) {
+        if (declared.has(oldName)) throw new Error(`rename target ${oldName} is a local`);
+        if (used.has(newName)) throw new Error(`rename ${oldName} -> ${newName} collides with an existing name`);
+    }
+
+    let count = 0;
+    (function rewrite(n, parent) {
+        if (n === null || n === undefined) return;
+        if (Array.isArray(n)) return n.forEach(x => rewrite(x, parent));
+        if (typeof n !== 'object' || typeof n.childNodes !== 'function') return;
+        if (n.constructor.name === 'Name' && renames[n.value] && !(parent && parent.constructor.name === 'MemberAccess' && parent.key === n)) {
+            n.value = renames[n.value];
+            count++;
+        }
+        n.childNodes().forEach(c => rewrite(c, n));
+    })(tree, null);
+    return count;
+}
+
 function main() {
     const [inPath, outPath] = process.argv.slice(2);
     if (!inPath || !outPath) {
@@ -67,10 +136,15 @@ function main() {
     }
 
     const raw = fs.readFileSync(inPath, 'utf8');
-    const [fixed, nFixed] = fixMethodRefs(raw);
+    const [fixed0, nFixed] = fixMethodRefs(raw);
     if (nFixed) console.error(`[beautify] rewrote ${nFixed} invalid ':method' value references`);
+    const [fixed, queueFixed] = fixQueueBlock(fixed0);
+    if (queueFixed) console.error('[beautify] recovered the teleport-queue assignment');
 
     const tree = Block.fromString(fixed);
+    const nRenamed = renameGlobals(tree, GLOBAL_RENAMES);
+    if (nRenamed) console.error(`[beautify] renamed ${nRenamed} global references: ` +
+        Object.entries(GLOBAL_RENAMES).map(([a, b]) => `${a} -> ${b}`).join(', '));
     const before = JSON.stringify(dump(tree));
 
     let text = PrettyPrinter.asString(tree);
