@@ -90,11 +90,7 @@ function main() {
     decoder.rewrite(root, 'PreOrder');
     new ConstantFolder().rewrite(root, 'PostOrder');
 
-    let text = PrettyPrinter.asString(root);
-
-    // PrettyPrinter drops inner parentheses on `(-x) ^ y`, which re-parses as
-    // `-(x ^ y)` and changes semantics (sign of decoded numbers). Restore them.
-    text = text.replace(/\(-(?!-)(\w+) \^/g, '((-$1) ^');
+    const text = PrettyPrinter.asString(root);
 
     fs.writeFileSync(outPath, text);
     console.log(`folded ${inPath} -> ${outPath} (${text.length} bytes, ${decoder.count} strings decoded)`);

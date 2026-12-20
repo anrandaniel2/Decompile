@@ -1,0 +1,169 @@
+diff --git a/src/ast/pretty-printer.js b/src/ast/pretty-printer.js
+index e52d245..06f33fe 100644
+--- a/src/ast/pretty-printer.js
++++ b/src/ast/pretty-printer.js
+@@ -33,28 +33,67 @@ class PrettyPrinter extends AstWalker {
+     }
+ 
+     visitElementAccess(node) {
+-        this.visit(node.table);
++        this.visitPrefixTable(node.table);
+         this.builder.push('[');
+         this.visit(node.key);
+         this.builder.push(']');
+     }
+ 
+     visitMemberAccess(node) {
+-        this.visit(node.table);
++        this.visitPrefixTable(node.table);
+         this.builder.push(`.${node.key.value}`);
+     }
+ 
++    // The receiver of `.`/`[` must be a suffixed expression or a name;
++    // anything else (unary, binary, ...) needs parentheses.
++    visitPrefixTable(table) {
++        const suffixed = table instanceof N.Name
++            || table instanceof N.ElementAccess
++            || table instanceof N.MemberAccess
++            || table instanceof N.Call
++            || table instanceof N.MethodCall;
++        if (suffixed) {
++            this.visit(table);
++        } else {
++            this.builder.push('(');
++            this.visit(table);
++            this.builder.push(')');
++        }
++    }
++
+     visitBinaryExpression(node) {
+-        this.builder.push('(');
++        const p = BINARY_PRECEDENCE[node.operator] || 0;
++        const wrapL = childNeedsParens(node.left, p, 'left', node.operator);
++        const wrapR = childNeedsParens(node.right, p, 'right', node.operator);
++
++        if (wrapL) this.builder.push('(');
+         this.visit(node.left);
++        if (wrapL) this.builder.push(')');
++
+         this.builder.push(operatorToString(node.operator));
++
++        if (wrapR) this.builder.push('(');
+         this.visit(node.right);
+-        this.builder.push(')');
++        if (wrapR) this.builder.push(')');
+     }
+ 
+     visitUnaryExpression(node) {
+         this.builder.push(unaryToString(node.operator));
+-        this.visit(node.operand);
++        // `--x` would lex as a comment; parenthesize an inner negation.
++        if (node.operator === UnaryOperator.Negate
++            && node.operand instanceof N.UnaryExpression
++            && node.operand.operator === UnaryOperator.Negate) {
++            this.builder.push('(');
++            this.visit(node.operand);
++            this.builder.push(')');
++        } else if (precedenceOf(node.operand) < UNARY_PRECEDENCE) {
++            // e.g. -(a + b): the binary must stay parenthesized
++            this.builder.push('(');
++            this.visit(node.operand);
++            this.builder.push(')');
++        } else {
++            this.visit(node.operand);
++        }
+     }
+ 
+     visitCall(node) {
+@@ -155,6 +194,17 @@ class PrettyPrinter extends AstWalker {
+         this.visit(node.expression);
+     }
+ 
++    // A statement whose printed form starts with `(` would greedily merge
++    // with the previous statement on reparse (`f()\n(g)()` -> `f()(g)()`).
++    // Lua 5.1 accepts `;` as a separator between statements but not as the
++    // first statement of a block, so only non-initial statements get one.
++    statementNeedsSeparator(node) {
++        if (!(node instanceof N.ExpressionStatement)) return false;
++        const e = node.expression;
++        if (!(e instanceof N.Call || e instanceof N.MethodCall)) return false;
++        return typeof e.function.isVariable !== 'function' || !e.function.isVariable();
++    }
++
+     visitWhile(node) {
+         this.builder.push('while ');
+         this.visit(node.condition);
+@@ -317,8 +367,13 @@ class PrettyPrinter extends AstWalker {
+     }
+ 
+     visitBlock(node) {
+-        for (const statement of node.statements) {
++        const statements = node.statements;
++        for (let i = 0; i < statements.length; i++) {
++            const statement = statements[i];
+             this.indent();
++            if (i > 0 && this.statementNeedsSeparator(statement)) {
++                this.builder.push(';');
++            }
+             this.visit(statement);
+             this.builder.push('\n');
+         }
+@@ -342,6 +397,43 @@ class PrettyPrinter extends AstWalker {
+     }
+ }
+ 
++
++// Lua 5.1 operator precedence (low -> high). Binary operators are printed
++// with the minimum parentheses needed to reproduce the same AST on reparse.
++const BINARY_PRECEDENCE = {
++    Or: 1,
++    And: 2,
++    Equals: 3, NotEquals: 3, LessThan: 3, GreaterThan: 3,
++    LessThanOrEquals: 3, GreaterThanOrEquals: 3, // non-associative
++    Concat: 4, // right-associative
++    Add: 5, Sub: 5,
++    Mul: 6, Div: 6, Mod: 6,
++    Pow: 8, // right-associative
++};
++const UNARY_PRECEDENCE = 7;
++
++function precedenceOf(node) {
++    if (node instanceof N.BinaryExpression) return BINARY_PRECEDENCE[node.operator] || 0;
++    if (node instanceof N.UnaryExpression) return UNARY_PRECEDENCE;
++    return Infinity; // suffixed expressions and atoms never need parens
++}
++
++function childNeedsParens(child, parentPrec, side, parentOp) {
++    const cp = precedenceOf(child);
++    if (cp === Infinity) return false;
++    if (cp < parentPrec) return true;
++    if (cp > parentPrec) return false;
++    // Same precedence: comparisons are non-associative, Concat/Pow are
++    // right-associative, everything else is left-associative.
++    if (parentOp === 'Equals' || parentOp === 'NotEquals' || parentOp === 'LessThan'
++        || parentOp === 'GreaterThan' || parentOp === 'LessThanOrEquals'
++        || parentOp === 'GreaterThanOrEquals') {
++        return true;
++    }
++    if (parentOp === 'Concat' || parentOp === 'Pow') return side === 'left';
++    return side === 'right';
++}
++
+ function operatorToString(operator) {
+     switch (operator) {
+         case BinaryOperator.Add:
+diff --git a/src/deobf/op-codes.js b/src/deobf/op-codes.js
+index 67c82d4..c975059 100644
+--- a/src/deobf/op-codes.js
++++ b/src/deobf/op-codes.js
+@@ -311,6 +311,10 @@ const StaticOpcodes = new Map([
+     
+     ['990331473333927999999913902915299291012259916331991633299152891901483', [OpCode.Closure, null]],
+     ['91901489903', [OpCode.Closure, null]],
++    ['99033147333392799999991390291529929101225916916331991633299152891901483', [OpCode.Closure, null]],
++
++    // calibrated for SNOWBANK variant (captured tree): R(A) = K(B) via inst[B]
++    ['919090', [OpCode.LoadK, instruction => instruction.b--]],
+ 
+     
+     ['903016151330941691', [OpCode.VarArg, null]],

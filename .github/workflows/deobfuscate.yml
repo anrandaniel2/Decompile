@@ -29,7 +29,7 @@ jobs:
         run: |
           git clone https://github.com/luaprojects/moonsec-js-deobf tools/moonsec-js-deobf
           git -C tools/moonsec-js-deobf checkout 7a4be80850f2b2a5ad20a02ef486d518f2164b27
-          git -C tools/moonsec-js-deobf apply ../../pipeline/moonsec-opcodes.patch
+          git -C tools/moonsec-js-deobf apply ../../pipeline/moonsec-js-deobf.patch
           npm --prefix tools/moonsec-js-deobf install --no-audit --no-fund
 
       - name: Fetch and build community tool - luadec
@@ -52,9 +52,7 @@ jobs:
         run: node pipeline/fold.js work/script.shimmed.luau work/folded.lua
 
       - name: Build instrumented capture harness
-        run: |
-          cp work/folded.lua work/extract_full.lua
-          patch -o work/extract_full.lua work/folded.lua pipeline/extract.patch
+        run: node pipeline/build_extract.js work/folded.lua work/extract_full.lua
 
       - name: Capture MoonSec VM descriptor
         run: node pipeline/run_extract.js work/extract_full.lua work/capture.json
@@ -63,7 +61,13 @@ jobs:
         run: node pipeline/driver.js
 
       - name: Decompile with luadec
-        run: tools/luadec/luadec/luadec work/deobf.luac > deobfuscated.lua 2> work/luadec.err
+        run: tools/luadec/luadec/luadec work/deobf.luac > work/deobf.lua 2> work/luadec.err
+
+      - name: Beautify (reparse, verify AST round-trip, reprint)
+        run: node pipeline/beautify.js work/deobf.lua deobfuscated.lua
+
+      - name: Validate output with stock luac
+        run: tools/luadec/lua-5.1/src/luac -p deobfuscated.lua
 
       - name: Upload artifacts
         uses: actions/upload-artifact@v7
@@ -71,6 +75,7 @@ jobs:
           name: deobfuscated
           path: |
             deobfuscated.lua
+            work/deobf.lua
             work/deobf.luac
             work/capture.json
             work/luadec.err

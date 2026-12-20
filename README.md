@@ -4,7 +4,8 @@ Deobfuscation of a MoonSec V3 (Luau) protected script, using community-made
 tools and a GitHub Actions pipeline.
 
 **Result:** [`deobfuscated.lua`](deobfuscated.lua) — readable Lua 5.1 source
-(≈60 KB, ~117 functions), produced entirely by the automated pipeline below.
+(1 134 lines / 47.7 KB, ~117 functions), produced entirely by the automated
+pipeline below and validated by stock `luac -p`.
 
 ## Input
 
@@ -22,20 +23,24 @@ via *Run workflow*) and uploads `deobfuscated.lua` as an artifact.
 |---|------|------|--------|
 | 1 | Shim Luau compound assignments → Lua 5.1 | own | `pipeline/shim.py` |
 | 2 | Parse, rename locals, decode string literals, constant-fold | [moonsec-js-deobf](https://github.com/luaprojects/moonsec-js-deobf) | `pipeline/fold.js` |
-| 3 | Build instrumented capture harness (executes the payload's own deserializer under a Lua VM and serializes its descriptor tree) | [fengari](https://github.com/fengari-lua/fengari) | `pipeline/extract.patch` + `pipeline/run_extract.js` |
-| 4 | Convert the VM dispatch while-tree → decision tree, rebuild Lua 5.1 bytecode (handler fingerprints → opcode mapping) | [moonsec-js-deobf](https://github.com/luaprojects/moonsec-js-deobf) + [tupsutumppu](https://github.com/dex4er/tupsutumppu)-style `BytecodeDeobfuscator`/`Serializer` | `pipeline/driver.js` |
+| 3 | Build instrumented capture harness (executes the payload's own deserializer under a Lua VM and serializes its descriptor tree) | [fengari](https://github.com/fengari-lua/fengari) | `pipeline/build_extract.js` + `pipeline/run_extract.js` |
+| 4 | Convert the VM dispatch while-tree → decision tree, rebuild Lua 5.1 bytecode (handler fingerprints → opcode mapping) | [moonsec-js-deobf](https://github.com/luaprojects/moonsec-js-deobf) + tupsutumppu-style `BytecodeDeobfuscator`/`Serializer` | `pipeline/driver.js` |
 | 5 | Decompile the rebuilt bytecode to source | [luadec](https://github.com/viruscamp/luadec) | CI step |
+| 6 | Beautify: reparse, verify an AST round-trip, reprint with minimal parentheses and no decompiler noise comments | own (on moonsec-js-deobf AST) | `pipeline/beautify.js` |
+| 7 | Validate with stock Lua 5.1 `luac -p` | lua-5.1 (bundled with luadec) | CI step |
 
 The community tools are cloned at pinned commits in CI (they are not
-vendored here); `pipeline/moonsec-opcodes.patch` carries the two extra
-handler-fingerprint entries this variant needs.
+vendored here); `pipeline/moonsec-js-deobf.patch` carries the local changes
+this needs: two extra handler-fingerprint entries, a precedence-aware
+pretty-printer (minimal parentheses, safe statement separators), and the
+round-trip guarantees that `pipeline/beautify.js` asserts on every run.
 
 ## Running locally
 
 ```sh
 # prerequisites: node >= 18, python3, gcc, make, git
 git clone https://github.com/luaprojects/moonsec-js-deobf tools/moonsec-js-deobf
-git -C tools/moonsec-js-deobf apply ../../pipeline/moonsec-opcodes.patch   # from repo root
+git -C tools/moonsec-js-deobf apply ../../pipeline/moonsec-js-deobf.patch   # from repo root
 npm --prefix tools/moonsec-js-deobf install
 npm --prefix pipeline install
 
@@ -48,21 +53,28 @@ make -C tools/luadec/luadec LUAVER=5.1
 mkdir -p work
 python3 pipeline/shim.py input/script.obf.luau work/script.shimmed.luau
 node pipeline/fold.js work/script.shimmed.luau work/folded.lua
-cp work/folded.lua work/extract_full.lua
-patch -o work/extract_full.lua work/folded.lua pipeline/extract.patch
+node pipeline/build_extract.js work/folded.lua work/extract_full.lua
 node pipeline/run_extract.js work/extract_full.lua work/capture.json
 node pipeline/driver.js
-tools/luadec/luadec/luadec work/deobf.luac > deobfuscated.lua
+tools/luadec/luadec/luadec work/deobf.luac > work/deobf.lua
+node pipeline/beautify.js work/deobf.lua deobfuscated.lua
+tools/luadec/lua-5.1/src/luac -p deobfuscated.lua
 ```
 
 ## Output quality
 
 - All 3 876 root VM instructions mapped (0 unknown opcodes); all 4 233
   handler fingerprints resolved.
-- Readable control flow and API calls (`game.Players.LocalPlayer`,
-  `Instance.new`, `:Connect(...)` etc.).
-- luadec still emits some `DECOMPILER ERROR` comments (register-tracking
-  limitations of the decompiler itself); surrounding code is intact.
+- Beautified from luadec's raw output: decompiler `DECOMPILER ERROR`
+  comments and per-function markers removed, member chains cleaned
+  (`(game.Players).LocalPlayer` → `game.Players.LocalPlayer`), redundant
+  parentheses stripped via a precedence-aware printer.
+- The beautifier refuses to emit output unless a parse → print → reparse
+  round-trip reproduces the identical AST, and CI re-checks the file with
+  stock `luac -p`.
+- luadec's register-level style (`l_18_5 = string; l_18_5 = l_18_5.char`)
+  is preserved as-is — rewriting it would be decompilation, not
+  formatting, and risks changing semantics.
 - A leftover protector watermark (`if _ ~= "discord.gg/gQEH2uZxUk" then
   return end`) and the `__secureeq` helper are kept as-is so the output
   stays a faithful decompilation of the rebuilt bytecode.
