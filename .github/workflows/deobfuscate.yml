@@ -1,0 +1,76 @@
+name: Deobfuscate
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+      - 'arena/**'
+    paths:
+      - 'input/**'
+      - 'pipeline/**'
+      - '.github/workflows/deobfuscate.yml'
+
+jobs:
+  deobfuscate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install pipeline dependencies (fengari)
+        working-directory: pipeline
+        run: npm install --no-audit --no-fund
+
+      - name: Fetch community tool - moonsec-js-deobf
+        run: |
+          git clone https://github.com/luaprojects/moonsec-js-deobf tools/moonsec-js-deobf
+          git -C tools/moonsec-js-deobf checkout 7a4be80850f2b2a5ad20a02ef486d518f2164b27
+          git -C tools/moonsec-js-deobf apply ../../pipeline/moonsec-opcodes.patch
+          npm --prefix tools/moonsec-js-deobf install --no-audit --no-fund
+
+      - name: Fetch and build community tool - luadec
+        run: |
+          git clone https://github.com/viruscamp/luadec tools/luadec
+          git -C tools/luadec checkout 895d92313fabaee260121c758c8320d1b21dd741
+          git -C tools/luadec submodule update --init lua-5.1
+          # The rebuilt bytecode is intentionally simplified, so skip the
+          # strict Lua 5.1 code verifier when loading it.
+          sed -i 's|IF (!luaG_checkcode(f), "bad code");|//IF (!luaG_checkcode(f), "bad code");|' tools/luadec/lua-5.1/src/lundump.c
+          make -C tools/luadec/lua-5.1 generic
+          make -C tools/luadec/luadec LUAVER=5.1
+
+      - name: Shim Luau -> Lua 5.1 source
+        run: |
+          mkdir -p work
+          python3 pipeline/shim.py input/script.obf.luau work/script.shimmed.luau
+
+      - name: Fold source (parse, rename, decode strings, constant-fold)
+        run: node pipeline/fold.js work/script.shimmed.luau work/folded.lua
+
+      - name: Build instrumented capture harness
+        run: |
+          cp work/folded.lua work/extract_full.lua
+          patch -o work/extract_full.lua work/folded.lua pipeline/extract.patch
+
+      - name: Capture MoonSec VM descriptor
+        run: node pipeline/run_extract.js work/extract_full.lua work/capture.json
+
+      - name: Rebuild deobfuscated Lua 5.1 bytecode
+        run: node pipeline/driver.js
+
+      - name: Decompile with luadec
+        run: tools/luadec/luadec/luadec work/deobf.luac > deobfuscated.lua 2> work/luadec.err
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: deobfuscated
+          path: |
+            deobfuscated.lua
+            work/deobf.luac
+            work/capture.json
+            work/luadec.err

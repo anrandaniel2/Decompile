@@ -1,0 +1,9 @@
+# Cloned community tools (fetched and pinned by CI)
+tools/
+
+# Intermediate pipeline outputs
+work/
+node_modules/
+*.luac
+
+__pycache__/
