@@ -1,0 +1,9 @@
+{
+  "name": "moonsec-deobfuscation-pipeline",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Deobfuscation pipeline: shim -> fold -> capture -> bytecode rebuild -> luadec",
+  "dependencies": {
+    "fengari": "^0.1.5"
+  }
+}

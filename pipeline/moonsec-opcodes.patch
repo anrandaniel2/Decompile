@@ -1,0 +1,15 @@
+diff --git a/src/deobf/op-codes.js b/src/deobf/op-codes.js
+index 67c82d4..c975059 100644
+--- a/src/deobf/op-codes.js
++++ b/src/deobf/op-codes.js
+@@ -311,6 +311,10 @@ const StaticOpcodes = new Map([
+     
+     ['990331473333927999999913902915299291012259916331991633299152891901483', [OpCode.Closure, null]],
+     ['91901489903', [OpCode.Closure, null]],
++    ['99033147333392799999991390291529929101225916916331991633299152891901483', [OpCode.Closure, null]],
++
++    // calibrated for SNOWBANK variant (captured tree): R(A) = K(B) via inst[B]
++    ['919090', [OpCode.LoadK, instruction => instruction.b--]],
+ 
+     
+     ['903016151330941691', [OpCode.VarArg, null]],
