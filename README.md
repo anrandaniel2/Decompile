@@ -71,6 +71,14 @@ tools/luadec/lua-5.1/src/luac -o /tmp/check.luac deobfuscated.lua
 - Readable global names: `QuaGzRQn` → `decodeString`, `gFukBWyHMOtL` →
   `stringCache`, `__secureeq` → `secureEquals`, and the teleport-queue
   callback recovered as `queueOnTeleport`.
+- **Restored the loader-shell watermark:** the payload starts with
+  `if _ ~= "discord.gg/gQEH2uZxUk" then return end`, but `_` is assigned
+  by the original script's loader shell (first statement of
+  `input/script.obf.luau`), not by the payload — without it the script
+  returned immediately (no UI, no output). The beautifier re-adds
+  `_, Moonsec, Discord = 'discord.gg/gQEH2uZxUk', nil, nil` as the first
+  statement, and `check-undefined.js` (which no longer whitelists `_`)
+  now fails CI if that assignment ever disappears.
 - **Recovered decompiler loss:** luadec mangled the
   `syn/queue_on_teleport/fluxus` fallback chain into junk locals and left
   the captured register undefined; the beautifier rebuilds it from the

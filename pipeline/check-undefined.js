@@ -35,7 +35,7 @@ const ENV_NAMES = new Set([
     'collectgarbage', 'newproxy', '_G', '_VERSION',
     // executor environment
     'syn', 'fluxus', 'queue_on_teleport', 'krnl', 'getgenv', 'identifyexecutor',
-    'protect_to_queue', '_',
+    'protect_to_queue',
 ]);
 
 function main() {

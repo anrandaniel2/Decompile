@@ -1,6 +1,7 @@
 -- Deobfuscated MoonSec V3 script (SNOWBANK SCRIPTS v1.3.1)
 -- Rebuilt from the VM descriptor by the pipeline in pipeline/, then
 -- beautified: comments/parentheses normalized, round-trip verified.
+_, Moonsec, Discord = 'discord.gg/gQEH2uZxUk', nil, nil
 secureEquals = function(l_50_0, l_50_1)
     local l_50_5, l_50_6 = nil
     l_50_5 = 0

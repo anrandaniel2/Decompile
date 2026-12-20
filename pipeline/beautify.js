@@ -128,6 +128,21 @@ function renameGlobals(tree, renames) {
     return count;
 }
 
+// The decompiled payload starts with the MoonSec watermark gate
+//   if _ ~= "discord.gg/gQEH2uZxUk" then return end
+// but the assignment of `_` lives in the loader shell of the original
+// script (`_, Moonsec, Discord = 'discord.gg/gQEH2uZxUk', nil, nil` is the
+// very first statement of input/script.obf.luau), not in the payload.
+// Without it the gate sees nil and the script returns before doing
+// anything. Restore the shell's first statement so the script can run.
+function restoreShellHeader(src) {
+    const marker = "_, Moonsec, Discord = 'discord.gg/gQEH2uZxUk', nil, nil";
+    if (src.includes(marker)) return [src, false];
+    const anchorIdx = src.indexOf('__secureeq = function');
+    if (anchorIdx < 0) throw new Error('restoreShellHeader: anchor not found');
+    return [src.slice(0, anchorIdx) + marker + '\n' + src.slice(anchorIdx), true];
+}
+
 function main() {
     const [inPath, outPath] = process.argv.slice(2);
     if (!inPath || !outPath) {
@@ -135,7 +150,9 @@ function main() {
         process.exit(2);
     }
 
-    const raw = fs.readFileSync(inPath, 'utf8');
+    const raw0 = fs.readFileSync(inPath, 'utf8');
+    const [raw, headerRestored] = restoreShellHeader(raw0);
+    if (headerRestored) console.error('[beautify] restored the loader-shell watermark assignment');
     const [fixed0, nFixed] = fixMethodRefs(raw);
     if (nFixed) console.error(`[beautify] rewrote ${nFixed} invalid ':method' value references`);
     const [fixed, queueFixed] = fixQueueBlock(fixed0);
